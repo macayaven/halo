@@ -1,0 +1,27 @@
+base: unsloth/gpt-oss-20b-BF16
+base_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+controller_recipe: piguard/configs/controller_champion.yaml
+stages:
+  - name: sft-v2
+    config: piguard/configs/sft_architect_gptoss_20b_lora.yaml
+    trainer: piguard.cli.train_architect_sft
+    select_step: 312
+  - name: grpo-v1
+    config: piguard/configs/offline_grpo_architect_gptoss_20b_wc.yaml
+    trainer: piguard.cli.train_offline_grpo
+    select_step: 367
+  - name: grpo-v2
+    config: piguard/configs/offline_grpo_architect_gptoss_20b_wc_v2.yaml
+    trainer: piguard.cli.train_offline_grpo
+    select_step: 393
+    merge: {selected: 0.90, other: stock}
+  - name: grpo-v4
+    config: piguard/configs/offline_grpo_architect_gptoss_20b_wc_v4.yaml
+    trainer: piguard.cli.train_offline_grpo
+    select_step: 444
+    merge: {selected: 0.80, other: controller}
+  - name: grpo-v8
+    config: piguard/configs/offline_grpo_architect_gptoss_20b_wc_v8.yaml
+    trainer: piguard.cli.train_offline_grpo
+    select_step: 100
+    merge: {selected: 0.50, other: initializer}

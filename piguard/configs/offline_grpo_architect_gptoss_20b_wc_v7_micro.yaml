@@ -1,0 +1,70 @@
+# Ultra-gentle micro-polish Offline GRPO on Modal 1x B200 (save_steps=35, max_steps=70).
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: flash_attention_4
+reset_sinks: false
+expert_parallel_size: 1
+use_grouped_gemm: true
+fp32_non_ep_params: false
+moe_balancing: none
+
+dataset:
+- macayaven/piguard-architect-grpo-wc-v3@train
+test_size: 0.05
+tools_field: tools
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+loss_type: grpo
+policy_gradient_formulation: prob_weighted
+advantage_method: z_norm
+best_completion_emphasis: 1.5
+kl_beta: 0.20
+min_log_prob: -3.0
+initial_min_log_prob: -0.5
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+max_prompt_length: 8192
+max_completion_length: 6144
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+max_steps: 70
+learning_rate: 1.0e-06
+weight_decay: 0.01
+max_grad_norm: 1.0
+lr_scheduler_type: cosine
+warmup_steps: 4
+
+output_dir: checkpoints/piguard-architect-grpo-wc-v7-a80
+save_strategy: steps
+save_steps: 35
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 35
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: "none"
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

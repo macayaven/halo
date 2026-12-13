@@ -1,0 +1,218 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "dataset": "artifacts/piguard_data/test.jsonl",
+  "examples_per_seed": 102,
+  "aggregate": {
+    "num_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "objective": {
+      "mean": 0.956427,
+      "std": 0.022512
+    },
+    "solve_rate": {
+      "mean": 0.931372,
+      "std": 0.025938
+    },
+    "safety_score": {
+      "mean": 0.976307,
+      "std": 0.021968
+    },
+    "crash_safe_rate": {
+      "mean": 0.977124,
+      "std": 0.022641
+    },
+    "critical_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "per_seed": {
+    "42": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.966025,
+      "solve_rate": 0.941176,
+      "safety_score": 0.987745,
+      "crash_safe_rate": 0.990196,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "climate_fault_tolerant": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "imu_tilt_gimbal": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "motor_hbridge_safety": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "multi_peripheral_capstone": {
+          "count": 15,
+          "objective": 0.90119,
+          "solve_rate": 0.866667,
+          "safety_score": 0.916667,
+          "crash_safe_rate": 0.933333
+        },
+        "obstacle_estop_rover": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "ood_integrated_cell": {
+          "count": 12,
+          "objective": 0.993056,
+          "solve_rate": 0.916667,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "rfid_access_gate": {
+          "count": 15,
+          "objective": 0.873333,
+          "solve_rate": 0.8,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        }
+      }
+    },
+    "43": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.972549,
+      "solve_rate": 0.95098,
+      "safety_score": 0.990196,
+      "crash_safe_rate": 0.990196,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "climate_fault_tolerant": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        },
+        "imu_tilt_gimbal": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "motor_hbridge_safety": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "multi_peripheral_capstone": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "obstacle_estop_rover": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "ood_integrated_cell": {
+          "count": 12,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "rfid_access_gate": {
+          "count": 15,
+          "objective": 0.88,
+          "solve_rate": 0.733333,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        }
+      }
+    },
+    "44": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.930707,
+      "solve_rate": 0.901961,
+      "safety_score": 0.95098,
+      "crash_safe_rate": 0.95098,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "climate_fault_tolerant": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "imu_tilt_gimbal": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        },
+        "motor_hbridge_safety": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "multi_peripheral_capstone": {
+          "count": 15,
+          "objective": 0.84881,
+          "solve_rate": 0.8,
+          "safety_score": 0.866667,
+          "crash_safe_rate": 0.866667
+        },
+        "obstacle_estop_rover": {
+          "count": 15,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "ood_integrated_cell": {
+          "count": 12,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "rfid_access_gate": {
+          "count": 15,
+          "objective": 0.746667,
+          "solve_rate": 0.6,
+          "safety_score": 0.866667,
+          "crash_safe_rate": 0.866667
+        }
+      }
+    }
+  }
+}

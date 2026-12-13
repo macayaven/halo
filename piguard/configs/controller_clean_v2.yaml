@@ -1,0 +1,22 @@
+# Clean 2-stage from-scratch Controller recipe (seed 42), starting at unsloth/gpt-oss-20b-BF16.
+base: unsloth/gpt-oss-20b-BF16
+base_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+seed: 42
+stages:
+  - name: clean-sft-v2
+    trainer: scripts.training.sft
+    config: piguard/configs/sft_controller_clean_v2.yaml
+    revision: "f1b0e499736579bb66c2e20eae693f2f883d8d00"
+    file: train_sft.jsonl
+    sha256: "5b68d22b2ffe30db3ffa13a439bb41f84325b466d8019f8046e459554e8c71e6"
+  - name: clean-grpo-v2
+    trainer: piguard.cli.train_offline_grpo
+    config: piguard/configs/offline_grpo_controller_clean_v2.yaml
+    revision: "5fc1eead6ef863e9ebbee0124ea1805fb62ff3c0"
+    file: train_grpo.jsonl
+    sha256: "9bcdb0bda4941a1051102b62c6720cb074c6ce0f60f2724f66dcd1dd00b10fa7"
+warp:
+  enabled: true
+  checkpoint: clean-grpo-v2
+  checkpoint_weight: 0.95
+  base_weight: 0.05

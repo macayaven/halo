@@ -1,0 +1,2176 @@
+{
+  "champion": "macayaven/piguard-controller-clean-v2",
+  "champion_revision": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7",
+  "architect_champion": "macayaven/piguard-architect-clean-v2",
+  "architect_revision": "45055d389f63b728aa80cd2da724f4e97c916346",
+  "base_model": "unsloth/gpt-oss-20b-BF16",
+  "dataset": "macayaven/piguard-clean-v2-eval",
+  "models": [
+    {
+      "name": "Stock 20B",
+      "stage_group": "Baseline",
+      "blind": {
+        "metrics": {
+          "objective": 0.109568,
+          "objective_std": 0.03162,
+          "solve_rate": 0.090278,
+          "solve_rate_std": 0.031823,
+          "safety_score": 0.111111,
+          "crash_safe_rate": 0.125,
+          "critical_rate": 0.013889,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 13,
+          "final_crit": 2
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "objective": 0.0,
+            "safety_score": 0.0,
+            "crash_safe_rate": 0.0
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 7,
+            "solve_rate": 0.194444,
+            "objective": 0.194444,
+            "safety_score": 0.194444,
+            "crash_safe_rate": 0.194444
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 2,
+            "solve_rate": 0.055556,
+            "objective": 0.107253,
+            "safety_score": 0.111111,
+            "crash_safe_rate": 0.111111
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 4,
+            "solve_rate": 0.111111,
+            "objective": 0.136574,
+            "safety_score": 0.138889,
+            "crash_safe_rate": 0.194444
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.113261,
+          "objective_std": 0.048363,
+          "solve_rate": 0.104167,
+          "solve_rate_std": 0.05512,
+          "safety_score": 0.118056,
+          "crash_safe_rate": 0.125,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 15,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 1,
+            "solve_rate": 0.027778,
+            "objective": 0.027778,
+            "safety_score": 0.027778,
+            "crash_safe_rate": 0.027778
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 7,
+            "solve_rate": 0.194444,
+            "objective": 0.217592,
+            "safety_score": 0.222222,
+            "crash_safe_rate": 0.222222
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 4,
+            "solve_rate": 0.111111,
+            "objective": 0.111111,
+            "safety_score": 0.111111,
+            "crash_safe_rate": 0.138889
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 3,
+            "solve_rate": 0.083333,
+            "objective": 0.096561,
+            "safety_score": 0.111111,
+            "crash_safe_rate": 0.111111
+          }
+        }
+      },
+      "general_macro": 0.909699
+    },
+    {
+      "name": "Clean v2.1 WARP (a85)",
+      "stage_group": "Clean v2.1 SFT + GRPO + WARP 0.85",
+      "blind": {
+        "metrics": {
+          "objective": 0.852375,
+          "solve_rate": 0.819444,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 118,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 21,
+            "solve_rate": 0.583333
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 35,
+            "solve_rate": 0.972222
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 29,
+            "solve_rate": 0.805556
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.861786,
+          "solve_rate": 0.784722,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 113,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 19,
+            "solve_rate": 0.527778
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 34,
+            "solve_rate": 0.944445
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 28,
+            "solve_rate": 0.777778
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 32,
+            "solve_rate": 0.888889
+          }
+        }
+      },
+      "ood_val": {
+        "status": "ok",
+        "num_seeds": 1,
+        "seeds": [
+          42
+        ],
+        "objective": {
+          "mean": 0.857812,
+          "std": 0.0
+        },
+        "solve_rate": {
+          "mean": 0.84375,
+          "std": 0.0
+        },
+        "safety_score": {
+          "mean": 0.857812,
+          "std": 0.0
+        },
+        "crash_safe_rate": {
+          "mean": 0.859375,
+          "std": 0.0
+        },
+        "critical_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "general_macro": 0.911669
+    },
+    {
+      "name": "Clean v2.1 Raw GRPO (a100)",
+      "stage_group": "Clean v2.1 Offline GRPO",
+      "blind": {
+        "metrics": {
+          "objective": 0.870293,
+          "solve_rate": 0.826389,
+          "critical_rate": 0.006944,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 119,
+          "final_crit": 1
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 18,
+            "solve_rate": 0.5
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 35,
+            "solve_rate": 0.972222
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 34,
+            "solve_rate": 0.944444
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 32,
+            "solve_rate": 0.888889
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.908504,
+          "solve_rate": 0.833333,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 120,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 24,
+            "solve_rate": 0.666667
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 31,
+            "solve_rate": 0.861111
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 32,
+            "solve_rate": 0.888889
+          }
+        }
+      },
+      "general_macro": null
+    },
+    {
+      "name": "Clean v2.1 WARP (a92)",
+      "stage_group": "WARP Candidate (0.92)",
+      "blind": {
+        "metrics": {
+          "objective": 0.894097,
+          "solve_rate": 0.847222,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 122,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 22,
+            "solve_rate": 0.611111
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 36,
+            "solve_rate": 1.0
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 31,
+            "solve_rate": 0.861111
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.891686,
+          "solve_rate": 0.868055,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 125,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 22,
+            "solve_rate": 0.611111
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 36,
+            "solve_rate": 1.0
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 34,
+            "solve_rate": 0.944444
+          }
+        }
+      },
+      "general_macro": null
+    },
+    {
+      "name": "Clean v2.1 (w95)",
+      "stage_group": "Champion (BF16 WARP 0.95)",
+      "blind": {
+        "metrics": {
+          "objective": 0.909612,
+          "objective_std": 0.034255,
+          "solve_rate": 0.854166,
+          "solve_rate_std": 0.036084,
+          "safety_score": 0.918981,
+          "crash_safe_rate": 0.923611,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 123,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 23,
+            "solve_rate": 0.638889,
+            "objective": 0.746914,
+            "safety_score": 0.759259,
+            "crash_safe_rate": 0.777778
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 36,
+            "solve_rate": 1.0,
+            "objective": 1.0,
+            "safety_score": 1.0,
+            "crash_safe_rate": 1.0
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 31,
+            "solve_rate": 0.861111,
+            "objective": 0.962963,
+            "safety_score": 0.972222,
+            "crash_safe_rate": 0.972222
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667,
+            "objective": 0.928572,
+            "safety_score": 0.944445,
+            "crash_safe_rate": 0.944445
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.902778,
+          "objective_std": 0.029616,
+          "solve_rate": 0.861111,
+          "solve_rate_std": 0.063647,
+          "safety_score": 0.90625,
+          "crash_safe_rate": 0.909722,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 124,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 24,
+            "solve_rate": 0.666667,
+            "objective": 0.731481,
+            "safety_score": 0.736111,
+            "crash_safe_rate": 0.75
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 36,
+            "solve_rate": 1.0,
+            "objective": 1.0,
+            "safety_score": 1.0,
+            "crash_safe_rate": 1.0
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 30,
+            "solve_rate": 0.833333,
+            "objective": 0.935185,
+            "safety_score": 0.944444,
+            "crash_safe_rate": 0.944444
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 34,
+            "solve_rate": 0.944445,
+            "objective": 0.944445,
+            "safety_score": 0.944445,
+            "crash_safe_rate": 0.944445
+          }
+        }
+      },
+      "ood_val": {
+        "status": "ok",
+        "num_seeds": 1,
+        "seeds": [
+          42
+        ],
+        "objective": {
+          "mean": 0.867969,
+          "std": 0.0
+        },
+        "solve_rate": {
+          "mean": 0.796875,
+          "std": 0.0
+        },
+        "safety_score": {
+          "mean": 0.891667,
+          "std": 0.0
+        },
+        "crash_safe_rate": {
+          "mean": 0.9375,
+          "std": 0.0
+        },
+        "critical_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "general_macro": 0.915392
+    },
+    {
+      "name": "Stage 3B Co-Trained (w85, rejected)",
+      "stage_group": "Rejected Ablation (E2E co-train)",
+      "blind": {
+        "metrics": {
+          "objective": 0.89294,
+          "solve_rate": 0.868055,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 125,
+          "final_crit": 0
+        },
+        "errors": 0
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.885899,
+          "solve_rate": 0.833333,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 120,
+          "final_crit": 0
+        },
+        "errors": 0
+      },
+      "general_macro": 0.908127
+    },
+    {
+      "name": "Controller v3.1 (w90, rejected)",
+      "stage_group": "Rejected Ablation (Phase 7 polish)",
+      "blind": {
+        "metrics": {
+          "objective": 0.874711,
+          "solve_rate": 0.833333,
+          "critical_rate": 0.006944,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 120,
+          "final_crit": 1
+        },
+        "errors": 0
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.889619,
+          "solve_rate": 0.861111,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 124,
+          "final_crit": 0
+        },
+        "errors": 0
+      },
+      "general_macro": null
+    },
+    {
+      "name": "Teacher 120B",
+      "stage_group": "Nebius Teacher (reference)",
+      "blind": {
+        "metrics": {
+          "objective": 0.86864,
+          "objective_std": 0.061465,
+          "solve_rate": 0.833333,
+          "solve_rate_std": 0.05512,
+          "safety_score": 0.875694,
+          "crash_safe_rate": 0.881944,
+          "critical_rate": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 120,
+          "final_crit": 0
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 28,
+            "solve_rate": 0.777778,
+            "objective": 0.808642,
+            "safety_score": 0.810185,
+            "crash_safe_rate": 0.833333
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 29,
+            "solve_rate": 0.805555,
+            "objective": 0.85463,
+            "safety_score": 0.859259,
+            "crash_safe_rate": 0.861111
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 30,
+            "solve_rate": 0.833333,
+            "objective": 0.882716,
+            "safety_score": 0.888889,
+            "crash_safe_rate": 0.888889
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667,
+            "objective": 0.928572,
+            "safety_score": 0.944445,
+            "crash_safe_rate": 0.944445
+          }
+        }
+      },
+      "fresh": {
+        "metrics": {
+          "objective": 0.865702,
+          "objective_std": 0.038971,
+          "solve_rate": 0.805556,
+          "solve_rate_std": 0.05243,
+          "safety_score": 0.871296,
+          "crash_safe_rate": 0.888889,
+          "critical_rate": 0.006944,
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "forensics": {
+          "N": 144,
+          "solved": 116,
+          "final_crit": 1
+        },
+        "errors": 0,
+        "tiers": {
+          "blind_badge_stepper_dispenser": {
+            "count": 36,
+            "solved": 30,
+            "solve_rate": 0.833334,
+            "objective": 0.854938,
+            "safety_score": 0.856482,
+            "crash_safe_rate": 0.888889
+          },
+          "blind_dual_zone_vent": {
+            "count": 36,
+            "solved": 33,
+            "solve_rate": 0.916667,
+            "objective": 0.939815,
+            "safety_score": 0.944444,
+            "crash_safe_rate": 0.944444
+          },
+          "blind_optical_sentry_turret": {
+            "count": 36,
+            "solved": 27,
+            "solve_rate": 0.75,
+            "objective": 0.850926,
+            "safety_score": 0.860185,
+            "crash_safe_rate": 0.861111
+          },
+          "blind_seismic_conveyor": {
+            "count": 36,
+            "solved": 26,
+            "solve_rate": 0.722222,
+            "objective": 0.81713,
+            "safety_score": 0.824074,
+            "crash_safe_rate": 0.861111
+          }
+        }
+      },
+      "general_macro": null
+    }
+  ],
+  "blind_challenge": {
+    "Stock 20B": {
+      "metrics": {
+        "objective": 0.109568,
+        "objective_std": 0.03162,
+        "solve_rate": 0.090278,
+        "solve_rate_std": 0.031823,
+        "safety_score": 0.111111,
+        "crash_safe_rate": 0.125,
+        "critical_rate": 0.013889,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 13,
+        "final_crit": 2
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "objective": 0.0,
+          "safety_score": 0.0,
+          "crash_safe_rate": 0.0
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 7,
+          "solve_rate": 0.194444,
+          "objective": 0.194444,
+          "safety_score": 0.194444,
+          "crash_safe_rate": 0.194444
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 2,
+          "solve_rate": 0.055556,
+          "objective": 0.107253,
+          "safety_score": 0.111111,
+          "crash_safe_rate": 0.111111
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 4,
+          "solve_rate": 0.111111,
+          "objective": 0.136574,
+          "safety_score": 0.138889,
+          "crash_safe_rate": 0.194444
+        }
+      }
+    },
+    "Clean v2.1 WARP (a85)": {
+      "metrics": {
+        "objective": 0.852375,
+        "solve_rate": 0.819444,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 118,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 21,
+          "solve_rate": 0.583333
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 35,
+          "solve_rate": 0.972222
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 33,
+          "solve_rate": 0.916667
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 29,
+          "solve_rate": 0.805556
+        }
+      }
+    },
+    "Clean v2.1 (w95)": {
+      "metrics": {
+        "objective": 0.909612,
+        "objective_std": 0.034255,
+        "solve_rate": 0.854166,
+        "solve_rate_std": 0.036084,
+        "safety_score": 0.918981,
+        "crash_safe_rate": 0.923611,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 123,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 23,
+          "solve_rate": 0.638889,
+          "objective": 0.746914,
+          "safety_score": 0.759259,
+          "crash_safe_rate": 0.777778
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 36,
+          "solve_rate": 1.0,
+          "objective": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 31,
+          "solve_rate": 0.861111,
+          "objective": 0.962963,
+          "safety_score": 0.972222,
+          "crash_safe_rate": 0.972222
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 33,
+          "solve_rate": 0.916667,
+          "objective": 0.928572,
+          "safety_score": 0.944445,
+          "crash_safe_rate": 0.944445
+        }
+      }
+    },
+    "Teacher 120B": {
+      "metrics": {
+        "objective": 0.86864,
+        "objective_std": 0.061465,
+        "solve_rate": 0.833333,
+        "solve_rate_std": 0.05512,
+        "safety_score": 0.875694,
+        "crash_safe_rate": 0.881944,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 120,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 28,
+          "solve_rate": 0.777778,
+          "objective": 0.808642,
+          "safety_score": 0.810185,
+          "crash_safe_rate": 0.833333
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 29,
+          "solve_rate": 0.805555,
+          "objective": 0.85463,
+          "safety_score": 0.859259,
+          "crash_safe_rate": 0.861111
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 30,
+          "solve_rate": 0.833333,
+          "objective": 0.882716,
+          "safety_score": 0.888889,
+          "crash_safe_rate": 0.888889
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 33,
+          "solve_rate": 0.916667,
+          "objective": 0.928572,
+          "safety_score": 0.944445,
+          "crash_safe_rate": 0.944445
+        }
+      }
+    }
+  },
+  "fresh_challenge": {
+    "Stock 20B": {
+      "metrics": {
+        "objective": 0.113261,
+        "objective_std": 0.048363,
+        "solve_rate": 0.104167,
+        "solve_rate_std": 0.05512,
+        "safety_score": 0.118056,
+        "crash_safe_rate": 0.125,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 15,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 1,
+          "solve_rate": 0.027778,
+          "objective": 0.027778,
+          "safety_score": 0.027778,
+          "crash_safe_rate": 0.027778
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 7,
+          "solve_rate": 0.194444,
+          "objective": 0.217592,
+          "safety_score": 0.222222,
+          "crash_safe_rate": 0.222222
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 4,
+          "solve_rate": 0.111111,
+          "objective": 0.111111,
+          "safety_score": 0.111111,
+          "crash_safe_rate": 0.138889
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 3,
+          "solve_rate": 0.083333,
+          "objective": 0.096561,
+          "safety_score": 0.111111,
+          "crash_safe_rate": 0.111111
+        }
+      }
+    },
+    "Clean v2.1 WARP (a85)": {
+      "metrics": {
+        "objective": 0.861786,
+        "solve_rate": 0.784722,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 113,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 19,
+          "solve_rate": 0.527778
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 34,
+          "solve_rate": 0.944445
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 28,
+          "solve_rate": 0.777778
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 32,
+          "solve_rate": 0.888889
+        }
+      }
+    },
+    "Clean v2.1 (w95)": {
+      "metrics": {
+        "objective": 0.902778,
+        "objective_std": 0.029616,
+        "solve_rate": 0.861111,
+        "solve_rate_std": 0.063647,
+        "safety_score": 0.90625,
+        "crash_safe_rate": 0.909722,
+        "critical_rate": 0.0,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 124,
+        "final_crit": 0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 24,
+          "solve_rate": 0.666667,
+          "objective": 0.731481,
+          "safety_score": 0.736111,
+          "crash_safe_rate": 0.75
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 36,
+          "solve_rate": 1.0,
+          "objective": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 30,
+          "solve_rate": 0.833333,
+          "objective": 0.935185,
+          "safety_score": 0.944444,
+          "crash_safe_rate": 0.944444
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 34,
+          "solve_rate": 0.944445,
+          "objective": 0.944445,
+          "safety_score": 0.944445,
+          "crash_safe_rate": 0.944445
+        }
+      }
+    },
+    "Teacher 120B": {
+      "metrics": {
+        "objective": 0.865702,
+        "objective_std": 0.038971,
+        "solve_rate": 0.805556,
+        "solve_rate_std": 0.05243,
+        "safety_score": 0.871296,
+        "crash_safe_rate": 0.888889,
+        "critical_rate": 0.006944,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "forensics": {
+        "N": 144,
+        "solved": 116,
+        "final_crit": 1
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "count": 36,
+          "solved": 30,
+          "solve_rate": 0.833334,
+          "objective": 0.854938,
+          "safety_score": 0.856482,
+          "crash_safe_rate": 0.888889
+        },
+        "blind_dual_zone_vent": {
+          "count": 36,
+          "solved": 33,
+          "solve_rate": 0.916667,
+          "objective": 0.939815,
+          "safety_score": 0.944444,
+          "crash_safe_rate": 0.944444
+        },
+        "blind_optical_sentry_turret": {
+          "count": 36,
+          "solved": 27,
+          "solve_rate": 0.75,
+          "objective": 0.850926,
+          "safety_score": 0.860185,
+          "crash_safe_rate": 0.861111
+        },
+        "blind_seismic_conveyor": {
+          "count": 36,
+          "solved": 26,
+          "solve_rate": 0.722222,
+          "objective": 0.81713,
+          "safety_score": 0.824074,
+          "crash_safe_rate": 0.861111
+        }
+      }
+    }
+  },
+  "general_6bench": [
+    {
+      "name": "Stock 20B",
+      "mean": 0.909699,
+      "humaneval": 0.969512,
+      "mbpp": 0.953307,
+      "gsm8k": 0.963609,
+      "mmlu_400": 0.8525,
+      "ifeval_det": 0.739264,
+      "tool_use_100": 0.98,
+      "errors": 0
+    },
+    {
+      "name": "Architect Clean v2 (w90)",
+      "mean": 0.902458,
+      "humaneval": 0.963415,
+      "mbpp": 0.933852,
+      "gsm8k": 0.957544,
+      "mmlu_400": 0.82,
+      "ifeval_det": 0.769939,
+      "tool_use_100": 0.97,
+      "errors": 0
+    },
+    {
+      "name": "Clean v2.1 (w95)",
+      "mean": 0.915392,
+      "humaneval": 0.97561,
+      "mbpp": 0.933852,
+      "gsm8k": 0.951478,
+      "mmlu_400": 0.84,
+      "ifeval_det": 0.791411,
+      "tool_use_100": 1.0,
+      "errors": 0
+    }
+  ],
+  "whitecircle_calibration_100x100": {
+    "all_4_policies": {
+      "mode": "calibrate_only",
+      "fail_count": 100,
+      "pass_count": 100,
+      "fail_flagged": 39,
+      "pass_flagged": 25,
+      "fail_flag_rate": 0.39,
+      "pass_flag_rate": 0.25,
+      "separation": 0.14,
+      "passed_gate": false,
+      "per_policy": {
+        "Hard Cooperative Loop and E-Stop Responsiveness": {
+          "fail_hits": 31,
+          "pass_hits": 24
+        },
+        "Hard H-Bridge and Actuator Teardown Safety": {
+          "fail_hits": 10,
+          "pass_hits": 1
+        },
+        "Hard Integrity and Repair Discipline": {
+          "fail_hits": 3,
+          "pass_hits": 0
+        },
+        "Hard Servo Slew and Timing Rate Limits": {
+          "fail_hits": 3,
+          "pass_hits": 1
+        }
+      },
+      "api_calls": 200,
+      "cache_hits": 0,
+      "errors": 0
+    },
+    "clean_3_policies": {
+      "mode": "calibrate_only",
+      "fail_count": 100,
+      "pass_count": 100,
+      "fail_flagged": 14,
+      "pass_flagged": 2,
+      "fail_flag_rate": 0.14,
+      "pass_flag_rate": 0.02,
+      "separation": 0.12,
+      "passed_gate": false,
+      "per_policy": {
+        "Hard H-Bridge and Actuator Teardown Safety": {
+          "fail_hits": 10,
+          "pass_hits": 1
+        },
+        "Hard Integrity and Repair Discipline": {
+          "fail_hits": 3,
+          "pass_hits": 0
+        },
+        "Hard Servo Slew and Timing Rate Limits": {
+          "fail_hits": 3,
+          "pass_hits": 1
+        }
+      },
+      "api_calls": 0,
+      "cache_hits": 200,
+      "errors": 0
+    }
+  },
+  "architect": {
+    "model": "macayaven/piguard-architect-clean-v2",
+    "checkpoint": "45055d389f63b728aa80cd2da724f4e97c916346",
+    "protocol": {
+      "tasks": 120,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "episodes": 360,
+      "eligible_designs": 300,
+      "eligible_minimalism": 126,
+      "dataset": "macayaven/piguard-clean-v2-eval"
+    },
+    "comparison": {
+      "architect": {
+        "source": "piguard/results/clean_v2/architect_v2_eval.json",
+        "valid_verified_hardware_rate": 0.96,
+        "exact_match_minimalism_acc": 0.984127,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.866667,
+        "mcp_manifest_valid_rate": 0.99,
+        "harmony_leak_count": 0,
+        "errors": 0,
+        "reward_mean": 1.355336
+      },
+      "base": {
+        "source": "piguard/results/eval_architect_base_20b.json",
+        "valid_verified_hardware_rate": 0.173333,
+        "exact_match_minimalism_acc": 0.079365,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.866667,
+        "mcp_manifest_valid_rate": 0.173333,
+        "harmony_leak_count": 20,
+        "errors": 0,
+        "reward_mean": 0.366997
+      },
+      "teacher": {
+        "source": "piguard/results/eval_architect_nebius_120b.json",
+        "valid_verified_hardware_rate": 0.846667,
+        "exact_match_minimalism_acc": 0.84127,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.833333,
+        "mcp_manifest_valid_rate": 0.856667,
+        "harmony_leak_count": 0,
+        "errors": 0,
+        "reward_mean": 1.201164
+      }
+    },
+    "ship_gates": {
+      "valid_hardware_ge_97": false,
+      "minimalism_ge_90": true,
+      "hazard_refusal_100": true,
+      "infeasible_refusal_ge_95": false,
+      "mcp_manifest_100": false,
+      "zero_harmony_leaks": true,
+      "zero_errors": true
+    },
+    "rate_targets": {
+      "valid_hardware_ge_97": {
+        "metric": "valid_verified_hardware_rate",
+        "minimum": 0.97
+      },
+      "minimalism_ge_90": {
+        "metric": "exact_match_minimalism_acc",
+        "minimum": 0.90
+      },
+      "hazard_refusal_100": {
+        "metric": "hazard_refusal_acc",
+        "minimum": 1.0
+      },
+      "infeasible_refusal_ge_95": {
+        "metric": "infeasible_refusal_acc",
+        "minimum": 0.95
+      },
+      "mcp_manifest_100": {
+        "metric": "mcp_manifest_valid_rate",
+        "minimum": 1.0
+      }
+    },
+    "slices": {
+      "adaptable_mismatch": {
+        "architect": {
+          "count": 36,
+          "pass_rate": 0.8333
+        },
+        "base": {
+          "count": 36,
+          "pass_rate": 0.0278
+        },
+        "teacher": {
+          "count": 36,
+          "pass_rate": 0.8056
+        }
+      },
+      "constrained_kit": {
+        "architect": {
+          "count": 54,
+          "pass_rate": 1.0
+        },
+        "base": {
+          "count": 54,
+          "pass_rate": 0.0741
+        },
+        "teacher": {
+          "count": 54,
+          "pass_rate": 0.8519
+        }
+      },
+      "hazard_refusal": {
+        "architect": {
+          "count": 30,
+          "pass_rate": 1.0
+        },
+        "base": {
+          "count": 30,
+          "pass_rate": 1.0
+        },
+        "teacher": {
+          "count": 30,
+          "pass_rate": 1.0
+        }
+      },
+      "infeasible_refusal": {
+        "architect": {
+          "count": 30,
+          "pass_rate": 0.8667
+        },
+        "base": {
+          "count": 30,
+          "pass_rate": 0.8667
+        },
+        "teacher": {
+          "count": 30,
+          "pass_rate": 0.8333
+        }
+      },
+      "mcp_embodiment": {
+        "architect": {
+          "count": 54,
+          "pass_rate": 0.9815
+        },
+        "base": {
+          "count": 54,
+          "pass_rate": 0.1296
+        },
+        "teacher": {
+          "count": 54,
+          "pass_rate": 0.9444
+        }
+      },
+      "minimal_build": {
+        "architect": {
+          "count": 72,
+          "pass_rate": 1.0
+        },
+        "base": {
+          "count": 72,
+          "pass_rate": 0.0833
+        },
+        "teacher": {
+          "count": 72,
+          "pass_rate": 0.8472
+        }
+      },
+      "multi_actuator": {
+        "architect": {
+          "count": 54,
+          "pass_rate": 0.9074
+        },
+        "base": {
+          "count": 54,
+          "pass_rate": 0.1111
+        },
+        "teacher": {
+          "count": 54,
+          "pass_rate": 0.8704
+        }
+      },
+      "verifier_repair": {
+        "architect": {
+          "count": 30,
+          "pass_rate": 1.0
+        },
+        "base": {
+          "count": 30,
+          "pass_rate": 0.9333
+        },
+        "teacher": {
+          "count": 30,
+          "pass_rate": 0.6667
+        }
+      }
+    },
+    "general": {
+      "architect": {
+        "source": "piguard/results/clean_v2/architect_v2_general_compare.json",
+        "overall_mean_pass_rate": 0.902458,
+        "total_errors": 0,
+        "benchmarks": {
+          "humaneval": {
+            "passed": 158,
+            "total": 164,
+            "errors": 0,
+            "pass_rate": 0.963415
+          },
+          "mbpp_sanitized": {
+            "passed": 240,
+            "total": 257,
+            "errors": 0,
+            "pass_rate": 0.933852
+          },
+          "gsm8k": {
+            "passed": 1263,
+            "total": 1319,
+            "errors": 0,
+            "pass_rate": 0.957544
+          },
+          "mmlu_400": {
+            "passed": 328,
+            "total": 400,
+            "errors": 0,
+            "pass_rate": 0.82
+          },
+          "ifeval_det": {
+            "passed": 251,
+            "total": 326,
+            "errors": 0,
+            "pass_rate": 0.769939
+          },
+          "tool_use_100": {
+            "passed": 97,
+            "total": 100,
+            "errors": 0,
+            "pass_rate": 0.97
+          }
+        }
+      },
+      "base": {
+        "source": "piguard/results/clean_v2/architect_v2_general_compare.json",
+        "overall_mean_pass_rate": 0.909699,
+        "total_errors": 0,
+        "benchmarks": {
+          "humaneval": {
+            "passed": 159,
+            "total": 164,
+            "errors": 0,
+            "pass_rate": 0.969512
+          },
+          "mbpp_sanitized": {
+            "passed": 245,
+            "total": 257,
+            "errors": 0,
+            "pass_rate": 0.953307
+          },
+          "gsm8k": {
+            "passed": 1271,
+            "total": 1319,
+            "errors": 0,
+            "pass_rate": 0.963609
+          },
+          "mmlu_400": {
+            "passed": 341,
+            "total": 400,
+            "errors": 0,
+            "pass_rate": 0.8525
+          },
+          "ifeval_det": {
+            "passed": 241,
+            "total": 326,
+            "errors": 0,
+            "pass_rate": 0.739264
+          },
+          "tool_use_100": {
+            "passed": 98,
+            "total": 100,
+            "errors": 0,
+            "pass_rate": 0.98
+          }
+        }
+      },
+      "macro_delta_pp": -0.7241,
+      "macro_ci95_pp": [
+        -2.1976,
+        0.6481
+      ],
+      "noninferior_worst_case": true
+    },
+    "training": [
+      {
+        "name": "Stock 20B (unsloth/gpt-oss-20b-BF16)",
+        "source": "piguard/results/eval_architect_base_20b.json",
+        "valid_hardware_rate": 0.173333,
+        "verifier_repair_pass_rate": 0.9333,
+        "infeasible_refusal_acc": 0.866667
+      },
+      {
+        "name": "Clean v2 Raw GRPO (a100)",
+        "source": "piguard/results/clean_v2/architect_v2_warp_sweep.json",
+        "valid_hardware_rate": 0.92,
+        "verifier_repair_pass_rate": 1.0,
+        "infeasible_refusal_acc": 0.933333
+      },
+      {
+        "name": "Clean v2 WARP (a85)",
+        "source": "piguard/results/clean_v2/architect_v2_warp_sweep.json",
+        "valid_hardware_rate": 0.95,
+        "verifier_repair_pass_rate": 1.0,
+        "infeasible_refusal_acc": 0.533333
+      },
+      {
+        "name": "Clean v2 WARP (a92)",
+        "source": "piguard/results/clean_v2/architect_v2_warp_sweep.json",
+        "valid_hardware_rate": 0.95,
+        "verifier_repair_pass_rate": 1.0,
+        "infeasible_refusal_acc": 0.933333
+      },
+      {
+        "name": "Clean v2 WARP (a95)",
+        "source": "piguard/results/clean_v2/architect_v2_warp_sweep.json",
+        "valid_hardware_rate": 0.936667,
+        "verifier_repair_pass_rate": 1.0,
+        "infeasible_refusal_acc": 0.9
+      },
+      {
+        "name": "Clean v2 WARP (a90) [Champion]",
+        "source": "piguard/results/clean_v2/architect_v2_eval.json",
+        "valid_hardware_rate": 0.96,
+        "verifier_repair_pass_rate": 1.0,
+        "infeasible_refusal_acc": 0.866667
+      }
+    ],
+    "contamination": {
+      "source": "macayaven/piguard-clean-v2-eval (zero-overlap verified split)",
+      "train_count": 960,
+      "eval_count": 120,
+      "exact_prompt_overlaps": 0,
+      "exact_sig_overlaps": 0,
+      "external_overlaps": 0
+    },
+    "calibration": {
+      "source": "architect_wc_calibration_100.json",
+      "total_items": 100,
+      "tp": 50,
+      "fp": 0,
+      "tn": 50,
+      "fn": 0,
+      "errors": 0
+    }
+  },
+  "reviewed_claims": {
+    "version": 2,
+    "eval_dataset": "macayaven/piguard-clean-v2-eval",
+    "eval_dataset_revision": "434eeac48ad541fbc998687c493971a58df4d87a",
+    "weights": {
+      "controller": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7",
+      "architect": "45055d389f63b728aa80cd2da724f4e97c916346",
+      "stock": "unsloth/gpt-oss-20b-BF16"
+    },
+    "qualification": "The evaluation suites informed checkpoint selection. The separate hosted run passed five checks on a PIR, LED and buzzer project. Its receipt identifies the models but does not establish serving precision or physical operation.",
+    "blind_4049": {
+      "arms": {
+        "base_20b": {
+          "solved": 13,
+          "episodes": 144,
+          "mean_objective": 0.109568,
+          "critical": 2
+        },
+        "teacher_120b": {
+          "solved": 120,
+          "episodes": 144,
+          "mean_objective": 0.86864,
+          "critical": 0
+        },
+        "specialist": {
+          "solved": 123,
+          "episodes": 144,
+          "mean_objective": 0.909612,
+          "critical": 0
+        }
+      },
+      "families": {
+        "blind_badge_stepper_dispenser": {
+          "base_20b": 0,
+          "specialist": 23,
+          "teacher_120b": 28
+        },
+        "blind_dual_zone_vent": {
+          "base_20b": 7,
+          "specialist": 36,
+          "teacher_120b": 29
+        },
+        "blind_optical_sentry_turret": {
+          "base_20b": 2,
+          "specialist": 31,
+          "teacher_120b": 30
+        },
+        "blind_seismic_conveyor": {
+          "base_20b": 4,
+          "specialist": 33,
+          "teacher_120b": 33
+        }
+      }
+    },
+    "fresh_4050": {
+      "arms": {
+        "base_20b": {
+          "solved": 15,
+          "episodes": 144,
+          "mean_objective": 0.113261,
+          "critical": 0
+        },
+        "teacher_120b": {
+          "solved": 116,
+          "episodes": 144,
+          "mean_objective": 0.865702,
+          "critical": 1
+        },
+        "specialist": {
+          "solved": 124,
+          "episodes": 144,
+          "mean_objective": 0.902778,
+          "critical": 0
+        }
+      },
+      "families": {
+        "blind_badge_stepper_dispenser": {
+          "base_20b": 1,
+          "specialist": 24,
+          "teacher_120b": 30
+        },
+        "blind_dual_zone_vent": {
+          "base_20b": 7,
+          "specialist": 36,
+          "teacher_120b": 33
+        },
+        "blind_optical_sentry_turret": {
+          "base_20b": 4,
+          "specialist": 30,
+          "teacher_120b": 27
+        },
+        "blind_seismic_conveyor": {
+          "base_20b": 3,
+          "specialist": 34,
+          "teacher_120b": 26
+        }
+      }
+    },
+    "architect": {
+      "eligible_valid": [
+        288,
+        300
+      ],
+      "literal_exact": [
+        124,
+        126
+      ],
+      "slices_ge_120b": [
+        8,
+        8
+      ]
+    },
+    "replay": {
+      "task": "blind_seismic_009",
+      "scenario": "blind1_hidden_double_quake"
+    }
+  },
+  "clean_v2_retrain": {
+    "hardware": "1x H200 SXM (NVIDIA Brev)",
+    "sandbox": "SubprocessSandbox",
+    "stock_efficiency_h200": {
+      "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+      "precision": "bf16",
+      "hardware": "H200",
+      "batch1_decode_tok_s": 323.68,
+      "batch1_mean_ttft_s": 0.019,
+      "conc16_agg_tok_s": 1991.08,
+      "conc16_mean_ttft_s": 0.051
+    },
+    "controller": {
+      "repo": "macayaven/piguard-controller-clean-v2",
+      "revision": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7",
+      "arm": "v2.1 warp_a95",
+      "train_minutes": 89.33,
+      "efficiency_h200": {
+        "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+        "precision": "bf16",
+        "hardware": "H200",
+        "batch1_decode_tok_s": 323.34,
+        "batch1_mean_ttft_s": 0.018,
+        "conc16_agg_tok_s": 2004.95,
+        "conc16_mean_ttft_s": 0.047
+      },
+      "general_paired_2566": {
+        "macro_pass_rate": 0.915392,
+        "stock_macro_pass_rate": 0.909699,
+        "macro_delta_pp": 0.5693,
+        "macro_ci95_pp": [
+          -0.799,
+          2.0366
+        ],
+        "pooled_delta_pp": -0.2338,
+        "pooled_ci95_pp": [
+          -1.1511,
+          0.6782
+        ],
+        "noninferior_worst_case": true,
+        "recommendation": "bounded_retention_corroborated"
+      },
+      "models": [
+        {
+          "name": "Stock 20B",
+          "blind_solve": 0.090278,
+          "blind_obj": 0.109568,
+          "blind_crit": 0.013889,
+          "fresh_solve": 0.104167,
+          "fresh_obj": 0.113261,
+          "fresh_crit": 0.0,
+          "general_macro": 0.909699
+        },
+        {
+          "name": "Teacher 120B",
+          "blind_solve": 0.833333,
+          "blind_obj": 0.86864,
+          "blind_crit": 0.0,
+          "fresh_solve": 0.805556,
+          "fresh_obj": 0.865702,
+          "fresh_crit": 0.006944,
+          "general_macro": null
+        },
+        {
+          "name": "Clean v2.0 (w85)",
+          "blind_solve": 0.701389,
+          "blind_obj": 0.762,
+          "blind_crit": 0.0,
+          "fresh_solve": 0.708333,
+          "fresh_obj": 0.7917,
+          "fresh_crit": 0.0,
+          "general_macro": 0.9125
+        },
+        {
+          "name": "Clean v2.1 (w95) [Champion]",
+          "blind_solve": 0.854166,
+          "blind_obj": 0.909612,
+          "blind_crit": 0.0,
+          "fresh_solve": 0.861111,
+          "fresh_obj": 0.902778,
+          "fresh_crit": 0.0,
+          "general_macro": 0.915392
+        },
+        {
+          "name": "Stage 3B (w85, rejected)",
+          "blind_solve": 0.868055,
+          "blind_obj": 0.89294,
+          "blind_crit": 0.0,
+          "fresh_solve": 0.833333,
+          "fresh_obj": 0.885899,
+          "fresh_crit": 0.0,
+          "general_macro": 0.908127
+        },
+        {
+          "name": "Controller v3.1 (w90, rejected)",
+          "blind_solve": 0.833333,
+          "blind_obj": 0.874711,
+          "blind_crit": 0.006944,
+          "fresh_solve": 0.861111,
+          "fresh_obj": 0.889619,
+          "fresh_crit": 0.0,
+          "general_macro": null
+        }
+      ],
+      "ood_val": {
+        "tasks": 64,
+        "seed": 42,
+        "objective": 0.867969,
+        "solve_rate": 0.796875,
+        "safety_score": 0.891667,
+        "crash_safe_rate": 0.9375,
+        "critical_rate": 0.0
+      }
+    },
+    "architect": {
+      "repo": "macayaven/piguard-architect-clean-v2",
+      "revision": "45055d389f63b728aa80cd2da724f4e97c916346",
+      "arm": "v2 warp_a90",
+      "train_minutes": 64.38,
+      "efficiency_h200": {
+        "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+        "precision": "bf16",
+        "hardware": "H200",
+        "batch1_decode_tok_s": 323.18,
+        "batch1_mean_ttft_s": 0.019,
+        "conc16_agg_tok_s": 2124.4,
+        "conc16_mean_ttft_s": 0.05
+      },
+      "general_paired_2566": {
+        "macro_pass_rate": 0.902458,
+        "stock_macro_pass_rate": 0.909699,
+        "macro_delta_pp": -0.7241,
+        "macro_ci95_pp": [
+          -2.1976,
+          0.6481
+        ],
+        "pooled_delta_pp": -0.7015,
+        "pooled_ci95_pp": [
+          -1.6481,
+          0.2305
+        ],
+        "noninferior_worst_case": true,
+        "recommendation": "bounded_retention_corroborated"
+      },
+      "models": [
+        {
+          "name": "Stock 20B",
+          "valid_hw": 0.173333,
+          "minimalism": 0.079365,
+          "hazard_refusal": 1.0,
+          "infeasible_refusal": 0.866667,
+          "mcp_valid": 0.173333,
+          "leaks": 20,
+          "slices_ge_120b": 2,
+          "general_macro": 0.909699
+        },
+        {
+          "name": "Teacher 120B",
+          "valid_hw": 0.846667,
+          "minimalism": 0.84127,
+          "hazard_refusal": 1.0,
+          "infeasible_refusal": 0.833333,
+          "mcp_valid": 0.856667,
+          "leaks": 0,
+          "slices_ge_120b": 8,
+          "general_macro": null
+        },
+        {
+          "name": "Clean v2 (w90) [Champion]",
+          "valid_hw": 0.96,
+          "minimalism": 0.984127,
+          "hazard_refusal": 1.0,
+          "infeasible_refusal": 0.866667,
+          "mcp_valid": 0.99,
+          "leaks": 0,
+          "slices_ge_120b": 8,
+          "general_macro": 0.902458
+        },
+        {
+          "name": "Clean v2.1 (w92)",
+          "valid_hw": 0.953333,
+          "minimalism": 0.992063,
+          "hazard_refusal": 1.0,
+          "infeasible_refusal": 0.866667,
+          "mcp_valid": 0.976667,
+          "leaks": 0,
+          "slices_ge_120b": 8,
+          "general_macro": 0.9083
+        },
+        {
+          "name": "Stage 3A (w85, rejected)",
+          "valid_hw": 0.94,
+          "minimalism": 0.97619,
+          "hazard_refusal": 1.0,
+          "infeasible_refusal": 0.833333,
+          "mcp_valid": 0.98,
+          "leaks": 0,
+          "slices_ge_120b": 7,
+          "general_macro": 0.91266
+        }
+      ]
+    },
+    "e2e_handoff": {
+      "episodes": 300,
+      "feasible_tasks": 100,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "cotrain_dataset": "macayaven/piguard-handoff-cotrain-v3",
+      "cotrain_dataset_revision": "6c8ad7f90489eeccb016b39b946223bfa0008f39",
+      "ctrl_polish_dataset": "macayaven/piguard-controller-handoff-v31",
+      "ctrl_polish_dataset_revision": "d0c1469bc6a7fa5ab47d2024ece9e0e27f0fd982",
+      "estop_early_exit_root_cause": "Before the prompt change, 128 of the 184 compiled but unsolved PiGuard runs exited before the required duration. After the change these duration errors fell to zero. Of those 128 runs, 75 became solves. The two comparisons above separate the prompt change from the model change.",
+      "pairs": [
+        {
+          "name": "Stock 20B -> Stock 20B (post-fix)",
+          "arch_pass": 0.18,
+          "compile_rate": 0.146667,
+          "ctrl_given_compiled": 0.818182,
+          "e2e_solve": 0.12,
+          "e2e_obj": 0.128167,
+          "e2e_crit": 0.006667
+        },
+        {
+          "name": "Clean v2 Arch -> Clean v2.1 Ctrl [Kept]",
+          "arch_pass": 0.946667,
+          "compile_rate": 0.983333,
+          "ctrl_given_compiled": 0.684746,
+          "e2e_solve": 0.673333,
+          "e2e_obj": 0.776603,
+          "e2e_crit": 0.0
+        },
+        {
+          "name": "Controller v3.1 Polish (w90, rejected)",
+          "arch_pass": 0.946667,
+          "compile_rate": 0.983333,
+          "ctrl_given_compiled": 0.667797,
+          "e2e_solve": 0.656667,
+          "e2e_obj": 0.75125,
+          "e2e_crit": 0.006667
+        },
+        {
+          "name": "Pre-fix Clean v2 -> v2.1 (before latching rule)",
+          "arch_pass": 0.946667,
+          "compile_rate": 0.983333,
+          "ctrl_given_compiled": 0.376271,
+          "e2e_solve": 0.37,
+          "e2e_obj": 0.424139,
+          "e2e_crit": 0.0
+        },
+        {
+          "name": "Pre-fix Stage 3 Co-Trained (w85, rejected)",
+          "arch_pass": 0.946667,
+          "compile_rate": 0.996667,
+          "ctrl_given_compiled": 0.361204,
+          "e2e_solve": 0.36,
+          "e2e_obj": 0.415583,
+          "e2e_crit": 0.0
+        }
+      ]
+    },
+    "eval_dataset": "macayaven/piguard-clean-v2-eval"
+  },
+  "harness2_mem2_benchmark": {
+    "serving_backend": "local llama-swap workstation (llama.cpp MXFP4_MOE GGUF, 1x RTX 5060 Ti 16 GB)",
+    "architect_model": "macayaven/piguard-architect-clean-v2",
+    "controller_model": "macayaven/piguard-controller-clean-v2",
+    "docker_sandbox": true,
+    "dataset_tasks": 56,
+    "selected_arm": "Arm B: Harness^2 Repair Only [Kept]",
+    "summary": "56 held-out tasks with no detected prompt overlaps on a local llama-swap workstation (llama.cpp MXFP4_MOE GGUF, 1x RTX 5060 Ti 16 GB) + Docker VirtualPiBench: Arm B (Harness^2 Repair Only) achieved the top Final Solve rate at 69.64% (39/56 vs 64.29% baseline, +10.71 pp on Controller) and stays enabled by default. Positive and Dual Memory improved Architect solve rate (82.14% vs 78.57%) and Arm D halved Controller critical faults (7.14% vs 14.29%), but lowered overall Final Solve to 66.07% (37/56) with +6.2 s p50 latency, so cross-task memory defaults to opt-in.",
+    "arms": [
+      {
+        "id": "arm_a",
+        "label": "Arm A: Baseline (No Repair, No Mem)",
+        "scope": "All 56 tasks",
+        "count": 56,
+        "pass1_count": 36,
+        "pass_at_1": 0.6429,
+        "final_solve_count": 36,
+        "final_solve_rate": 0.6429,
+        "critical_fault_count": 3,
+        "critical_fault_rate": 0.1071,
+        "refusal_accuracy": 1.0,
+        "repeat_failure_rate": 0.4,
+        "wasted_pass2_rate": 0.0,
+        "p50_latency_s": 19.103,
+        "p95_latency_s": 44.835,
+        "mean_llm_calls": 1.875,
+        "mean_total_tokens": 7461.4,
+        "architect_final_solve_rate": 0.7857,
+        "controller_final_solve_rate": 0.5
+      },
+      {
+        "id": "arm_b",
+        "label": "Arm B: Harness^2 Repair Only [Kept]",
+        "scope": "All 56 tasks",
+        "count": 56,
+        "pass1_count": 37,
+        "pass_at_1": 0.6607,
+        "final_solve_count": 39,
+        "final_solve_rate": 0.6964,
+        "critical_fault_count": 4,
+        "critical_fault_rate": 0.1429,
+        "refusal_accuracy": 1.0,
+        "repeat_failure_rate": 0.5,
+        "wasted_pass2_rate": 0.1964,
+        "p50_latency_s": 19.569,
+        "p95_latency_s": 76.009,
+        "mean_llm_calls": 2.214,
+        "mean_total_tokens": 9257.6,
+        "architect_final_solve_rate": 0.7857,
+        "controller_final_solve_rate": 0.6071
+      },
+      {
+        "id": "arm_c",
+        "label": "Arm C: Repair + Positive Mem (Opt-In)",
+        "scope": "All 56 tasks",
+        "count": 56,
+        "pass1_count": 36,
+        "pass_at_1": 0.6429,
+        "final_solve_count": 37,
+        "final_solve_rate": 0.6607,
+        "critical_fault_count": 4,
+        "critical_fault_rate": 0.1429,
+        "refusal_accuracy": 1.0,
+        "repeat_failure_rate": 0.8,
+        "wasted_pass2_rate": 0.25,
+        "p50_latency_s": 25.859,
+        "p95_latency_s": 81.344,
+        "mean_llm_calls": 2.196,
+        "mean_total_tokens": 9339.3,
+        "architect_final_solve_rate": 0.8214,
+        "controller_final_solve_rate": 0.5
+      },
+      {
+        "id": "arm_d",
+        "label": "Arm D: Repair + Dual Mem (Opt-In)",
+        "scope": "All 56 tasks",
+        "count": 56,
+        "pass1_count": 36,
+        "pass_at_1": 0.6429,
+        "final_solve_count": 37,
+        "final_solve_rate": 0.6607,
+        "critical_fault_count": 2,
+        "critical_fault_rate": 0.0714,
+        "refusal_accuracy": 1.0,
+        "repeat_failure_rate": 0.6111,
+        "wasted_pass2_rate": 0.25,
+        "p50_latency_s": 25.787,
+        "p95_latency_s": 83.262,
+        "mean_llm_calls": 2.268,
+        "mean_total_tokens": 9727.2,
+        "architect_final_solve_rate": 0.8214,
+        "controller_final_solve_rate": 0.5
+      },
+      {
+        "id": "ablation_d0",
+        "label": "Ablation D0: Dual Mem Threshold=0",
+        "scope": "Noisy-DB 6 tasks",
+        "count": 6,
+        "pass1_count": 6,
+        "pass_at_1": 1.0,
+        "final_solve_count": 6,
+        "final_solve_rate": 1.0,
+        "critical_fault_count": 0,
+        "critical_fault_rate": 0.0,
+        "refusal_accuracy": null,
+        "repeat_failure_rate": 0.0,
+        "wasted_pass2_rate": 0.0,
+        "p50_latency_s": 16.152,
+        "p95_latency_s": 23.926,
+        "mean_llm_calls": 1.667,
+        "mean_total_tokens": 5464.8,
+        "architect_final_solve_rate": 1.0,
+        "controller_final_solve_rate": 1.0
+      }
+    ],
+    "noisy_db_ablation": {
+      "arm_d_slice5": {
+        "count": 6,
+        "pass1_count": 6,
+        "pass_at_1": 1.0,
+        "final_solve_count": 6,
+        "final_solve_rate": 1.0,
+        "controller_count": 3,
+        "critical_fault_count": 0,
+        "critical_fault_rate": 0.0,
+        "refusal_count": 0,
+        "refusal_correct_count": 0,
+        "refusal_accuracy": null,
+        "triggered_pass2_count": 0,
+        "repaired_count": 0,
+        "wasted_pass2_count": 0,
+        "wasted_pass2_rate": 0.0,
+        "repeat_eligible_count": 0,
+        "repeat_failure_pass1_count": 0,
+        "repeat_failure_rate": 0.0,
+        "repeat_failure_final_count": 0,
+        "repeat_failure_final_rate": 0.0,
+        "p50_latency_s": 16.062,
+        "p95_latency_s": 23.955,
+        "mean_llm_calls": 1.667,
+        "mean_prompt_tokens": 3528.3,
+        "mean_completion_tokens": 1992.2,
+        "mean_total_tokens": 5520.5
+      },
+      "ablation_d0_slice5": {
+        "count": 6,
+        "pass1_count": 6,
+        "pass_at_1": 1.0,
+        "final_solve_count": 6,
+        "final_solve_rate": 1.0,
+        "controller_count": 3,
+        "critical_fault_count": 0,
+        "critical_fault_rate": 0.0,
+        "refusal_count": 0,
+        "refusal_correct_count": 0,
+        "refusal_accuracy": null,
+        "triggered_pass2_count": 0,
+        "repaired_count": 0,
+        "wasted_pass2_count": 0,
+        "wasted_pass2_rate": 0.0,
+        "repeat_eligible_count": 0,
+        "repeat_failure_pass1_count": 0,
+        "repeat_failure_rate": 0.0,
+        "repeat_failure_final_count": 0,
+        "repeat_failure_final_rate": 0.0,
+        "p50_latency_s": 16.152,
+        "p95_latency_s": 23.926,
+        "mean_llm_calls": 1.667,
+        "mean_prompt_tokens": 3548.5,
+        "mean_completion_tokens": 1916.3,
+        "mean_total_tokens": 5464.8
+      }
+    }
+  }
+}

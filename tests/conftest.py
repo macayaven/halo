@@ -21,6 +21,7 @@ from tests.gpu.manifest import ALL_MARKERS
 
 _EXTRA_MARKERS = {
     "cpu": "CPU-only test (no GPU required)",
+    "submission_gate": "Live competition submission release readiness gate",
 }
 
 

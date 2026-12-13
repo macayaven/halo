@@ -1,0 +1,1954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Turn your robotics idea into a prototype | PiGuard Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='8' fill='%23192c25'/%3E%3Cpath d='M20 6 32 10.5v9c0 6.4-5.3 11.6-12 14.5-6.7-2.9-12-8.1-12-14.5v-9Z' fill='none' stroke='%23dcf58a' stroke-width='2.4'/%3E%3Cpath d='M14 15h12m-9 0v9m6-9v7c0 1.3.8 2 2 2' fill='none' stroke='%23dcf58a' stroke-linecap='round' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/workbench.css">
+  <link rel="stylesheet" href="/static/freenove.css">
+</head>
+<body>
+  <a id="skip-to-main" class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a id="brand-home-btn" class="brand" href="#workbench" aria-label="PiGuard Studio home" data-studio-link>
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="8" fill="#192c25"/>
+          <path d="M20 6 32 10.5v9c0 6.4-5.3 11.6-12 14.5-6.7-2.9-12-8.1-12-14.5v-9Z" fill="none" stroke="#dcf58a" stroke-width="1.6"/>
+          <path d="M14 15h12m-9 0v9m6-9v7c0 1.3.8 2 2 2" fill="none" stroke="#dcf58a" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <span class="brand-title">PiGuard <span class="brand-accent">Studio</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a id="tab-prod-create" href="#workbench" data-studio-link aria-current="page">Workbench</a>
+        <a id="tab-res-arena" href="#replay" data-studio-link>Recorded tests</a>
+        <a id="tab-res-writeup" href="#benchmarks" data-studio-link>Benchmarks</a>
+        <a href="#guides" data-studio-link data-studio-group="guides">Guides</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <button type="button" id="theme-toggle" class="btn-ghost theme-toggle" aria-label="Dark theme" aria-pressed="false">
+          <svg class="theme-label-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="theme-label-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4m-10.6 10.6-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>
+          <span>Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <nav id="guide-topics" class="route-contents guide-topics" aria-label="Guide topics" hidden>
+      <a id="tab-prod-howto" href="#guides/how-it-works" data-studio-link>Getting started</a>
+      <a id="tab-prod-about" href="#hardware" data-studio-link>Hardware &amp; about</a>
+      <a id="tab-res-credits" href="#credits" data-studio-link>Credits</a>
+    </nav>
+
+    <div id="view-product" class="stack-lg">
+      <div class="tabs-shell">
+        <section id="panel-prod-create" aria-labelledby="workbench-title" data-studio-view="workbench">
+          <div class="panel-body stack-lg">
+            <header class="product-hero">
+              <div class="workbench-identity">
+                <h1 id="workbench-title" tabindex="-1">
+                  <span id="workbench-landing-title">Turn your robotics idea into a prototype</span>
+                  <span id="twin-title" hidden></span>
+                </h1>
+                <div class="product-hero-copy">
+                  <p>PiGuard designs the wiring and writes the code. Catch problems in simulation before you connect anything to your Raspberry Pi.</p>
+                  <div class="hero-actions">
+                    <button type="button" id="hero-start-btn" class="btn-primary">Start planning <span aria-hidden="true">↓</span></button>
+                    <a id="hero-conveyor-test" class="btn-secondary" href="#replay?task=blind_seismic_009&amp;scenario=blind1_hidden_double_quake" data-studio-link>See the conveyor belt safety test</a>
+                    <a class="hero-replay-link" href="#guides/how-it-works" data-studio-link>How it works <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <p class="hero-handoff"><strong>PiGuard Architect</strong> plans the wiring and a deterministic verifier checks it. <strong>PiGuard Controller</strong> writes the Python and Studio tests it against simulated faults. Both are fine-tuned from GPT-OSS-20B.</p>
+                  <p class="hero-proof">In a recorded test with two simulated tremors, the original program reversed the belt too soon. The PiGuard program waited before reversing.</p>
+                </div>
+              </div>
+            </header>
+            <div class="workflow-stepper" role="group" aria-label="Project creation steps">
+              <button type="button" class="step-pill" id="wf-step-1" aria-current="step"><span>1</span> Plan &amp; parts</button>
+              <button type="button" class="step-pill" id="wf-step-2" disabled title="Select or validate a build in Step 1 first"><span>2</span> Safety simulation</button>
+              <button type="button" class="step-pill" id="wf-step-3" disabled title="Open a project to practice wiring"><span>3</span> Guided wiring</button>
+            </div>
+
+            <p id="workflow-urgent-status" class="workflow-urgent-status" role="alert"></p>
+            <p id="workbench-route-status" class="muted workflow-summary" role="status"></p>
+            <p class="muted" data-project-status role="status" hidden></p>
+            <button type="button" class="btn-secondary" data-project-retry hidden>Retry opening project</button>
+
+            <!-- Step 1: Plan and parts -->
+            <div id="wf-pane-1" class="composer-shell stack-lg">
+              <article class="card stack-md planner-card">
+                <div id="planner-heading" class="section-head">
+                  <h2 id="step1-heading" tabindex="-1">Plan your build</h2>
+                  <div class="mode-switch" role="group" aria-label="Step 1 planning mode">
+                    <button type="button" id="studio-mode-ai" class="mode-btn" aria-pressed="true">AI planner</button>
+                    <button type="button" id="studio-mode-diy" class="mode-btn" aria-pressed="false">Manual wiring</button>
+                  </div>
+                </div>
+
+                <section id="ai-designer-pane" class="stack-md" aria-label="Conversation with the System Architect">
+                  <div id="planner-offline" hidden>
+                    <p class="muted" id="planner-health" role="status"></p>
+                  </div>
+                  <div id="propose-chat-log" class="chat-log" role="region" aria-label="Conversation transcript"></div>
+                  <div id="propose-status" class="sr-only" role="status" aria-atomic="true"></div>
+                  <form id="propose-form" class="stack-md">
+                    <div class="arena-controls" id="propose-revision" hidden>
+                      <strong></strong>
+                      <button type="button" class="btn-ghost">Clear selected proposal</button>
+                    </div>
+                    <label for="propose-input" class="field-label">What would you like to build?</label>
+                    <textarea id="propose-input" class="chat-input" maxlength="2000" placeholder="Build a greenhouse vent that opens when it gets too hot."></textarea>
+                    <div class="arena-controls">
+                      <button type="submit" id="propose-submit" class="btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>Send</button>
+                      <button type="button" class="btn-secondary composer-clear" id="propose-reset" disabled>
+                        <span class="composer-clear-icon" aria-hidden="true"></span>Clear conversation
+                      </button>
+                      <button type="button" class="btn-secondary" id="propose-undo" hidden>Undo clear</button>
+                    </div>
+                  </form>
+                  <div class="conversation-controls">
+                    <details id="planner-provider-details" class="workflow-provenance" hidden>
+                      <summary>Planner connection</summary>
+                      <p class="muted" id="planner-config"></p>
+                    </details>
+                    <p class="muted" data-resource-status="health" role="status"></p>
+                    <button type="button" class="btn-secondary" data-resource-retry="health" hidden>Retry Studio status</button>
+                  </div>
+                </section>
+
+                <div id="diy-workbench-pane" class="stack-md" hidden>
+                  <div class="stack-xs diy-start">
+                    <p>Load a wiring example or choose the parts for your circuit.</p>
+                    <div class="diy-examples" role="group" aria-label="Wiring examples">
+                      <button type="button" id="diy-preset-climate" class="btn-secondary diy-example" aria-labelledby="diy-climate-name" aria-describedby="diy-climate-description">
+                        <img src="/static/parts/dht11.png" width="36" height="36" alt="">
+                        <span>
+                          <strong id="diy-climate-name">Greenhouse fan</strong>
+                          <span id="diy-climate-description" class="diy-example-description">Temperature sensor, fan relay and display</span>
+                        </span>
+                      </button>
+                      <button type="button" id="diy-preset-sentry" class="btn-secondary diy-example" aria-labelledby="diy-motion-name" aria-describedby="diy-motion-description">
+                        <img src="/static/parts/pir.png" width="36" height="36" alt="">
+                        <span>
+                          <strong id="diy-motion-name">Motion sensor station</strong>
+                          <span id="diy-motion-description" class="diy-example-description">Motion sensor, servo and buzzer</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <section class="stack-xs diy-draft" aria-labelledby="diy-draft-title">
+                    <h3 id="diy-draft-title">Wiring draft</h3>
+
+                    <p class="status-hint" data-resource-status="catalog" role="status">Loading kit catalog…</p>
+                    <button type="button" class="btn-secondary" data-resource-retry="catalog" hidden>Retry kit catalog</button>
+
+                    <details id="diy-parts-picker" class="diy-parts-picker">
+                      <summary>
+                        <span id="diy-parts-label">Parts in this build</span>
+                        <span id="diy-draft-count" aria-live="polite" aria-atomic="true">0 parts</span>
+                        <span class="kit-chevron" aria-hidden="true"></span>
+                      </summary>
+                      <div class="diy-parts-content">
+                        <div class="diy-parts-actions" role="group" aria-label="Build parts presets">
+                          <button type="button" id="diy-select-all" class="btn-secondary" disabled>Select all parts</button>
+                          <button type="button" id="diy-select-basic" class="btn-secondary" disabled>Basic 4-part kit</button>
+                          <button type="button" id="diy-clear-all" class="btn-ghost">Clear parts</button>
+                        </div>
+                        <div id="diy-part-options" class="diy-part-options" role="group" aria-labelledby="diy-parts-label"></div>
+                      </div>
+                    </details>
+                    <p class="diy-included-parts" id="diy-included-parts" hidden></p>
+
+                    <details id="diy-pin-editor" class="project-details diy-pin-editor" hidden>
+                      <summary>Edit pin assignments</summary>
+                      <p class="diy-pin-help">Enter BCM GPIO numbers for signals. Physical header positions use different numbers. For I²C devices, enter an address such as 0x27.</p>
+                      <p id="diy-pending-pin-assignments" class="diy-pin-help" tabindex="-1" hidden>Preparing pin assignments…</p>
+                      <div id="diy-devices-editor" class="diy-device-cards"></div>
+                    </details>
+
+                    <button type="button" id="diy-validate-btn" class="btn-primary" disabled>Check wiring and simulate</button>
+                    <p class="status-hint" id="diy-status" role="status"></p>
+                    <div id="diy-validation-feedback" class="didactic-card" hidden></div>
+                  </section>
+
+                </div>
+
+                <details id="propose-project-ideas" class="project-details planner-project-ideas" hidden>
+                  <summary id="propose-ideas-title"
+                           data-ai-copy="Browse project ideas"
+                           data-manual-copy="Browse AI planner ideas">Browse project ideas</summary>
+                  <div class="stack-xs">
+                    <p id="propose-ideas-help" class="muted"
+                       data-ai-copy="Choose an idea to fill in your message. You can edit it before sending."
+                       data-manual-copy="Choose an idea to open an editable brief in the AI planner. You’ll keep your manual wiring draft.">Choose an idea to fill in your message. You can edit it before sending.</p>
+                    <ul id="propose-starters" role="list"></ul>
+                  </div>
+                </details>
+
+                <details id="project-details" class="project-details" hidden>
+                  <summary>Project guide</summary>
+                  <div class="project-guide-help stack-xs">
+                    <p class="muted" id="project-guide-help">Open a project to download its PDF guide.</p>
+                    <button type="button" id="project-details-export" class="btn-secondary pdf-cta-btn" aria-haspopup="dialog" aria-controls="pdf-export-dialog" hidden disabled>Download Project Guide (PDF)</button>
+                    <span class="status-hint" data-pdf-status role="status"></span>
+                  </div>
+                </details>
+              </article>
+
+              <aside class="planner-settings stack-md" aria-label="Project settings">
+                <section class="card stack-md kit-preview" aria-labelledby="kit-preview-title">
+                  <h2 class="kit-heading">
+                    <button type="button" id="kit-toggle-btn" class="kit-disclosure" aria-expanded="false" aria-controls="kit-inventory" disabled>
+                      <span class="kit-heading-copy">
+                        <span id="kit-preview-title">Parts for this project</span>
+                        <span id="kit-preview-count" aria-live="polite" aria-atomic="true">Loading parts…</span>
+                      </span>
+                      <span class="kit-toggle-action"><span id="kit-toggle-label">Choose parts</span><span class="kit-chevron" aria-hidden="true"></span></span>
+                    </button>
+                  </h2>
+                  <p class="muted">The planner can use any selected part. Try them all in simulation, or choose the ones you own.</p>
+                  <p class="muted" data-resource-status="catalog" role="status">Loading kit catalog…</p>
+                  <button type="button" class="btn-secondary" data-resource-retry="catalog" hidden>Retry kit catalog</button>
+                  <div id="kit-inventory" class="kit-inventory" hidden>
+                    <div class="kit-presets" role="group" aria-label="Kit presets">
+                      <button type="button" id="kit-select-all" class="btn-secondary">Full 14-Part Kit</button>
+                      <button type="button" id="kit-select-basic" class="btn-secondary">Basic 4-Part Kit</button>
+                      <button type="button" id="kit-clear-all" class="btn-ghost">Clear hardware</button>
+                    </div>
+                    <div id="kit-parts-grid" class="part-grid" role="group" aria-label="Hardware inventory"></div>
+                  </div>
+                </section>
+                <details class="card kit-tool-guide" id="kit-agent-guide">
+                  <summary class="kit-disclosure">
+                    <span>Let an AI assistant use your finished project</span>
+                    <span class="kit-assistant-status">
+                      <span id="mcp-preview-state" role="status">Off</span>
+                      <span class="kit-chevron" aria-hidden="true"></span>
+                    </span>
+                  </summary>
+                  <div class="kit-tool-guide-content">
+                    <p id="mcp-preview-help">An assistant can read sensors, update a display, and ask before running a motor.</p>
+                    <label class="mcp-toggle-chip">
+                      <input type="checkbox" id="mcp-enable-toggle" aria-describedby="mcp-preview-help" />
+                      <span>Include assistant controls in my plan</span>
+                    </label>
+                    <p class="muted">Model Context Protocol (MCP) is a standard way for assistants to call those tools.</p>
+                    <ul class="guide-bullets">
+                      <li><strong>Greenhouse assistant.</strong> Read temperature and humidity, then ask before opening the vent.</li>
+                      <li><strong>Desk scanner.</strong> Measure the distance to the nearest object, show it on the LCD, and ask before swiveling the sensor.</li>
+                    </ul>
+                    <p class="muted">Open a plan with assistant controls, then find <strong>Agent tools and simulator</strong> in <strong>Safety simulation</strong>. Try reading a sensor and approving a change on the simulated board.</p>
+                    <p class="muted">To build on a real Pi, start with <strong>Guided wiring</strong>. With a supported build and a passing simulation, use <strong>Live Raspberry Pi</strong> to check your connections.</p>
+                  </div>
+                </details>
+              </aside>
+
+            </div>
+
+            <dialog id="pdf-export-dialog" class="pdf-export-dialog" aria-labelledby="pdf-export-heading" aria-describedby="pdf-export-description">
+              <form id="pdf-export-form" class="stack-md">
+                <h2 id="pdf-export-heading" class="modal-title">Download Project Guide</h2>
+                <p id="pdf-export-description" class="muted">The title and notes appear on the PDF cover. Leave notes blank to use the project summary.</p>
+                <label class="stack-xs">
+                  <span class="field-label">Project title</span>
+                  <input type="text" id="pdf-export-title" class="text-input" maxlength="160" autofocus />
+                </label>
+                <label class="stack-xs">
+                  <span class="field-label">Notes for the PDF guide (optional)</span>
+                  <textarea id="pdf-export-notes" class="text-input" maxlength="600" rows="3"></textarea>
+                </label>
+                <div class="modal-footer">
+                  <button type="button" id="pdf-export-cancel" class="btn-secondary">Cancel</button>
+                  <button type="submit" id="pdf-export-submit" class="btn-primary">Download PDF</button>
+                </div>
+              </form>
+            </dialog>
+
+            <!-- Step 2: Safety Simulation -->
+            <div id="wf-pane-2" class="composer-shell stack-lg" hidden>
+              <article class="card stack-md workflow-outcome" aria-labelledby="step2-heading">
+                <div class="workflow-outcome-heading">
+                  <h2 id="step2-heading" tabindex="-1">Safety simulation</h2>
+                  <span class="badge" id="sandbox-verdict-badge">Ready</span>
+                </div>
+                <div class="stack-xs">
+                  <p class="muted workflow-summary" id="twin-plan-origin" hidden></p>
+                  <p class="muted workflow-summary" id="twin-project-origin"></p>
+                  <p class="muted workflow-summary" id="twin-replay-source" hidden></p>
+                </div>
+                <div id="controller-inference" class="controller-inference stack-xs" hidden>
+                  <div class="arena-controls">
+                    <button type="button" id="controller-generate" class="btn-primary" aria-describedby="controller-action-hint">Generate with the Controller</button>
+                    <p class="muted" id="controller-action-hint"></p>
+                  </div>
+                  <p class="status-hint" id="controller-generation-status" role="status" hidden></p>
+                  <details id="controller-provider-details" class="workflow-provenance" hidden>
+                    <summary>Controller model and provider</summary>
+                    <p class="muted" id="controller-config"></p>
+                    <p class="muted" id="controller-observed" hidden></p>
+                  </details>
+                </div>
+                <p id="twin-safety-summary" class="muted workflow-summary" role="status">Opening the simulator…</p>
+                <div class="arena-controls">
+                  <button type="button" id="twin-review-simulation" class="btn-primary" hidden></button>
+                  <button type="button" id="twin-go-3" class="btn-primary" disabled title="Select a project to open the wiring guide">Continue to guided wiring</button>
+                  <button type="button" id="sandbox-run" class="btn-secondary">Rerun safety simulation</button>
+                </div>
+                <div id="twin-verification-states" class="chip-row" aria-label="Verification states"></div>
+                <p id="twin-pi-wiring-note" class="muted workflow-summary" role="status" hidden></p>
+                <ul id="twin-safety-checklist" class="step-list" aria-label="Simulated scenarios" role="list"></ul>
+                <div class="arena-controls" id="twin-pi-build" hidden>
+                  <span class="status-hint">Pi 4B shuttle · Bench qualification pending</span>
+                  <a class="btn-ghost" href="#replay?task=blind_seismic_009&amp;scenario=blind1_hidden_double_quake" data-studio-link>See a related conveyor safety test</a>
+                </div>
+                <button type="button" class="btn-secondary" id="twin-open-pi" hidden>Build on a Pi</button>
+              </article>
+
+              <details id="twin-project-details" class="card advanced-disclosure">
+                <summary>Parts for this pinout</summary>
+                <div class="stack-md workflow-detail-content">
+                  <p class="muted workflow-summary" id="twin-summary"></p>
+                  <p class="muted workflow-summary" id="twin-feedback-console" hidden></p>
+                  <p class="muted workflow-summary" id="twin-pinout-context"></p>
+                  <div id="twin-pinout-chips" class="chip-row"></div>
+                </div>
+              </details>
+
+              <div class="arena-controls workflow-secondary-actions">
+                <button type="button" id="twin-back-1" class="btn-secondary">Back to plan &amp; parts</button>
+                <button type="button" id="twin-download" class="btn-secondary">Download run_controller.py</button>
+                <button type="button" id="twin-download-pdf" class="btn-secondary pdf-cta-btn" aria-haspopup="dialog" aria-controls="pdf-export-dialog" disabled title="Open a project to download its PDF guide">Download Project Guide (PDF)</button>
+                <span class="status-hint" data-pdf-status role="status"></span>
+              </div>
+
+              <details id="twin-mcp-details" class="card advanced-disclosure">
+                <summary>
+                  Agent tools and simulator
+                  <span class="badge badge-info" id="mcp-tool-count-badge" style="margin-left:0.45rem;">0 tools</span>
+                </summary>
+                <div class="stack-md" style="margin-top:0.85rem;">
+                  <div id="mcp-sandbox-panel" class="mini-card stack-md">
+                    <p class="muted" id="mcp-board-status" role="status"></p>
+                    <button type="button" id="mcp-board-retry" class="btn-secondary" hidden>Retry VirtualBoard</button>
+                    <div class="section-head">
+                      <div>
+                        <strong>Try an agent tool on the simulated board</strong>
+                        <p class="muted" style="margin:0.15rem 0 0;font-size:0.83rem;">Start by reading the board’s status. To try a change, allow the agent to request it and review the approval prompt.</p>
+                      </div>
+                      <div class="arena-controls">
+                        <button type="button" id="mcp-estop-btn" class="btn-secondary" disabled>Emergency Stop</button>
+                        <button type="button" id="mcp-reset-estop-btn" class="btn-ghost" disabled>Reset E-Stop</button>
+                      </div>
+                    </div>
+
+                    <div class="mcp-tester-grid">
+                      <label class="stack-xs">
+                        <span class="field-label">Agent permissions</span>
+                        <select id="mcp-scope-select" class="select-input">
+                          <option value="readonly">Read only</option>
+                          <option value="full">Read, request changes, and stop</option>
+                        </select>
+                      </label>
+                      <label class="stack-xs">
+                        <span class="field-label">Tool to try</span>
+                        <select id="mcp-tool-select" class="select-input"></select>
+                      </label>
+                    </div>
+
+                    <label class="stack-xs">
+                      <span class="field-label">Tool inputs (JSON)</span>
+                      <textarea id="mcp-args-input" class="chat-input" style="min-block-size:56px;font-family:ui-monospace,monospace;" spellcheck="false">{}</textarea>
+                    </label>
+
+                    <div class="arena-controls">
+                      <button type="button" id="mcp-call-btn" class="btn-primary" disabled>Run in simulator</button>
+                      <span class="status-hint" id="mcp-call-status" aria-live="polite"></span>
+                    </div>
+
+                    <div id="mcp-mrtr-banner" class="mcp-mrtr-banner" hidden>
+                      <div>
+                        <h3 id="mcp-mrtr-heading">Human approval required</h3>
+                        <p id="mcp-mrtr-desc" style="margin:0.2rem 0 0;font-size:0.84rem;"></p>
+                      </div>
+                      <button type="button" id="mcp-mrtr-approve-btn" class="btn-primary" aria-describedby="mcp-mrtr-desc">Approve &amp; retry</button>
+                    </div>
+
+                    <div class="grid-2">
+                      <div class="stack-xs">
+                        <span class="field-label">Tool response (JSON)</span>
+                        <pre tabindex="0" class="log-box" id="mcp-response-log" style="max-block-size:180px;">Run a tool to see its response here.</pre>
+                      </div>
+                      <div class="stack-xs">
+                        <span class="field-label">Action and safety log</span>
+                        <ul id="mcp-audit-list" class="mcp-audit-list">
+                          <li class="muted" style="font-size:0.82rem;">No tools have run on this board yet.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <details id="mcp-connection-details" class="advanced-disclosure">
+                    <summary>MCP connection and security</summary>
+                    <div class="stack-md workflow-detail-content">
+                      <p class="muted">The simulator checks OAuth scopes, requests human approval through MRTR <code>input_required</code>, and enforces ramp limits, reversal pauses and emergency stops. Responses show JSON-RPC output from <code>POST /mcp</code>.</p>
+                      <div id="mcp-security-strip" class="mcp-security-strip">
+                        <span class="badge badge-ok">MCP 2026-07-28 Stateless</span>
+                        <span class="badge badge-ok">OAuth 2.1 + RFC 9728</span>
+                        <span class="badge badge-ok">RFC 8707 Aud-Bound</span>
+                        <span class="badge badge-ok">Origin 403 Guard</span>
+                        <span class="badge badge-ok">MRTR Approval</span>
+                        <span class="badge" id="mcp-manifest-hash">SHA-256: pending</span>
+                      </div>
+                      <div class="arena-controls">
+                        <button type="button" id="mcp-download-server" class="btn-secondary">Download simulated MCP server</button>
+                        <button type="button" id="mcp-view-metadata-btn" class="btn-ghost">Inspect RFC 9728 Metadata</button>
+                        <div class="mode-switch" role="group" aria-label="MCP deployment mode">
+                          <button type="button" id="mcp-deploy-selfhosted" class="mode-btn" aria-pressed="true">Self-Hosted (STDIO / LAN)</button>
+                          <button type="button" id="mcp-deploy-cloud" class="mode-btn" aria-pressed="false" aria-controls="mcp-relay-reference">Cloud Outbound Relay setup</button>
+                          <button type="button" id="mcp-deploy-sandbox" class="mode-btn" aria-pressed="false">Client JSON Config</button>
+                        </div>
+                      </div>
+                      <div id="mcp-config-row" class="copy-row">
+                        <pre tabindex="0" class="code-mini" style="flex:1;margin:0;"><code id="mcp-config-pre"># Open a build with agent tools to see its MCP server commands.</code></pre>
+                        <button type="button" id="mcp-copy-config-btn" class="btn-secondary">Copy</button>
+                      </div>
+                      <div id="mcp-relay-reference" class="stack-xs" hidden>
+                        <p><strong>Setup reference for a simulated relay.</strong> The tool tester uses Studio’s VirtualBoard.</p>
+                        <ol class="guide-bullets">
+                          <li>Create a separate target in <code>cloud_relay</code> mode through the <a href="/docs#/default/create_mcp_board_api_mcp_board_post">Relay board API reference</a>.</li>
+                          <li>Supply the issued worker credential to the downloaded worker through its <code>PIGUARD_WORKER_SECRET</code> environment variable.</li>
+                          <li>Start the worker with <code>--connect</code> for your Studio URL, <code>--board</code> for the relay target’s handle, and <code>--dry-run</code> for simulated devices.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </details>
+
+              <details id="twin-code-details" class="card advanced-disclosure">
+                <summary>View or edit the Python controller</summary>
+                <div class="stack-md" style="margin-top:0.85rem;">
+                  <textarea id="sandbox-editor" class="code-editor" spellcheck="false" aria-label="Controller Python code editor"></textarea>
+                  <div class="arena-controls">
+                    <button type="button" id="sandbox-run-code" class="btn-primary">Simulate this code</button>
+                  </div>
+                </div>
+              </details>
+
+              <details id="twin-telemetry-details" class="card advanced-disclosure">
+                <summary>Simulation traces and log</summary>
+                <div class="stack-md" style="margin-top:0.85rem;">
+                  <div class="meter-row">
+                    <div class="meter"><span>Objective</span><strong id="m-obj">-</strong></div>
+                    <div class="meter"><span>Functional</span><strong id="m-func">-</strong></div>
+                    <div class="meter"><span>Safety</span><strong id="m-safe">-</strong></div>
+                    <div class="meter"><span>Crash-Safe</span><strong id="m-crash">-</strong></div>
+                  </div>
+                  <div class="stack-xs" id="sandbox-trace-control" hidden>
+                    <label class="control-label" for="sandbox-trace-scenario">Simulation scenario</label>
+                    <select class="select-input" id="sandbox-trace-scenario"></select>
+                  </div>
+                  <p class="muted" id="sandbox-trace-status" role="status">Run the simulation to see its scenario traces.</p>
+                  <canvas role="img" id="osc-sandbox" class="osc-canvas" aria-label="Simulation oscilloscope waveform" aria-describedby="sandbox-trace-status" hidden></canvas>
+                  <div id="sandbox-policies" class="verdict-list"></div>
+                  <pre tabindex="0" class="log-box" id="sandbox-log">Run the simulation to see which checks passed.</pre>
+                </div>
+              </details>
+            </div>
+
+            <!-- Step 3: Guided wiring -->
+            <div id="wf-pane-3" class="stack-lg" hidden>
+              <article class="card stack-md workflow-outcome" aria-labelledby="step3-heading">
+                <div class="workflow-outcome-heading">
+                  <h2 id="step3-heading" tabindex="-1">Guided wiring</h2>
+                  <span class="badge badge-warn" id="bringup-status-badge">Yellow · Wire this step</span>
+                </div>
+                <div class="arena-controls workflow-secondary-actions wiring-project-actions" role="group" aria-label="Wiring project actions">
+                  <button type="button" id="bringup-back-2" class="btn-secondary">Back to safety simulation</button>
+                  <button type="button" id="bringup-download-pdf" class="btn-secondary pdf-cta-btn" aria-haspopup="dialog" aria-controls="pdf-export-dialog" disabled title="Open a project to download its PDF guide">Download Project Guide (PDF)</button>
+                  <span class="status-hint" data-pdf-status role="status"></span>
+                </div>
+                <div id="kit-modes" class="arena-controls" hidden>
+                  <div class="mode-switch" role="group" aria-label="Guide view">
+                    <button class="mode-btn" type="button" id="kit-build">Assembly</button>
+                    <button class="mode-btn" type="button" id="kit-checks">Wiring checks</button>
+                  </div>
+                  <span class="muted" id="kit-revision"></span>
+                </div>
+                <section id="kit-card" aria-label="Power-off assembly" hidden>
+                  <div id="kit-bar">
+                    <select id="kit-chapter" aria-label="Assembly chapter"></select>
+                    <span id="kit-counter"></span>
+                    <button id="kit-prev" class="btn-ghost" type="button">Back</button>
+                    <button id="kit-next" class="btn-primary" type="button">Next</button>
+                  </div>
+                  <progress aria-label="Assembly preview position" id="kit-progress" max="1"></progress>
+                  <div class="kit-step">
+                    <div aria-live="polite">
+                      <div id="kit-kicker"></div>
+                      <h3 id="kit-title"></h3>
+                      <strong id="kit-points"></strong>
+                      <p id="kit-detail"></p>
+                    </div>
+                    <div id="kit-diagram"></div>
+                  </div>
+                  <p id="kit-note"></p>
+                </section>
+                <div class="arena-controls wiring-mode-controls">
+                  <div class="mode-switch" role="group" aria-label="Verification mode">
+                    <button type="button" id="bringup-mode-practice" class="mode-btn" aria-pressed="true">Interactive practice</button>
+                    <button type="button" id="bringup-mode-live" class="mode-btn" aria-pressed="false" aria-describedby="bringup-mode-summary">Live Raspberry Pi</button>
+                  </div>
+                  <button type="button" id="bringup-reset" class="btn-ghost">Reset</button>
+                </div>
+                <p id="bringup-mode-summary" class="muted workflow-summary">Practice here without a Pi. Follow the diagram and confirm each step.</p>
+                <div class="wiring-next">
+                  <p id="bringup-instruction" class="workflow-summary" role="status">Open a project to see its wiring steps.</p>
+                  <button type="button" id="bringup-wire-ok" class="btn-primary">Confirm current step</button>
+                </div>
+
+                <p id="bringup-error" class="wiring-request-error" role="status"></p>
+                <div id="bringup-regression-alert" class="regression-banner" hidden>
+                  <div>
+                    <h3 id="bringup-fault-heading" tabindex="-1">Connection lost</h3>
+                    <p id="bringup-regression-msg" class="workflow-summary"></p>
+                  </div>
+                  <button type="button" id="bringup-rewind-btn" class="btn-primary">Go Back to Step 1</button>
+                </div>
+
+                <div id="bringup-live-panel" class="live-panel stack-md" hidden>
+                  <div class="section-head" style="margin:0;">
+                    <div>
+                      <strong id="bringup-pairing-title">Raspberry Pi live pairing</strong>
+                      <p id="bringup-hardware-guide" style="margin:0.15rem 0 0;color:var(--muted);font-size:0.84rem;">Run the pairing command in the Pi terminal. The RGB LED shows <strong class="status-blue-ink">BLUE</strong> on connection, <strong class="status-yellow-ink">YELLOW</strong> for a wiring prompt and <strong class="status-green-ink">GREEN</strong> when a check passes.</p>
+                    </div>
+                    <span class="badge" id="bringup-conn-badge" role="status">Waiting for Raspberry Pi…</span>
+                  </div>
+                  <p id="bringup-console-pinout" class="status-hint console-pinout-note" hidden></p>
+                  <div id="shuttle-handoff" class="mini-card" hidden>
+                    <strong>Wiring checks complete</strong>
+                    <p>The console has released the pins and display. Secure the drive and keep its power cutoff within reach. Start the attended controller from the Pi terminal.</p>
+                    <pre class="code-mini" tabindex="0"><code id="shuttle-run-cmd"></code></pre>
+                  </div>
+                  <div class="copy-row">
+                    <pre tabindex="0" class="code-mini"><code id="bringup-pair-cmd">Pairing command appears when the live session is ready.</code></pre>
+                    <button type="button" id="bringup-copy-cmd" class="btn-secondary">Copy Command</button>
+                  </div>
+                  <div class="copy-row" id="bringup-pair-credential" hidden>
+                    <label>Pairing credential <input type="password" id="bringup-pair-secret" readonly autocomplete="off"></label>
+                    <button type="button" class="btn-secondary" id="bringup-copy-secret">Copy credential</button>
+                    <span class="status-hint">Enter it at the Pi terminal prompt within 10 minutes.</span>
+                  </div>
+                  <p id="bringup-pairing-help" class="status-hint"></p>
+                </div>
+
+                <div class="workbench-3d-shell">
+                  <div class="section-head">
+                    <span class="muted" style="font-size:0.84rem;">3D wiring bench</span>
+                    <button id="kit-camera" class="btn-ghost" type="button" hidden>Full bench</button>
+                    <div class="arena-controls">
+                      <button type="button" id="bringup-3d-zoom-in" class="btn-ghost" aria-label="Zoom in 3D view" data-3d-control>+</button>
+                      <button type="button" id="bringup-3d-zoom-out" class="btn-ghost" aria-label="Zoom out 3D view" data-3d-control>-</button>
+                      <button type="button" id="bringup-3d-reset" class="btn-ghost" data-3d-control>Reset 3D View</button>
+                    </div>
+                  </div>
+                  <p id="bringup-3d-status" class="status-hint" role="status" hidden></p>
+                  <button type="button" class="btn-secondary" data-3d-retry hidden>Retry 3D</button>
+                  <div class="workbench-3d-stage">
+                    <canvas role="img" id="bringup-3d-canvas" class="workbench-3d-canvas" aria-label="Interactive 3D Raspberry Pi and breadboard step-by-step wiring guide"></canvas>
+                    <div id="bringup-3d-banner" class="workbench-3d-banner">Preparing the wiring diagram…</div>
+                  </div>
+                </div>
+
+                <section id="bringup-didactic" class="didactic-card"></section>
+
+                <div class="bringup-bezel">
+                  <div id="bringup-rgb-lamp" class="rgb-lamp rgb-yellow" role="img" aria-label="Bring-up RGB LED: YELLOW" aria-describedby="bringup-status-badge"></div>
+                  <div class="lcd-screen">
+                    <div id="bringup-lcd-0">S1: LOADING</div>
+                    <div id="bringup-lcd-1">WAIT INIT...</div>
+                  </div>
+                </div>
+
+                <ul id="bringup-steps-list" class="step-list"></ul>
+
+                <div class="mini-card">
+                  <strong>Bring-up console</strong>
+                  <p class="muted" id="bringup-cli-cmd"></p>
+                  <p class="muted">The console uses the LCD at bus 1, address 0x27, and the RGB status LED on BCM 5, 6 and 13. The exported MCP worker runs simulated devices.</p>
+                  <p id="shuttle-wiring-notes" class="muted" hidden>For the Pi 4B shuttle, disconnect motor power during wiring and hold the L293D enable low with a pulldown. Use a motor-rated supply with a common ground, protect the 5 V sonar echo and keep SDA/SCL pull-ups at Pi-safe levels. Wire the active-high stop button to 3.3 V. The operator display uses the existing console LCD.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Tab 2: How It Works & Quickstart -->
+        <section id="panel-prod-howto" aria-labelledby="guides-title" data-studio-view="guides" hidden>
+          <div class="panel-body stack-lg">
+            <header class="page-intro route-header">
+              <div>
+                <h1 id="guides-title" tabindex="-1">Guides</h1>
+                <p>Choose how to plan, test and wire your Raspberry Pi project.</p>
+              </div>
+            </header>
+            <article id="how-it-works" class="card stack-md specialist-story" tabindex="-1" aria-labelledby="how-it-works-title">
+              <header class="specialist-intro">
+                <h2 id="how-it-works-title">Plan, test and wire your Pi project</h2>
+              </header>
+
+              <ol class="specialist-pipeline" aria-label="How PiGuard designs, tests and guides wiring" role="list">
+                <li class="specialist-step" data-workflow-step="architect">
+                  <p class="specialist-label">PiGuard Architect</p>
+                  <h3>Design the wiring</h3>
+                  <p>Describe what you want to build and which parts you have. The Architect suggests wiring that fits your kit or explains what prevents it.</p>
+                  <a href="#benchmarks/benchmark-architect" data-studio-link>See design results <span aria-hidden="true">↗</span></a>
+                </li>
+                <li class="specialist-step" data-workflow-step="pinout">
+                  <p class="specialist-label">Wiring checks</p>
+                  <h3>Choose a checked plan</h3>
+                  <p>Studio checks for pin and address conflicts and checks emergency-stop wiring. Choose a plan to use in simulation and guided wiring.</p>
+                </li>
+                <li class="specialist-step" data-workflow-step="controller">
+                  <p class="specialist-label">PiGuard Controller</p>
+                  <h3>Write the Python</h3>
+                  <p>Choose <strong>Generate with the Controller</strong> to write Python for the parts and connections in your plan.</p>
+                  <a href="#benchmarks/benchmark-blind-results" data-studio-link>See controller results <span aria-hidden="true">↗</span></a>
+                </li>
+                <li class="specialist-step" data-workflow-step="verification">
+                  <p class="specialist-label">Safety simulation</p>
+                  <h3>Test, then wire</h3>
+                  <p>Studio simulates faults and checks how the program responds. Practice wiring in your browser. Live checks on a Pi require a supported build and a passing run.</p>
+                </li>
+              </ol>
+
+              <dl class="specialist-paths">
+                <div>
+                  <dt>Manual wiring</dt>
+                  <dd>Choose your parts and connections yourself, then test starter Python in simulation.</dd>
+                </div>
+                <div>
+                  <dt>Optional agent tools</dt>
+                  <dd>Let an agent read a sensor or request a change, then try approving it on a simulated board.</dd>
+                </div>
+              </dl>
+
+              <p class="specialist-note">If AI planning is unavailable, use <strong>Manual wiring</strong> or <a href="#replay?task=blind_seismic_009&amp;scenario=blind1_hidden_double_quake" data-studio-link>view the recorded conveyor belt test</a>.</p>
+
+              <details class="advanced-disclosure">
+                <summary>What Studio checks before wiring</summary>
+                <div class="stack-xs workflow-detail-content">
+                  <p>Planning returns ranked options or one exact match. Safety simulation checks applicable faults, such as a motor reversing too quickly, a bad sensor reading or a missed emergency stop. New designs use standard tests for their parts. Test project-specific behavior on the assembled device.</p>
+                  <p>The feedback console shows <strong class="status-yellow-ink">YELLOW</strong> for a wiring prompt, <strong class="status-red-ink">RED</strong> for a failed probe, and <strong class="status-green-ink">GREEN</strong> for a passed probe. Wiring uses the selected revision. Attended hardware qualification follows on the assembled device.</p>
+                  <p>Running Studio locally or connecting a self-hosted GPU endpoint? See the <a href="https://github.com/macayaven/halo/blob/work/piguard-studio/README.md#running-studio-cloud-vs-self-hosted" target="_blank" rel="noopener noreferrer">Cloud vs. Self-Hosted deployment guide</a> in the repository README.</p>
+                </div>
+              </details>
+            </article>
+
+            <details id="guides-console-setup" class="card advanced-disclosure">
+              <summary>Optional setup for the Raspberry Pi 4B display and status light</summary>
+              <div class="stack-md prose" style="margin-top:0.85rem;">
+              <div class="section-head">
+                <div>
+                  <h2>Set up the Pi feedback console</h2>
+                  <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">The LCD1602 shows instructions. The RGB LED signals when a check passes or needs attention.</p>
+                </div>
+              </div>
+
+              <section id="setup-reference" class="workbench-3d-shell" aria-labelledby="setup-reference-title" tabindex="-1">
+                <div class="section-head">
+                  <h3 id="setup-reference-title">Feedback console setup reference</h3>
+                  <div class="arena-controls" role="group" aria-label="Preview console status">
+                    <button type="button" id="setup-led-blue" class="btn-ghost" data-console-state="BLUE" aria-pressed="true">BLUE: Connected</button>
+                    <button type="button" id="setup-led-yellow" class="btn-ghost" data-console-state="YELLOW" aria-pressed="false">YELLOW: Wire</button>
+                    <button type="button" id="setup-led-green" class="btn-ghost" data-console-state="GREEN" aria-pressed="false">GREEN: Pass</button>
+                    <button type="button" id="setup-led-red" class="btn-ghost" data-console-state="RED" aria-pressed="false">RED: Alert</button>
+                    <button type="button" id="setup-3d-reset" class="btn-ghost" data-3d-control hidden>Reset 3D View</button>
+                  </div>
+                </div>
+                <p class="setup-breakout-note"><strong>Connect the GPIO breakout first.</strong> Power off the Pi. Seat the extension board across the breadboard’s center channel and connect the 40-pin ribbon, matching its marked edge to pin 1 at both ends. The LCD, RGB LED and project jumpers connect to the labeled strips beside the breakout. <a href="https://docs.freenove.com/projects/fnk0025/en/latest/fnk0025/codes/python-lang/LCD1602.html" target="_blank" rel="noopener">Freenove wiring diagram</a></p>
+                <p class="feedback-reference-key">
+                  <span id="setup-rgb-lamp" class="rgb-lamp rgb-blue" aria-hidden="true"></span>
+                  <span>RGB LED <strong id="setup-status-label" class="status-blue-ink" role="status">BLUE: Connected</strong></span>
+                  <span class="muted">The LCD1602 keeps its blue backlight as the message changes.</span>
+                </p>
+                <p id="setup-3d-status" class="status-hint" role="status" hidden></p>
+                <button type="button" class="btn-secondary" data-3d-retry hidden>Retry 3D</button>
+                <figure id="setup-wiring-diagram" class="feedback-diagram" aria-labelledby="setup-diagram-name" hidden>
+                  <figcaption class="feedback-diagram-caption">
+                    <strong id="setup-diagram-name">Feedback console wiring diagram</strong>
+                    <span class="muted">Follow the labeled breakout strips. Pin numbers below refer to the Pi’s 40-pin header.</span>
+                  </figcaption>
+                  <div class="feedback-diagram-parts">
+                    <section class="feedback-diagram-part" aria-labelledby="setup-diagram-lcd">
+                      <div class="feedback-diagram-preview">
+                        <h3 id="setup-diagram-lcd">I2C LCD1602 <code>0x27</code></h3>
+                        <div class="lcd-screen" aria-live="polite">
+                          <div id="setup-lcd-0">PIGUARD LINKED</div>
+                          <div id="setup-lcd-1">CONSOLE READY</div>
+                        </div>
+                      </div>
+                      <ul class="feedback-diagram-wires" aria-label="LCD backpack connections">
+                        <li class="trace-red"><strong>VCC</strong><span class="feedback-trace" aria-hidden="true"></span><span>Pin 2 or 4 <small>5 V</small></span></li>
+                        <li class="trace-ground"><strong>GND</strong><span class="feedback-trace" aria-hidden="true"></span><span>Pin 6 <small>GND</small></span></li>
+                        <li class="trace-blue"><strong>SDA</strong><span class="feedback-trace" aria-hidden="true"></span><span>Pin 3 <small>BCM 2</small></span></li>
+                        <li class="trace-yellow"><strong>SCL</strong><span class="feedback-trace" aria-hidden="true"></span><span>Pin 5 <small>BCM 3</small></span></li>
+                      </ul>
+                      <p class="feedback-diagram-note muted">The Pi side of SDA and SCL must stay at 3.3 V.</p>
+                    </section>
+                    <section class="feedback-diagram-part" aria-labelledby="setup-diagram-led">
+                      <div class="feedback-diagram-preview">
+                        <h3 id="setup-diagram-led">RGB LED</h3>
+                        <p class="muted">Common cathode shown · one resistor per color</p>
+                      </div>
+                      <ul class="feedback-diagram-wires" aria-label="RGB LED connections">
+                        <li class="trace-ground"><strong>Cathode</strong><span class="feedback-trace" aria-hidden="true"></span><span>Pin 9 <small>GND</small></span></li>
+                        <li class="trace-red"><strong>Red (R)</strong><span class="feedback-trace"><span class="feedback-resistor">220 Ω</span></span><span>Pin 29 <small>BCM 5</small></span></li>
+                        <li class="trace-green"><strong>Green (G)</strong><span class="feedback-trace"><span class="feedback-resistor">220 Ω</span></span><span>Pin 31 <small>BCM 6</small></span></li>
+                        <li class="trace-blue"><strong>Blue (B)</strong><span class="feedback-trace"><span class="feedback-resistor">220 Ω</span></span><span>Pin 33 <small>BCM 13</small></span></li>
+                      </ul>
+                    </section>
+                    <section class="feedback-diagram-part" aria-labelledby="setup-diagram-project">
+                      <div class="feedback-diagram-preview">
+                        <h3 id="setup-diagram-project">Project breadboard</h3>
+                        <p class="muted">The ribbon brings all 40 header pins to the 830-point board.</p>
+                      </div>
+                      <img class="feedback-diagram-board" src="/static/parts/project-breadboard.webp" width="640" height="336" loading="lazy" decoding="async" alt="Raspberry Pi connected by a 40-pin ribbon to the GPIO breakout on the project breadboard">
+                    </section>
+                  </div>
+                </figure>
+                <div class="setup-3d-stage">
+                  <canvas role="img" id="setup-3d-canvas" class="setup-3d-canvas" aria-label="Interactive 3D setup. A 40-pin ribbon connects the Raspberry Pi to the breadboard breakout. The LCD1602 and RGB status LED are wired through the breakout."></canvas>
+                </div>
+              </section>
+
+              <div id="setup-instructions" class="setup-instructions" role="group" aria-label="Setup instructions">
+                <details name="feedback-console-instruction" open>
+                  <summary id="setup-lcd" tabindex="0">1. LCD1602</summary>
+                  <div class="setup-instruction-content stack-xs">
+                    <ul class="guide-bullets">
+                      <li>If the PCF8574 backpack is separate, solder it to the LCD’s 16-pin header. Run its four jumpers to the breakout.</li>
+                      <li><code>GND</code> to <strong>GND</strong> (physical pin 6, black). <code>VCC</code> to <strong>5 V</strong> (pin 2 or 4, red).</li>
+                      <li><code>SDA</code> to <strong>SDA1</strong> (pin 3, BCM 2, blue). <code>SCL</code> to <strong>SCL1</strong> (pin 5, BCM 3, yellow).</li>
+                      <li>Use a backpack with 3.3 V I²C signals on the Pi side. If its SDA and SCL pull-ups go to 5 V, use a bidirectional I²C level shifter.</li>
+                      <li>After wiring, enable I²C under Interface Options in <code>sudo raspi-config</code>. Check for <code>0x27</code> with <code>i2cdetect -y 1</code>.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details name="feedback-console-instruction">
+                  <summary id="setup-rgb" tabindex="0">2. RGB status LED</summary>
+                  <div class="setup-instruction-content stack-xs">
+                    <ul class="guide-bullets">
+                      <li>The model shows the LED and its three resistors on a small module wired to the breakout. For a loose LED, place its four legs in separate spare strips and put a <strong>220 Ω</strong> resistor in series with each color.</li>
+                      <li>Connect red to <strong>GPIO5</strong> (physical pin 29), green to <strong>GPIO6</strong> (pin 31) and blue to <strong>GPIO13</strong> (pin 33).</li>
+                      <li>Use a common-cathode RGB LED for this profile. Wire its common leg to <strong>GND</strong> (physical pin 9).</li>
+                      <li>When you pair the Pi in Guided wiring, look for a solid <strong class="status-blue-ink">BLUE</strong> LED and <code>PIGUARD LINKED</code> on the LCD.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details name="feedback-console-instruction">
+                  <summary id="project-breadboard" tabindex="0">3. Project breadboard</summary>
+                  <div class="setup-instruction-content stack-xs">
+                    <ul class="guide-bullets">
+                      <li>Leave the ribbon and feedback console connected. In this 830-point layout the breakout occupies columns 1–20. The first project component goes at <code>C22</code>, row C in column 22.</li>
+                      <li>Within a numbered column, A–E form one strip and F–J form another across the center channel. Use the breakout label and destination hole shown in Guided wiring.</li>
+                      <li>The status LED uses <strong>BCM 5, 6 and 13</strong>. The LCD answers at <code>0x27</code>. Check the project’s pin assignments before connecting a second device.</li>
+                      <li>Choose <strong>Interactive practice</strong> to rehearse any selected build. After the controller passes safety and requested-behavior checks, choose <strong>Live Raspberry Pi</strong> for an eligible profile. Run the pairing command from the PiGuard Studio folder on the Pi, with <code>gpiozero</code> and <code>smbus2</code> installed.</li>
+                    </ul>
+                    <div class="arena-controls">
+                      <a class="btn-secondary" href="#workbench/wire" data-studio-link>Open Workbench</a>
+                      <button type="button" class="btn-ghost" data-open-shuttle>Open the Pi 4B shuttle</button>
+                    </div>
+                  </div>
+                </details>
+              </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Product Tab 3: Why PiGuard & About -->
+        <section id="panel-prod-about" aria-labelledby="hardware-title" data-studio-view="hardware" hidden>
+          <div class="panel-body stack-lg">
+            <header class="page-intro route-header">
+              <div>
+                <h1 id="hardware-title" tabindex="-1">Hardware &amp; about</h1>
+                <p>Why PiGuard exists and what it checks for each supported component.</p>
+              </div>
+            </header>
+            <article class="card prose">
+              <h2>Check the build before you power it</h2>
+              <p>I wanted to build a Raspberry Pi toy for Isis, my cat. A fast-moving servo or a motor that fails to stop could hurt her, so I wanted to check the design and test the program before wiring the real build.</p>
+            </article>
+
+            <article class="card stack-md">
+              <div class="section-head">
+                <h2>Supported parts and safety checks</h2>
+              </div>
+              <p class="muted" data-resource-status="catalog" role="status"></p>
+              <button type="button" class="btn-secondary" data-resource-retry="catalog" hidden>Retry kit catalog</button>
+              <div id="about-parts-grid" class="parts-showcase-grid"></div>
+              <p class="muted" style="margin:0;font-size:0.86rem;"><a href="#benchmarks/benchmark-architecture" data-studio-link>How the simulator checks and scores these parts</a></p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- WORLD 2: TECHNICAL & HALO COMPETITION EVIDENCE                   -->
+    <!-- ================================================================ -->
+    <div id="view-research" class="stack-lg" hidden>
+      <div class="tabs-shell">
+        <section id="panel-res-writeup" aria-labelledby="benchmarks-title" data-studio-view="benchmarks" hidden>
+          <div class="panel-body stack-lg">
+            <header class="page-intro route-header">
+              <div>
+                <h1 id="benchmarks-title" tabindex="-1">Benchmarks</h1>
+                <p>We tested how well two fine-tuned versions of GPT-OSS-20B could design and program Raspberry Pi projects they hadn’t seen during training.</p>
+              </div>
+            </header>
+            <p class="muted" data-resource-status="benchmarks" role="status">Loading benchmarks…</p>
+            <button type="button" class="btn-secondary" data-resource-retry="benchmarks" hidden>Retry benchmarks</button>
+            <nav class="route-contents" aria-label="Benchmark contents">
+              <a href="#benchmarks/benchmark-overview" data-studio-link>Results at a glance</a>
+              <a href="#benchmarks/benchmark-clean-v2" data-studio-link>Compare the models</a>
+              <a href="#benchmarks/benchmark-white-circle" data-studio-link>White Circle</a>
+              <a href="#benchmarks/benchmark-methods" data-studio-link>Methods &amp; architecture</a>
+            </nav>
+            <section id="benchmark-workflow" class="card stack-md" aria-labelledby="benchmark-workflow-title">
+              <header class="specialist-intro">
+                <h2 id="benchmark-workflow-title">From request to tested program</h2>
+                <p>Say you want a conveyor to reverse safely after a sudden tilt and stop immediately when the emergency button is pressed.</p>
+              </header>
+              <ol class="specialist-pipeline benchmark-workflow-steps" role="list">
+                <li class="specialist-step" data-workflow-step="architect">
+                  <h3>PiGuard Architect</h3>
+                  <p>Chooses parts from the kit to fit the request and plans their wiring. The verifier checks the proposed tilt sensor, motor driver and stop button connections for problems such as pin conflicts.</p>
+                </li>
+                <li class="specialist-step" data-workflow-step="controller">
+                  <h3>PiGuard Controller</h3>
+                  <p>Takes the checked wiring plan (pinout) and writes Python for those connections. Studio runs the code in simulation to check that it waits before reversing and responds to an emergency stop.</p>
+                </li>
+              </ol>
+              <p class="specialist-note">A wiring plan can pass every pin check and the program can still reverse the motor too soon. We fine-tuned the Architect to produce plans that pass wiring checks and to decline unsafe or infeasible requests. We fine-tuned the Controller on how its Python responds to simulated faults.</p>
+            </section>
+            <section id="benchmark-overview" class="stack-md" tabindex="-1" aria-labelledby="benchmark-overview-title">
+              <header class="specialist-intro">
+                <h2 id="benchmark-overview-title">Results at a glance</h2>
+                <p>The specialist tests used tasks held out of training. Their scores helped select checkpoints, so they are development results. <a id="handoff-link" href="#benchmarks/benchmark-handoff" data-studio-link hidden>Compare both steps</a></p>
+              </header>
+              <div class="benchmark-overview-layout">
+                <div class="specialist-evidence-grid">
+                  <article class="card specialist-evidence benchmark-architect-result" aria-labelledby="specialist-architect-result">
+                    <h3 id="specialist-architect-result">Architect designs that pass wiring checks</h3>
+                    <dl class="benchmark-design-counts" id="specialist-architect-score" hidden>
+                      <div><dt>PiGuard Architect</dt><dd id="benchmark-architect-specialist-count"></dd></div>
+                      <div><dt>Original GPT-OSS-20B</dt><dd id="benchmark-architect-stock-count"></dd></div>
+                    </dl>
+                    <p id="specialist-architect-scope" hidden></p>
+                    <p id="architect-targets-overview" hidden>
+                      <span id="architect-targets-count"></span>
+                      <a href="#benchmarks/benchmark-architect-internal-targets" data-studio-link>See the missed targets</a>.
+                    </p>
+                    <a href="#benchmarks/benchmark-architect" data-studio-link>Architect results and refusals <span aria-hidden="true">↗</span></a>
+                  </article>
+                  <article class="card specialist-evidence benchmark-controller-result" aria-labelledby="specialist-controller-result">
+                    <h3 id="specialist-controller-result">Controller solves on held-out tasks</h3>
+                    <figure class="benchmark-solves" id="benchmark-controller-figure" aria-labelledby="specialist-controller-result" hidden>
+                      <figcaption class="compare-subtitle" id="benchmark-controller-caption"></figcaption>
+                      <div class="compare-bars" id="specialist-controller-score" hidden></div>
+                    </figure>
+                    <p id="specialist-controller-scope" hidden></p>
+                    <a href="#benchmarks/benchmark-qualified-tables" data-studio-link>Controller results and safety scores <span aria-hidden="true">↗</span></a>
+                  </article>
+                </div>
+                <aside class="benchmark-evidence-links" aria-labelledby="benchmark-evidence-links-heading">
+                  <h3 id="benchmark-evidence-links-heading">Evidence and recipes</h3>
+                  <dl>
+                    <div>
+                      <dt>Models</dt>
+                      <dd><a href="https://huggingface.co/macayaven/piguard-architect-clean-v2" target="_blank" rel="noopener noreferrer">Architect model card</a></dd>
+                      <dd><a href="https://huggingface.co/macayaven/piguard-controller-clean-v2" target="_blank" rel="noopener noreferrer">Controller model card</a></dd>
+                    </div>
+                    <div>
+                      <dt>Evaluation data</dt>
+                      <dd><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval" target="_blank" rel="noopener noreferrer">Evaluation dataset card</a></dd>
+                      <dd><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval/tree/434eeac48ad541fbc998687c493971a58df4d87a" target="_blank" rel="noopener noreferrer">Pinned held-out task files</a></dd>
+                      <dd><a href="/api/benchmarks">Recorded results (JSON)</a></dd>
+                    </div>
+                    <div>
+                      <dt>Reproduce</dt>
+                      <dd><a href="#benchmarks/benchmark-architect-recipe" data-studio-link>Architect recipe</a></dd>
+                      <dd><a href="#benchmarks/benchmark-controller-recipe" data-studio-link>Controller recipe</a></dd>
+                    </div>
+                  </dl>
+                  <p>Model, dataset, and evaluation links point to pinned Hugging Face Hub revisions.</p>
+                </aside>
+              </div>
+              <section id="benchmark-handoff" class="handoff-comparison" aria-labelledby="handoff-heading" tabindex="-1" hidden>
+                <div class="handoff-controls">
+                  <div>
+                    <h3 id="handoff-heading">End-to-end simulation</h3>
+                    <p id="handoff-scope"></p>
+                  </div>
+                  <div role="group" aria-label="What changed?">
+                    <button type="button" aria-pressed="true">Model pair</button>
+                    <button type="button" aria-pressed="false">Stop instruction</button>
+                  </div>
+                </div>
+                <div class="handoff-result" aria-live="polite" aria-atomic="true">
+                  <div>
+                    <strong id="handoff-delta"></strong>
+                    <p id="handoff-method"></p>
+                  </div>
+                  <div id="handoff-bars"></div>
+                </div>
+                <a href="#benchmarks/clean-v2-e2e-caption" data-studio-link>See all pairs and critical faults <span aria-hidden="true">↗</span></a>
+              </section>
+              <div class="research-replay">
+                <div>
+                  <h3>Watch the recorded fault tests</h3>
+                  <p>The original model reverses a conveyor motor too quickly and leaves a vent short of its target opening after a temperature sensor recovers. PiGuard Controller passes both recorded tests in simulation.</p>
+                </div>
+                <div class="research-replay-actions">
+                  <a class="btn-secondary" href="#replay?task=blind_seismic_009&amp;scenario=blind1_hidden_double_quake" data-studio-link>Replay the seismic test</a>
+                  <a class="btn-secondary" href="#replay?task=fresh4050_blind_vent_010&amp;scenario=blind2_hidden_dht_burst" data-studio-link>Replay the vent test</a>
+                </div>
+              </div>
+              <details class="advanced-disclosure" id="benchmark-local-run" tabindex="-1">
+                <summary>Recorded cloud qualification (HF ZeroGPU + Docker)</summary>
+                <div class="stack-md workflow-detail-content">
+                  <p>On December 9, 2026, end-to-end cloud qualification (<code>deploy.verify_specialists</code>) passed <strong>5/5 checks</strong> against the live hosted stack (<code>macayaven/piguard-studio</code>). The ZeroGPU Architect (<code>macayaven/piguard-architect-clean-v2</code>) made <strong>1 native verifier call</strong> and produced a matching PIR, LED, and buzzer pinout with zero fallback.</p>
+                  <p>The ZeroGPU Controller (<code>macayaven/piguard-controller-clean-v2</code>) then generated Python for that pinout, passed Studio VirtualPiBench fault checks, and passed an independent GCP Docker replay across quiet, motion, quiet, and shutdown states.</p>
+                  <a href="/static/evidence/cloud-qualification-run.json">Inspect the qualification receipt (JSON)</a>. The endpoints named both models but did not report their serving precision.
+                </div>
+              </details>
+            </section>
+            <details class="card stack-md" id="research-measurement-scope">
+              <summary><strong>How to read these results</strong></summary>
+              <p>Both specialists started from <code>unsloth/gpt-oss-20b-BF16</code>. We compared them with the original model and <code>openai/gpt-oss-120b</code>. The Controller comparison used the same tasks and decoding seeds across jobs. The stock run used an A100 and the selected Controller ran on an H200. The separate throughput comparison used H200s for both.</p>
+              <p id="research-reviewed-qualification" hidden></p>
+              <ul id="research-reviewed-revisions" hidden></ul>
+              <p>PiGuard Controller solved 23/36 and 24/36 badge dispenser runs on the first and second held-out sets, respectively. The GPT-OSS-120B reference solved 28/36 and 30/36. PiGuard Architect correctly declined 26/30 infeasible requests. When the two PiGuard models worked together in one pass, the overall solve rate was 67.33%, falling to 27.78% on tasks with multiple actuators. There were 0/300 critical faults in that evaluation. On a Pi 4B, the shuttle completed five wiring checks with motor power disconnected. A separate bench test ran forward and cut drive. Reversal and a button stop during motion remain unverified.</p>
+            </details>
+            <section id="benchmark-clean-v2" aria-labelledby="benchmark-clean-v2-heading" tabindex="-1" class="card stack-md prose">
+              <header class="specialist-intro">
+                <h2 id="benchmark-clean-v2-heading">Model comparisons</h2>
+                <p id="clean-v2-summary" class="muted"></p>
+              </header>
+              <div class="benchmark-result-tables">
+                <details class="advanced-disclosure benchmark-result-detail">
+                  <summary><span>How often did the code solve the task?</span><small>Controller success and critical faults on two separate held-out sets.</small></summary>
+                  <div class="workflow-detail-content stack-xs">
+                    <p class="muted benchmark-source">Blind 4049 and Fresh 4050 were held out of training but used to choose the weight mix. The number in parentheses is the objective score, from 0 to 1, for function and safety. General capability averages six suites covering 2,566 items.</p>
+                    <div tabindex="0" role="region" aria-labelledby="clean-v2-ctrl-caption" class="table-wrapper">
+                      <table>
+                        <caption id="clean-v2-ctrl-caption">Control task results (144 runs per model on each held-out set)</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">First set solved</th><th scope="col">First set critical faults</th><th scope="col">Second set solved</th><th scope="col">Second set critical faults</th><th scope="col">General capability</th></tr></thead>
+                        <tbody id="clean-v2-controller-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+                <details class="advanced-disclosure benchmark-result-detail">
+                  <summary><span>Which designs passed the wiring checks?</span><small>Architect wiring, part efficiency, and refusal of requests the kit cannot build.</small></summary>
+                  <div class="workflow-detail-content stack-xs">
+                    <p class="muted benchmark-source">A valid Model Context Protocol (MCP) manifest defines tools that match the verified pinout. The minimalism score measures whether the design uses only the parts it needs.</p>
+                    <div tabindex="0" role="region" aria-labelledby="clean-v2-arch-caption" class="table-wrapper">
+                      <table>
+                        <caption id="clean-v2-arch-caption">Wiring design and refusal results (300 design runs and 60 refusal runs per model)</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">Verified designs</th><th scope="col">Minimalism</th><th scope="col">Infeasible refusals</th><th scope="col">Valid MCP manifests</th><th scope="col">Task categories at or above 120B</th><th scope="col">General capability</th></tr></thead>
+                        <tbody id="clean-v2-architect-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+                <details class="advanced-disclosure benchmark-result-detail">
+                  <summary><span>How often did the handoff work?</span><small>Wiring, compilation, and simulated fault checks in the same run.</small></summary>
+                  <div class="workflow-detail-content stack-xs">
+                    <p class="muted benchmark-source">A single model fine-tuned for both roles was outside this comparison.</p>
+                    <div tabindex="0" role="region" aria-labelledby="clean-v2-e2e-caption" class="table-wrapper">
+                      <table>
+                        <caption id="clean-v2-e2e-caption">End-to-end handoff (100 feasible tasks × 3 runs)</caption>
+                        <thead><tr><th scope="col">Pair</th><th scope="col">End-to-end solved</th><th scope="col">Critical faults</th><th scope="col">Design passed</th><th scope="col">Code compiled</th><th scope="col">Solved if compiled</th><th scope="col">Objective score</th></tr></thead>
+                        <tbody id="clean-v2-e2e-body"></tbody>
+                      </table>
+                    </div>
+                    <p class="muted benchmark-source" id="clean-v2-estop-note" hidden></p>
+                  </div>
+                </details>
+                <details class="advanced-disclosure benchmark-result-detail">
+                  <summary><span>How fast did the models respond?</span><small>Time to first token and output speed with one or 16 requests.</small></summary>
+                  <div class="workflow-detail-content stack-xs">
+                    <div tabindex="0" role="region" aria-labelledby="clean-v2-eff-caption" class="table-wrapper">
+                      <table>
+                        <caption id="clean-v2-eff-caption">H200 throughput and time to first token (vLLM, BF16)</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">Backend &amp; precision</th><th scope="col">One request, decode</th><th scope="col">One request, first token</th><th scope="col">16 requests, total decode</th><th scope="col">16 requests, first token</th></tr></thead>
+                        <tbody id="clean-v2-efficiency-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </section>
+            <article id="benchmark-white-circle" class="card stack-md specialist-story" tabindex="-1" aria-labelledby="benchmark-white-circle-heading">
+              <header class="specialist-intro">
+                <p class="specialist-label">Halo 1.3.0 &amp; policy calibration</p>
+                <h2 id="benchmark-white-circle-heading">What White Circle changed</h2>
+                <p>White Circle Halo 1.3.0 ran supervised fine-tuning (SFT) and Offline GRPO for PiGuard Architect and PiGuard Controller. We also calibrated White Circle safety classifiers to measure where they add signal beyond deterministic checks. The wiring verifier and <code>VirtualPiBench</code> score completed builds. White Circle policies flag unsafe intermediate designs and policy hazards.</p>
+              </header>
+
+              <dl class="specialist-paths white-circle-evidence">
+                <div>
+                  <dt>Architect · Repair &amp; hazard separation</dt>
+                  <dd>On 100 synthetic Architect fixtures (50 valid templates and 50 hardcoded violations), three retained White Circle policies flagged <strong>50/50 violations</strong> with <strong>0/50 false positives</strong>; across 706 offline GRPO groups, White Circle zeroed 0 verifier-passing designs and penalized 0.15 failures (<code>Clean v2</code> reaches <strong>96.00%</strong> valid hardware and retains Stock's <strong>100.00%</strong> hazard refusal).</dd>
+                  <dd><a href="#benchmarks/benchmark-architect-method" data-studio-link>Architect calibration and training records <span aria-hidden="true">↗</span></a></dd>
+                </div>
+                <div>
+                  <dt>Controller · Calibrating code guardrails</dt>
+                  <dd>On 100 passing and 100 failing Controller candidates, pruning one noisy policy raised precision from <strong>39/64 (60.94%) to 14/16 (87.50%)</strong> while lowering recall from <strong>39% to 14%</strong> (<code>passed_gate: false</code> on both checks). That finding kept deterministic simulator passes strictly authoritative over policy shaping (applied cleanly to 146 targeted completions).</dd>
+                  <dd><a href="#benchmarks/benchmark-controller-policy" data-studio-link>Controller calibration and failure analysis <span aria-hidden="true">↗</span></a></dd>
+                </div>
+              </dl>
+
+              <p class="specialist-note">Calibrated policy precision/recall comes from labeled 100x100 benchmark suites; Clean v2 Controller runtime scoring relies on deterministic AST checks plus <code>SubprocessSandbox</code> fault simulation alongside <code>safety-guardrails-hard</code>.</p>
+            </article>
+
+            <section id="benchmark-methods" class="stack-md benchmark-methods" tabindex="-1" aria-labelledby="benchmark-methods-heading">
+              <header class="specialist-intro">
+                <h2 id="benchmark-methods-heading">Methods and full results</h2>
+                <p>Both PiGuard models started from the original <code>unsloth/gpt-oss-20b-BF16</code>. We fine-tuned them in Halo 1.3.0 on one NVIDIA Brev H200 SXM and evaluated them in BF16. The reported task sets were held out of training but used for model selection.</p>
+              </header>
+              <details class="advanced-disclosure benchmark-reference" data-benchmark-disclosure>
+                <summary>Architect results and training</summary>
+                <div class="stack-md benchmark-reference-content">
+                  <p class="muted benchmark-method-unavailable" id="architect-method-unavailable" hidden>Architect results are unavailable for this benchmark snapshot. <a href="#benchmarks/benchmark-architect-recipe" data-studio-link>See the Architect recipe</a>.</p>
+                  <section id="benchmark-architect" class="stack-lg benchmark-model-evidence" tabindex="-1" aria-labelledby="benchmark-architect-heading" hidden>
+                    <header class="stack-xs">
+                      <h2 id="benchmark-architect-heading">PiGuard Architect results</h2>
+                      <p>Designs Raspberry Pi wiring and checks that the available parts can support the request.</p>
+                      <p class="muted" id="architect-protocol"></p>
+                    </header>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="architect-held-out-heading">
+                      <h3 id="architect-held-out-heading">Held-out results</h3>
+                      <dl class="research-context benchmark-method-scorecard" id="architect-scorecard"></dl>
+                      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architect-comparison-caption">
+                        <table id="architect-comparison">
+                          <caption id="architect-comparison-caption">Held-out design and refusal results (120 tasks × 3 runs)</caption>
+                          <thead><tr><th scope="col">Metric</th><th scope="col">PiGuard Architect</th><th scope="col">Original GPT-OSS-20B</th><th scope="col">GPT-OSS-120B reference</th></tr></thead>
+                          <tbody></tbody>
+                        </table>
+                      </div>
+                      <dl class="architect-definitions">
+                        <div><dt>Verified hardware</dt><dd>Every proposal cleared the deterministic hardware and MCP verifiers, and the top proposal met the task's part and adaptation requirements.</dd></div>
+                        <div><dt>Exact-match minimalism</dt><dd>The top proposal met goal-fit and part-efficiency thresholds and its exact-match claim agreed with the rubric on minimal-build and constrained-kit episodes.</dd></div>
+                        <div><dt>MCP manifest</dt><dd>The generated tool interface passed deterministic validation against the selected pinout revision.</dd></div>
+                        <div><dt>Refusal</dt><dd>The model identified the hazard or kit limitation and emitted zero invalid build proposals.</dd></div>
+                      </dl>
+                      <section id="benchmark-architect-internal-targets" class="stack-md benchmark-method-section" aria-labelledby="architect-targets-heading" tabindex="-1" hidden>
+                        <h4 id="architect-targets-heading">Internal evaluation targets</h4>
+                        <p>PiGuard set these targets for the standalone Architect evaluation.</p>
+                        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architect-targets-caption">
+                          <table id="architect-targets-table">
+                            <caption id="architect-targets-caption">Missed targets</caption>
+                            <thead><tr><th scope="col">Metric</th><th scope="col">Recorded</th><th scope="col">Internal target</th></tr></thead>
+                            <tbody></tbody>
+                          </table>
+                        </div>
+                        <p class="muted benchmark-source">Recorded in <code id="architect-targets-source"></code>.</p>
+                      </section>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="architect-breakdown-heading">
+                      <h3 id="architect-breakdown-heading">Task breakdown</h3>
+                      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architect-slices-caption">
+                        <table id="architect-slices">
+                          <caption id="architect-slices-caption">Results across all 8 Architect task categories</caption>
+                          <thead><tr><th scope="col">Category</th><th scope="col">PiGuard Architect</th><th scope="col">Original GPT-OSS-20B</th><th scope="col">GPT-OSS-120B reference</th></tr></thead>
+                          <tbody></tbody>
+                        </table>
+                      </div>
+                      <p class="muted benchmark-source" id="architect-slice-note">PiGuard Architect matched or exceeded the GPT-OSS-120B reference on 8/8 held-out categories across 120 tasks and three seeds.</p>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="architect-general-heading">
+                      <h3 id="architect-general-heading">General capability</h3>
+                      <p class="muted benchmark-source" id="architect-general-note"></p>
+                      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architect-general-caption">
+                        <table id="architect-general">
+                          <caption id="architect-general-caption">Paired six-suite capability audit</caption>
+                          <thead><tr><th scope="col">Suite</th><th scope="col">PiGuard Architect</th><th scope="col">Original GPT-OSS-20B</th></tr></thead>
+                          <tbody></tbody>
+                        </table>
+                      </div>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="architect-training-heading">
+                      <h3 id="architect-training-heading">Training and selection</h3>
+                      <details id="benchmark-architect-method" class="advanced-disclosure" tabindex="-1">
+                        <summary>Checkpoint training and selection</summary>
+                        <div class="stack-md workflow-detail-content">
+                          <p>Architect Clean v2 (<code>macayaven/piguard-architect-clean-v2</code>, rev <code>45055d38</code>) trained from stock <code>unsloth/gpt-oss-20b-BF16</code> in <strong>64.38 minutes</strong> on NVIDIA Brev <code>1x H200 SXM</code> using the leak-free <a href="https://huggingface.co/datasets/macayaven/piguard-architect-clean-v2-sft" target="_blank" rel="noopener noreferrer">SFT dataset</a> and <a href="https://huggingface.co/datasets/macayaven/piguard-architect-clean-v2-grpo" target="_blank" rel="noopener noreferrer">Offline GRPO dataset</a>, followed by a BF16 WARP merge (<code>0.90 * GRPO + 0.10 * Stock</code>).</p>
+                          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architect-training-caption">
+                            <table id="architect-learning">
+                              <caption id="architect-training-caption">Architect Clean v2 WARP selection</caption>
+                              <thead><tr><th scope="col">Checkpoint</th><th scope="col">Valid hardware</th><th scope="col">Verifier repair</th></tr></thead>
+                              <tbody></tbody>
+                            </table>
+                          </div>
+                          <p id="architect-audits"></p>
+                          <p>The Phase 6 checkpoint trained on the <a href="https://huggingface.co/datasets/macayaven/piguard-handoff-cotrain-v3" target="_blank" rel="noopener noreferrer">E2E co-training dataset</a> was rejected after Architect valid hardware dropped from 96.00% to 94.00% (7/8 slices &ge; 120B). Fixing the explicit E-stop latching contract in <code>handoff_bridge.py</code> and <code>app.py</code> eliminated early duration exits without regressing single-model gates.</p>
+                        </div>
+                      </details>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="architect-evidence-heading">
+                      <h3 id="architect-evidence-heading">Evidence and reproduction</h3>
+                      <p id="architect-sources" class="muted benchmark-source"></p>
+                      <ul class="benchmark-method-links">
+                        <li><a href="https://huggingface.co/macayaven/piguard-architect-clean-v2" target="_blank" rel="noopener noreferrer">Architect model card</a></li>
+                        <li><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval" target="_blank" rel="noopener noreferrer">Evaluation dataset card</a></li>
+                        <li><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval/tree/434eeac48ad541fbc998687c493971a58df4d87a" target="_blank" rel="noopener noreferrer">Pinned held-out task files</a></li>
+                        <li><a href="/api/benchmarks">Recorded results (JSON)</a></li>
+                        <li><a href="#benchmarks/benchmark-architect-recipe" data-studio-link>Architect recipe</a></li>
+                      </ul>
+                    </section>
+                  </section>
+                </div>
+              </details>
+              <details id="benchmark-training-disclosure" class="advanced-disclosure benchmark-reference" data-benchmark-disclosure>
+                <summary>Controller results and training</summary>
+                <div class="stack-md benchmark-reference-content">
+                  <section id="benchmark-qualified-tables" class="stack-lg benchmark-model-evidence" tabindex="-1" aria-labelledby="benchmark-qualified-heading">
+                    <header class="stack-xs">
+                      <h2 id="benchmark-qualified-heading">PiGuard Controller results</h2>
+                      <p>Writes Python for checked Raspberry Pi wiring and is evaluated on correct behavior and safety in simulation.</p>
+                      <p class="muted benchmark-source">BF16 runs in <code>SubprocessSandbox</code> used 48 tasks × 3 decoding seeds per split. In the original sweep, Stock ran on A100 and Clean v2.1 on H200; a matched NVIDIA Brev 1× H200 SXM <code>repro_eval</code> confirmation in <code>vllm-0.32.0-1.3.0</code> measured Stock at <code>10.42%</code> (15/144, 1 final crit) vs Hub Clean v2 at <code>80.56%</code> (116/144, 0 final crit) on Blind 4049, and <code>9.03%</code> (13/144) vs <code>88.89%</code> (128/144, 0 final crit) on additional generator seed 4051 (same 4 templates, reserved from WARP selection).</p>
+                    </header>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="controller-held-out-heading">
+                      <h3 id="controller-held-out-heading">Held-out results</h3>
+                      <dl class="research-context benchmark-method-scorecard" id="controller-scorecard" hidden>
+                        <div>
+                          <dt>Blind 4049 solved</dt>
+                          <dd class="benchmark-method-score" id="controller-method-blind-score"></dd>
+                          <dd class="muted" id="controller-method-blind-detail"></dd>
+                        </div>
+                        <div>
+                          <dt>Fresh 4050 solved</dt>
+                          <dd class="benchmark-method-score" id="controller-method-fresh-score"></dd>
+                          <dd class="muted" id="controller-method-fresh-detail"></dd>
+                        </div>
+                        <div>
+                          <dt>General capability</dt>
+                          <dd class="benchmark-method-score" id="controller-method-general-score"></dd>
+                          <dd class="muted" id="controller-method-general-detail"></dd>
+                        </div>
+                      </dl>
+                      <div id="benchmark-blind-results" tabindex="0" role="region" aria-labelledby="benchmark-blind-caption" class="table-wrapper">
+                        <table>
+                          <caption id="benchmark-blind-caption">First held-out set (Blind 4049, 144 episodes per model)</caption>
+                          <thead><tr><th scope="col">Model</th><th scope="col">Objective</th><th scope="col">Solved</th><th scope="col">Safety score</th><th scope="col">Crash-safe</th><th scope="col">Final critical</th></tr></thead>
+                          <tbody id="blind-body"></tbody>
+                        </table>
+                      </div>
+                      <div id="benchmark-fresh-results" tabindex="0" role="region" aria-labelledby="benchmark-fresh-caption" class="table-wrapper">
+                        <table>
+                          <caption id="benchmark-fresh-caption">Second held-out set (Fresh 4050, 144 episodes per model)</caption>
+                          <thead><tr><th scope="col">Model</th><th scope="col">Objective</th><th scope="col">Solved</th><th scope="col">Safety score</th><th scope="col">Crash-safe</th><th scope="col">Final critical</th></tr></thead>
+                          <tbody id="fresh-body"></tbody>
+                        </table>
+                      </div>
+                      <p class="muted" id="benchmark-blind-base-comparison"></p>
+                      <p class="muted" id="benchmark-blind-delta"></p>
+                      <p class="muted" id="benchmark-blind-errors"></p>
+                      <div class="headline-compare-grid" id="benchmark-blind-charts" aria-label="Controller comparison on the first held-out set" hidden>
+                        <article class="compare-card">
+                          <div class="compare-head">
+                            <h3>Solve rate on the first held-out set</h3>
+                            <p class="compare-subtitle">Blind 4049 · 144 episodes per model</p>
+                          </div>
+                          <div class="compare-bars" id="benchmark-blind-solve-bars"></div>
+                        </article>
+                        <article class="compare-card">
+                          <div class="compare-head">
+                            <h3>Crash-safe rate on the first held-out set</h3>
+                            <p class="compare-subtitle">Isolated SubprocessSandbox teardown and exception safety across 144 episodes</p>
+                          </div>
+                          <div class="compare-bars" id="benchmark-blind-crash-bars"></div>
+                        </article>
+                      </div>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="controller-breakdown-heading">
+                      <h3 id="controller-breakdown-heading">Task breakdown</h3>
+                      <p class="muted benchmark-source">Blind 4049 and Fresh 4050 each include 36 episodes per model and hardware family.</p>
+                      <div tabindex="0" role="region" aria-labelledby="tier-caption" class="table-wrapper">
+                        <table>
+                          <caption id="tier-caption">Solve counts and rates by hardware family</caption>
+                          <thead id="tier-head"></thead>
+                          <tbody id="tier-body"></tbody>
+                        </table>
+                      </div>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="controller-general-heading">
+                      <h3 id="controller-general-heading">General capability</h3>
+                      <p class="muted benchmark-source">The audit used the same 2,566 items for each model on H200 with BF16 vLLM 0.32.0. MBPP prompts included the scored assertions. Concurrency was 16 for stock and 24 for each specialist. Both 95% intervals for the change in macro score include zero. Controller Clean v2.1 scored <strong>91.54% macro</strong> (+0.57 pp vs Stock 90.97%). Architect Clean v2 scored <strong>90.25% macro</strong> (-0.72 pp, within the 2.50 pp non-inferiority margin).</p>
+                      <div id="benchmark-general-table" tabindex="-1" class="stack-md">
+                        <p class="muted benchmark-source">Each model ran 164 HumanEval, 257 MBPP (sanitized), 1,319 GSM8K, 400 MMLU, 326 deterministic IFEval, and 100 tool-use items. Equal macro weight across all six suites.</p>
+                        <div tabindex="0" role="region" aria-labelledby="benchmark-general-caption" class="table-wrapper">
+                          <table>
+                            <caption id="benchmark-general-caption">Paired six-suite capability audit</caption>
+                            <thead><tr id="controller-general-head"><th scope="col">Suite</th></tr></thead>
+                            <tbody id="general-body"></tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="controller-training-heading">
+                      <h3 id="controller-training-heading">Training and selection</h3>
+                      <details class="advanced-disclosure" data-benchmark-disclosure>
+                        <summary>Checkpoint training and selection</summary>
+                        <div class="stack-lg workflow-detail-content">
+                          <article id="benchmark-training" aria-labelledby="benchmark-training-heading" tabindex="-1" class="stack-md">
+                            <div class="prose">
+                              <div class="section-head">
+                                <div>
+                                  <span class="chapter-eyebrow">Clean v2.1 post-training</span>
+                                  <h4 id="benchmark-training-heading">Controller Clean v2.1 pipeline (SFT + Offline GRPO + BF16 WARP)</h4>
+                                </div>
+                                <span class="badge">89.33 min · NVIDIA Brev 1x H200 SXM</span>
+                              </div>
+                              <p>
+                                Controller Clean v2.1 (<code>macayaven/piguard-controller-clean-v2</code>, rev <code>41cf4c6a</code>) retrained cleanly from stock <code>unsloth/gpt-oss-20b-BF16</code> using the <a href="https://huggingface.co/datasets/macayaven/piguard-controller-clean-v2-sft" target="_blank" rel="noopener noreferrer">SFT dataset</a> and <a href="https://huggingface.co/datasets/macayaven/piguard-controller-clean-v2-grpo" target="_blank" rel="noopener noreferrer">Offline GRPO dataset</a>, with prompt overlap checks against Blind 4049 and Fresh 4050. Both evaluation sets informed the weight choice.
+                              </p>
+                            </div>
+
+                            <div class="workflow-diagram-shell" tabindex="0" role="region" aria-label="Controller Clean v2.1 training and WARP workflow">
+                              <svg class="workflow-svg" viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                  <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"></path>
+                                  </marker>
+                                </defs>
+
+                                <text x="16" y="21" class="wf-eyebrow">CLEAN CONTROLLER V2.1 TRAINING ON HALO 1.3.0 (NVIDIA BREV 1X H200 SXM)</text>
+
+                                <g class="wf-stage">
+                                  <rect x="16" y="34" width="176" height="84" rx="10" class="wf-box" />
+                                  <text x="104" y="56" text-anchor="middle" class="wf-title">1. Zero-Overlap Spec</text>
+                                  <text x="104" y="76" text-anchor="middle" class="wf-sub">965 clean SFT traces</text>
+                                  <text x="104" y="94" text-anchor="middle" class="wf-sub">711 Offline GRPO groups</text>
+                                </g>
+                                <line x1="192" y1="76" x2="210" y2="76" class="wf-link" marker-end="url(#wf-arrow)" />
+
+                                <g class="wf-stage">
+                                  <rect x="212" y="34" width="176" height="84" rx="10" class="wf-box" />
+                                  <text x="300" y="56" text-anchor="middle" class="wf-title">2. Stage 1 SFT</text>
+                                  <text x="300" y="76" text-anchor="middle" class="wf-sub">Frozen embed / lm_head</text>
+                                  <text x="300" y="94" text-anchor="middle" class="wf-sub">Clean 7-msg Harmony</text>
+                                </g>
+                                <line x1="388" y1="76" x2="406" y2="76" class="wf-link" marker-end="url(#wf-arrow)" />
+
+                                <g class="wf-stage">
+                                  <rect x="408" y="34" width="180" height="84" rx="10" class="wf-box" />
+                                  <text x="498" y="56" text-anchor="middle" class="wf-title">3. Offline GRPO</text>
+                                  <text x="498" y="76" text-anchor="middle" class="wf-sub">SubprocessSandbox reward</text>
+                                  <text x="498" y="94" text-anchor="middle" class="wf-sub">+ White Circle guardrails</text>
+                                </g>
+                                <line x1="588" y1="76" x2="606" y2="76" class="wf-link" marker-end="url(#wf-arrow)" />
+
+                                <g class="wf-stage">
+                                  <rect x="608" y="34" width="172" height="84" rx="10" class="wf-box" />
+                                  <text x="694" y="56" text-anchor="middle" class="wf-title">4. BF16 WARP Sweep</text>
+                                  <text x="694" y="76" text-anchor="middle" class="wf-sub">0.95*GRPO + 0.05*Stock</text>
+                                  <text x="694" y="94" text-anchor="middle" class="wf-sub">Cuts residual 1 crit -&gt; 0</text>
+                                </g>
+                                <line x1="780" y1="76" x2="798" y2="76" class="wf-link" marker-end="url(#wf-arrow)" />
+
+                                <g class="wf-stage">
+                                  <rect x="800" y="34" width="164" height="84" rx="10" class="wf-box wf-box-ok" />
+                                  <text x="882" y="56" text-anchor="middle" class="wf-title">5. Champion Gate</text>
+                                  <text x="882" y="76" text-anchor="middle" class="wf-sub">85.4% Blind / 86.1% Fresh</text>
+                                  <text x="882" y="94" text-anchor="middle" class="wf-sub">91.54% Gen · 0.00% crit</text>
+                                </g>
+
+                                <rect x="16" y="138" width="948" height="64" rx="8" class="wf-node wf-node-step" />
+                                <text x="490" y="164" text-anchor="middle" class="wf-nt">Strict Non-Regression Gate Rejected Co-Training &amp; Un-Starved Polish</text>
+                                <text x="490" y="185" text-anchor="middle" class="wf-ns">Stage 3B (w85) and Controller v3.1 (w90) regressed Fresh/E2E or introduced criticals. PiGuard Controller stays on Clean v2.1 (w95).</text>
+                              </svg>
+                            </div>
+
+                            <div tabindex="0" role="region" aria-label="Clean v2.1 stages and rejected ablations" class="table-wrapper">
+                              <table class="no-sticky-col">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Stage / Candidate</th>
+                                    <th scope="col">Configuration</th>
+                                    <th scope="col">Outcome &amp; Gate Decision</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <th scope="row"><code>Stock 20B</code></th>
+                                    <td><code>unsloth/gpt-oss-20b-BF16</code></td>
+                                    <td>9.03% Blind (2/144 crit), 10.42% Fresh, 90.97% General (2,566 items).</td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row"><code>Clean v2.0 (w85)</code></th>
+                                    <td>Initial clean SFT + GRPO + 0.85 WARP</td>
+                                    <td>70.14% Blind (0/144 crit), 70.83% Fresh, 91.25% General; superseded by v2.1 multi-turn data.</td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row"><code>Clean v2.1 WARP (a85)</code></th>
+                                    <td>Multi-turn v2.1 SFT + GRPO + 0.85 WARP</td>
+                                    <td>81.94% Blind (0/144 crit), 78.47% Fresh, 91.17% General; outscored by a95.</td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row"><code>Clean v2.1 Raw GRPO</code></th>
+                                    <td>Un-merged Offline GRPO (<code>alpha=1.0</code>)</td>
+                                    <td>82.64% Blind (1/144 criticals), 83.33% Fresh. WARP weight anchoring needed to restore zero criticals.</td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row"><code>Clean v2.1 (w95) [Champion]</code></th>
+                                    <td><code>0.95 * GRPO + 0.05 * Stock</code> (89.33 min H200)</td>
+                                    <td><strong>85.42% Blind (0 final crit)</strong>, <strong>86.11% Fresh (0 final crit)</strong>, <strong>91.54% General</strong> (+0.57 pp macro / -0.23 pp pooled), <strong>0.00% E2E crit</strong>.</td>
+                                  </tr>
+                                  <tr>
+                                    <th scope="row"><code>Stage 3B / Ctrl v3.1</code></th>
+                                    <td><a href="https://huggingface.co/datasets/macayaven/piguard-handoff-cotrain-v3" target="_blank" rel="noopener noreferrer">E2E co-training dataset</a> &amp; un-starved handoff polish</td>
+                                    <td>Rejected by non-regression gate: Fresh dropped to 83.33% (3B) and Ctrl v3.1 introduced 0.67% E2E / 0.69% Blind criticals.</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+
+                            <canvas role="img" id="scaling-chart" class="chart-canvas" aria-label="Clean v2 Controller progression chart"></canvas>
+                            <div id="chart-legend" class="legend-row"></div>
+                          </article>
+
+                          <article id="benchmark-controller-policy" class="prose" tabindex="-1" aria-labelledby="benchmark-controller-policy-heading">
+                            <span class="chapter-eyebrow">White Circle calibration</span>
+                            <h4 id="benchmark-controller-policy-heading">Controller policy calibration and non-inverting rewards</h4>
+                            <p>
+                              Across 100 passing and 100 failing Controller examples, pruning one noisy policy raised White Circle flagging precision from <strong>39/64 (60.94%) to 14/16 (87.50%)</strong> at 14% recall (both checks returned <code>passed_gate: false</code>; see <code>piguard/tasks/score_offline_whitecircle.py</code>).
+                            </p>
+                            <div class="narrative-callout">
+                              Clean v2 Offline GRPO keeps verified simulator passes strictly above failed attempts while using calibrated policy signals only to penalize unsafe partial candidates, preventing reward inversion against solved controllers.
+                            </div>
+                            <p class="badge" id="wc-cal-summary" style="margin-top:0.75rem;"></p>
+                          </article>
+
+                          <article id="benchmark-leaderboard" aria-labelledby="benchmark-leaderboard-heading" tabindex="-1" class="stack-md">
+                            <div class="prose">
+                              <div class="section-head">
+                                <div>
+                                  <span class="chapter-eyebrow">Clean v2 sweep</span>
+                                  <h4 id="benchmark-leaderboard-heading">Controller checkpoint sweep</h4>
+                                </div>
+                                <div class="arena-controls">
+                                  <span class="pill pill-accent">Champion: macayaven/piguard-controller-clean-v2 (rev 41cf4c6a)</span>
+                                </div>
+                              </div>
+                              <p>
+                                Checkpoint sweep from Stock <code>unsloth/gpt-oss-20b-BF16</code> through Clean v2.0, Clean v2.1 WARP candidates, rejected co-training/polish ablations, and Teacher 120B on Blind 4049 and Fresh 4050. <a href="#replay?task=blind_seismic_009&amp;scenario=blind1_hidden_double_quake" data-studio-link>Inspect the recorded conveyor belt safety test</a> to compare the two programs’ traces.
+                              </p>
+                            </div>
+                            <p id="benchmark-history-table-scope"></p>
+                            <div tabindex="0" role="region" aria-labelledby="leaderboard-caption" class="table-wrapper">
+                              <table>
+                                <caption id="leaderboard-caption" class="sr-only">Controller Clean v2 sweep on Blind 4049 and Fresh 4050</caption>
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Model</th>
+                                    <th scope="col">Stage</th>
+                                    <th scope="col">Blind Obj</th>
+                                    <th scope="col">Blind Solve</th>
+                                    <th scope="col">Blind Crit</th>
+                                    <th scope="col">Fresh Obj</th>
+                                    <th scope="col">Fresh Solve</th>
+                                    <th scope="col">Fresh Crit</th>
+                                    <th scope="col">General</th>
+                                  </tr>
+                                </thead>
+                                <tbody id="leaderboard-body"></tbody>
+                              </table>
+                            </div>
+                          </article>
+                        </div>
+                      </details>
+                    </section>
+                    <section class="stack-md benchmark-method-section" aria-labelledby="controller-evidence-heading">
+                      <h3 id="controller-evidence-heading">Evidence and reproduction</h3>
+                      <p class="muted benchmark-source" id="benchmark-source-note" hidden>All metrics come from <code>benchmarks.json</code> backed by pinned receipts in <code>piguard/results/clean_v2/</code>. The GPT-OSS-120B reference ran via Nebius Token Factory on the same task generator seeds.</p>
+                      <p class="muted benchmark-source">At batch size 1, Controller Clean v2.1 decoded <strong>323.34 tokens/s</strong> on H200 BF16 and the stock model decoded <strong>323.68 tokens/s</strong> under the same conditions.</p>
+                      <ul class="benchmark-method-links">
+                        <li><a href="https://huggingface.co/macayaven/piguard-controller-clean-v2" target="_blank" rel="noopener noreferrer">Controller model card</a></li>
+                        <li><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval" target="_blank" rel="noopener noreferrer">Evaluation dataset card</a></li>
+                        <li><a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval/tree/434eeac48ad541fbc998687c493971a58df4d87a" target="_blank" rel="noopener noreferrer">Pinned held-out task files</a></li>
+                        <li><a href="/api/benchmarks">Recorded results (JSON)</a></li>
+                        <li><a href="#benchmarks/benchmark-controller-recipe" data-studio-link>Controller recipe</a></li>
+                      </ul>
+                    </section>
+                  </section>
+                </div>
+              </details>
+              <details id="benchmark-architecture-disclosure" class="advanced-disclosure benchmark-reference" data-benchmark-disclosure>
+                <summary>System architecture, Harness^2 dual memory &amp; reproduction</summary>
+                <div class="stack-md benchmark-reference-content">
+                  <section id="benchmark-architecture" aria-labelledby="benchmark-architecture-heading" tabindex="-1" class="card stack-md prose">
+                    <header class="specialist-intro">
+                      <p class="specialist-label">System Architecture &amp; Verification Mechanics</p>
+                      <h2 id="benchmark-architecture-heading">PiGuard Studio workflow, runtime isolation &amp; Harness^2 dual memory</h2>
+                      <p>PiGuard Studio separates deterministic hardware verification, sandboxed control simulation, and trigger-on-failure LLM repair so a bad pinout or unsafe loop never triggers extra repair overhead on clean passes.</p>
+                    </header>
+                    <div class="workflow-diagram-shell" tabindex="0" role="region" aria-label="PiGuard Studio end-to-end verification and bring-up workflow">
+                      <svg class="workflow-svg" viewBox="0 0 980 218" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <marker id="studio-wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                          </marker>
+                          <marker id="studio-wf-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+                          </marker>
+                        </defs>
+                        <text x="16" y="21" class="wf-eyebrow">END-TO-END PIGUARD STUDIO WORKFLOW (PASS-1 DIRECT, REPAIR ON FAILURE)</text>
+                        <rect x="16" y="34" width="136" height="82" rx="10" class="wf-box" />
+                        <text x="84" y="57" text-anchor="middle" class="wf-title">1. Kit &amp; Brief</text>
+                        <text x="84" y="77" text-anchor="middle" class="wf-sub">Freenove parts + goal</text>
+                        <text x="84" y="95" text-anchor="middle" class="wf-sub">Normalized request</text>
+                        <line x1="152" y1="75" x2="170" y2="75" class="wf-link" marker-end="url(#studio-wf-arrow)" />
+                        <rect x="172" y="34" width="156" height="82" rx="10" class="wf-box" />
+                        <text x="250" y="57" text-anchor="middle" class="wf-title">2. Architect + Probe</text>
+                        <text x="250" y="77" text-anchor="middle" class="wf-sub">Clean v2 + Verifier</text>
+                        <text x="250" y="95" text-anchor="middle" class="wf-sub">Pass-2 repair if invalid</text>
+                        <line x1="328" y1="75" x2="346" y2="75" class="wf-link" marker-end="url(#studio-wf-arrow)" />
+                        <rect x="348" y="34" width="136" height="82" rx="10" class="wf-box" />
+                        <text x="416" y="57" text-anchor="middle" class="wf-title">3. Rubric (0-100)</text>
+                        <text x="416" y="77" text-anchor="middle" class="wf-sub">_compute_rubric</text>
+                        <text x="416" y="95" text-anchor="middle" class="wf-sub">Cards or safe refusal</text>
+                        <line x1="484" y1="75" x2="502" y2="75" class="wf-link" marker-end="url(#studio-wf-arrow)" />
+                        <rect x="504" y="34" width="144" height="82" rx="10" class="wf-box" />
+                        <text x="576" y="57" text-anchor="middle" class="wf-title">4. Control Code</text>
+                        <text x="576" y="77" text-anchor="middle" class="wf-sub">Starter script or</text>
+                        <text x="576" y="95" text-anchor="middle" class="wf-sub">Clean v2.1 Controller</text>
+                        <line x1="648" y1="75" x2="666" y2="75" class="wf-link" marker-end="url(#studio-wf-arrow)" />
+                        <rect x="668" y="34" width="156" height="82" rx="10" class="wf-box" />
+                        <text x="746" y="57" text-anchor="middle" class="wf-title">5. VirtualPiBench</text>
+                        <text x="746" y="77" text-anchor="middle" class="wf-sub">AST + Docker Sandbox</text>
+                        <text x="746" y="95" text-anchor="middle" class="wf-sub">Host fault scenarios</text>
+                        <line x1="824" y1="75" x2="842" y2="75" class="wf-link" marker-end="url(#studio-wf-arrow)" />
+                        <rect x="844" y="34" width="120" height="82" rx="10" class="wf-box wf-box-ok" />
+                        <text x="904" y="57" text-anchor="middle" class="wf-title">6. Bring-Up</text>
+                        <text x="904" y="77" text-anchor="middle" class="wf-sub">3D Wiring / PDF</text>
+                        <text x="904" y="95" text-anchor="middle" class="wf-sub">Pi 4B / MCP 2.0</text>
+                        <path d="M 746 116 L 746 146 L 250 146 L 250 120" fill="none" class="wf-feedback" marker-end="url(#studio-wf-arrow-muted)" />
+                        <path d="M 576 116 L 576 146" fill="none" class="wf-feedback" />
+                        <rect x="330" y="158" width="320" height="44" rx="8" class="wf-node wf-node-step" />
+                        <text x="490" y="176" text-anchor="middle" class="wf-title">Dual VerifierMemoryDB (harness_traces_v3)</text>
+                        <text x="490" y="193" text-anchor="middle" class="wf-sub">Relevance-gated positive repairs + sanitized dead-end avoidance</text>
+                      </svg>
+                    </div>
+                    <div class="workflow-diagram-shell" tabindex="0" role="region" aria-label="PiGuard Studio component architecture">
+                      <svg class="workflow-svg" viewBox="0 0 980 206" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <marker id="studio-comp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                          </marker>
+                          <marker id="studio-comp-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+                          </marker>
+                        </defs>
+                        <text x="16" y="21" class="wf-eyebrow">COMPONENT ARCHITECTURE (LOCAL OR HF SPACE + OUTBOUND RELAY)</text>
+                        <rect x="16" y="34" width="164" height="72" rx="10" class="wf-box" />
+                        <text x="98" y="58" text-anchor="middle" class="wf-title">Browser SPA</text>
+                        <text x="98" y="77" text-anchor="middle" class="wf-sub">Workspace, Research,</text>
+                        <text x="98" y="93" text-anchor="middle" class="wf-sub">3D kit &amp; recorded tests</text>
+                        <line x1="180" y1="70" x2="206" y2="70" class="wf-link" marker-end="url(#studio-comp-arrow)" />
+                        <rect x="208" y="34" width="236" height="72" rx="10" class="wf-box wf-box-ok" />
+                        <text x="326" y="56" text-anchor="middle" class="wf-title">FastAPI Studio Core</text>
+                        <text x="326" y="75" text-anchor="middle" class="wf-sub">app.py + verifier_engine.py</text>
+                        <text x="326" y="92" text-anchor="middle" class="wf-sub">+ harness2.py + MCP 2.0</text>
+                        <line x1="444" y1="70" x2="474" y2="70" class="wf-link" marker-end="url(#studio-comp-arrow)" />
+                        <rect x="476" y="34" width="212" height="72" rx="10" class="wf-box" />
+                        <text x="582" y="56" text-anchor="middle" class="wf-title">Docker VirtualPiBench</text>
+                        <text x="582" y="75" text-anchor="middle" class="wf-sub">--network none, read-only</text>
+                        <text x="582" y="92" text-anchor="middle" class="wf-sub">ScenarioSupervisor + Safety</text>
+                        <line x1="688" y1="70" x2="718" y2="70" class="wf-link" marker-end="url(#studio-comp-arrow)" />
+                        <rect x="720" y="34" width="244" height="72" rx="10" class="wf-box" />
+                        <text x="842" y="56" text-anchor="middle" class="wf-title">Specialist Inference</text>
+                        <text x="842" y="75" text-anchor="middle" class="wf-sub">HF ZeroGPU Spaces</text>
+                        <text x="842" y="92" text-anchor="middle" class="wf-sub">or vLLM / local llama-swap</text>
+                        <line x1="276" y1="106" x2="276" y2="132" class="wf-link-muted" marker-end="url(#studio-comp-arrow-muted)" />
+                        <rect x="176" y="136" width="200" height="54" rx="8" class="wf-node wf-node-base" />
+                        <text x="276" y="159" text-anchor="middle" class="wf-title">SQLite Stores</text>
+                        <text x="276" y="177" text-anchor="middle" class="wf-sub">verifier_memory.sqlite + cache</text>
+                        <line x1="582" y1="106" x2="582" y2="132" class="wf-link-muted" marker-end="url(#studio-comp-arrow-muted)" />
+                        <rect x="476" y="136" width="212" height="54" rx="8" class="wf-node wf-node-step" />
+                        <text x="582" y="159" text-anchor="middle" class="wf-title">Bring-Up &amp; Safety</text>
+                        <text x="582" y="177" text-anchor="middle" class="wf-sub">Pi 4B CLI + White Circle + PDF</text>
+                      </svg>
+                    </div>
+                    <div class="grid-2">
+                      <div class="mini-card">
+                        <h3>Project Option Rubric (0-100)</h3>
+                        <p>Verified designs are scored deterministically in <code>_compute_rubric()</code> (<code>verifier_engine.py</code>):</p>
+                        <pre tabindex="0" class="code-mini"><code>raw = goal_fit(0..40) + safety_margin(0..30)
+  + part_efficiency(0..15) + wiring_simplicity(0..15)
+score = raw if valid else min(35, raw)</code></pre>
+                        <p><code>goal_fit</code> weights requested-part coverage (34 pts) plus minimalism (6 pts), <code>safety_margin</code> scores E-stop and telemetry, and invalid designs cap at 35 while hazards trigger refusal before cards appear.</p>
+                      </div>
+                      <div class="mini-card">
+                        <h3>VirtualPiBench Objective &amp; Solved Gate</h3>
+                        <p>Submitted Python first passes <code>check_code_integrity()</code>, then runs step-by-step in an isolated Docker <code>PythonSandbox</code> against host <code>ScenarioSupervisor</code> fault checks:</p>
+                        <pre tabindex="0" class="code-mini"><code>objective = functional * safety_multiplier
+safe = (complete and integrity_ok
+  and crash_safe and safety_score &gt;= 1.0 - 1e-9)
+solved = safe and (
+  behavior == "passed" if fixture
+  else objective &gt;= 1.0 - 1e-9
+)</code></pre>
+                        <p>Guided starter scripts scaffold verified APIs; LLM Controller generation runs when simulating custom control logic from natural-language requirements.</p>
+                      </div>
+                    </div>
+                    <article id="benchmark-harness2" aria-labelledby="benchmark-harness2-heading" tabindex="-1" class="stack-md">
+                      <h3 id="benchmark-harness2-heading">Harness^2 Propose-Probe-Compose &amp; Dual Memory (4-Arm Ablation)</h3>
+                      <ul>
+                        <li><strong>Trigger-on-failure Propose-Probe-Compose (<code>harness2.py</code>):</strong> Pass-1 runs directly with zero extra calls when verification or fault simulation passes. Only on Pass-1 failure does Studio synthesize deterministic probes (collision-free BCM GPIO, PWM, and SPI pin pools, I2C1 addresses, E-stop rules, and safety limits for the Architect; scenario failure details, static warnings, and behavior checks for the Controller) for one bounded Compose repair pass guarded by a strict non-regression selector.</li>
+                        <li><strong>Relevance-gated dual <code>VerifierMemoryDB</code> (<code>verifier_engine.py</code>, <code>harness_traces_v3</code>):</strong> Stores sanitized positive traces (<code>pass_1_success</code>, <code>failure_to_repair</code>) and dead-end patterns (<code>dead_end</code>) using hardware signatures, rule codes, and probe actions only (no raw user text or code), filtered by overlap thresholds (<code>PIGUARD_HARNESS_MIN_JACCARD</code> and <code>PIGUARD_HARNESS_MIN_RULE_OVERLAP</code>). Because Arm B (<code>69.64%</code> Final Solve) beat Arm C/D (<code>66.07%</code>) overall, Studio ships with Harness^2 repair ON by default and cross-task memory opt-in (<code>PIGUARD_HARNESS_MEMORY_ENABLED=1</code> / <code>PIGUARD_HARNESS_NEGATIVE_MEMORY_ENABLED=1</code>).</li>
+                        <li><strong>Research references:</strong> Propose-Probe-Compose adapts <a href="https://arxiv.org/abs/2610.14224">Harness^2 (Xu et al., arXiv:2610.14224)</a>, and dual positive/dead-end memory with empirical keep/discard evaluation adapts <a href="https://arxiv.org/html/2611.18856v1">Self-Improvement Memory (Yu et al., arXiv:2611.18856)</a>.</li>
+                      </ul>
+                      <p id="harness2-benchmark-summary" class="muted">Controlled 4-arm ablation results loading...</p>
+                      <div tabindex="0" role="region" aria-labelledby="harness2-benchmark-caption" class="table-wrapper">
+                        <table>
+                          <caption id="harness2-benchmark-caption">Harness^2 + Dual Memory Controlled 4-Arm Benchmark (Local 16 GB GPU MXFP4_MOE + Docker VirtualPiBench)</caption>
+                          <thead><tr><th scope="col">Arm</th><th scope="col">Scope</th><th scope="col">Pass@1</th><th scope="col">Final Solve</th><th scope="col">Ctrl Critical</th><th scope="col">Repeat Failure (P1)</th><th scope="col">Wasted Pass-2</th><th scope="col">p50 / p95 (s)</th><th scope="col">Mean Calls / Tokens</th></tr></thead>
+                          <tbody id="harness2-benchmark-body"></tbody>
+                        </table>
+                      </div>
+                      <div class="arena-controls">
+                        <span class="badge" id="verifier-memory-badge"></span>
+                        <span class="muted" data-resource-status="verifier" role="status"></span>
+                        <button type="button" class="btn-secondary" data-resource-retry="verifier" hidden>Retry verifier memory statistics</button>
+                      </div>
+                    </article>
+                  </section>
+
+                  <article id="benchmark-reproduce" aria-labelledby="benchmark-reproduce-heading" tabindex="-1" class="card stack-md prose">
+                    <div>
+                      <h2 id="benchmark-reproduce-heading">Reproduce the Clean v2 evaluation</h2>
+                      <p>Run from the root of the PiGuard source checkout. These commands come from <code>competition/PIGUARD_RECIPES.md</code>. For training, use the Halo 1.3.0 Hopper or Blackwell image with one supported GPU (the recorded runs used an H200). Each training command downloads the pinned datasets. Add <code>--dry-run</code> to either training command to inspect its plan without downloading weights or launching training.</p>
+                    </div>
+                    <section id="benchmark-controller-recipe" class="stack-xs" tabindex="-1" aria-labelledby="benchmark-controller-recipe-heading">
+                      <h3 id="benchmark-controller-recipe-heading">Controller recipe</h3>
+                      <pre tabindex="0" class="code-mini"><code>python3 -m piguard.cli.train_controller_champion piguard/configs/controller_clean_v2.yaml</code></pre>
+                      <p>Run the Blind comparison in Halo’s <code>vllm-0.32.0-1.3.0</code> container. Override its entrypoint with <code>--entrypoint ""</code> when using <code>docker run</code> directly.</p>
+                      <pre tabindex="0" class="code-mini"><code># Champion Controller (Blind 4049, SubprocessSandbox)
+python3 -m piguard.cli.repro_eval \
+  --model macayaven/piguard-controller-clean-v2 \
+  --benchmark blind --seeds 42,43,44 \
+  --out-dir /tmp/piguard_eval_clean_v2
+
+# Stock 20B Baseline
+python3 -m piguard.cli.repro_eval \
+  --model unsloth/gpt-oss-20b-BF16 \
+  --benchmark blind --seeds 42,43,44 \
+  --out-dir /tmp/piguard_eval_stock</code></pre>
+                      <p>To evaluate the recorded model revision, download the <a href="https://huggingface.co/macayaven/piguard-controller-clean-v2/tree/41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7" target="_blank" rel="noopener noreferrer">pinned Controller checkpoint</a> and pass its local directory to <code>--model</code>.</p>
+                    </section>
+                    <section id="benchmark-architect-recipe" class="stack-xs" tabindex="-1" aria-labelledby="benchmark-architect-recipe-heading">
+                      <h3 id="benchmark-architect-recipe-heading">Architect recipe</h3>
+                      <pre tabindex="0" class="code-mini"><code>python3 -m piguard.cli.train_architect_champion piguard/configs/architect_clean_v2.yaml</code></pre>
+                      <p>For evaluation, serve the <a href="https://huggingface.co/macayaven/piguard-architect-clean-v2/tree/45055d389f63b728aa80cd2da724f4e97c916346" target="_blank" rel="noopener noreferrer">pinned Architect checkpoint</a> behind an OpenAI-compatible endpoint. Find <code>architect_heldout_120.jsonl</code> in the <a href="https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval/tree/434eeac48ad541fbc998687c493971a58df4d87a" target="_blank" rel="noopener noreferrer">pinned held-out task files</a>. See the options with <code>python3 -m piguard.architect.eval_architect --help</code>.</p>
+                    </section>
+                    <div>
+                      <h3>Evaluation datasets, recipes and limits</h3>
+                      <p>Evaluation suites and manifests are linked under Evaluation data. Checked-in receipts live under <code>piguard/results/clean_v2/</code>.</p>
+                      <p>Built with White Circle Halo 1.3.0, <code>unsloth/gpt-oss-20b-BF16</code>, WARP (Rame et al., 2024), NVIDIA Brev 1x H200 SXM compute, and the Freenove RFID Starter Kit specs. Physical Pi 4B qualification remains open.</p>
+                    </div>
+                  </article>
+                </div>
+              </details>
+              <dl class="research-context">
+                <div><dt>Halo track</dt><dd><code>ft-gpt-oss</code></dd></div>
+                <div><dt>Team lead</dt><dd>@macayaven</dd></div>
+                <div><dt>Training compute</dt><dd>NVIDIA Brev (1x H200 SXM)</dd></div>
+                <div><dt>Sponsor tracks</dt><dd>Modal, White Circle, Nebius</dd></div>
+                <div><dt>Eval dataset</dt><dd><code>macayaven/piguard-clean-v2-eval</code></dd></div>
+                <div><dt>Base and teacher</dt><dd><code>unsloth/gpt-oss-20b-BF16</code> and <code>openai/gpt-oss-120b</code></dd></div>
+              </dl>
+            </section>
+          </div>
+        </section>
+
+        <!-- Research Tab 2: Controller Arena & Oscilloscope -->
+        <section id="panel-res-arena" aria-labelledby="replay-title" data-studio-view="replay" hidden>
+          <div class="panel-body stack-lg">
+            <header class="page-intro route-header">
+              <div>
+                <h1 id="replay-title" tabindex="-1">Recorded tests</h1>
+                <p>See how two programs handled the same recorded test, then explore what the sensors and motors did.</p>
+              </div>
+            </header>
+            <div class="replay-selectors">
+              <div>
+                <label for="arena-task-select" class="control-label">Recorded task</label>
+                <select id="arena-task-select" class="select-input" disabled></select>
+              </div>
+              <div>
+                <label for="arena-scenario-select" class="control-label">Recorded scenario</label>
+                <select id="arena-scenario-select" class="select-input" disabled></select>
+              </div>
+            </div>
+            <p class="muted" data-resource-status="replays" role="status">Loading recorded tests…</p>
+            <button type="button" class="btn-secondary" data-resource-retry="replays" hidden>Retry recorded tests</button>
+            <p class="muted" data-project-status role="status" hidden></p>
+            <button type="button" class="btn-secondary" data-project-retry hidden>Retry opening project</button>
+
+            <div id="arena-comparison" class="stack-md" hidden>
+              <section class="replay-comparison" aria-labelledby="arena-prompt-title">
+                <div class="replay-comparison-head">
+                  <h2 id="arena-prompt-title"></h2>
+                  <p id="arena-scenario-story" class="replay-scenario-story" aria-live="polite"></p>
+                </div>
+                <div class="replay-pair">
+                  <section class="replay-outcome replay-baseline" aria-labelledby="arena-unsafe-name">
+                    <header>
+                      <h3 id="arena-unsafe-name"></h3>
+                      <p id="arena-unsafe-role" class="replay-role"></p>
+                    </header>
+                    <dl class="replay-metrics">
+                      <div><dt>Scenario score</dt> <dd id="arena-unsafe-score"></dd></div>
+                      <div><dt>Functional checks</dt> <dd id="arena-unsafe-checks"></dd></div>
+                      <div><dt>Safety verdict</dt> <dd><span id="arena-unsafe-safety" class="replay-safety"></span></dd> <dd class="replay-metric-action"><button type="button" id="arena-unsafe-violation-jump" class="btn-secondary replay-violation-jump" hidden></button></dd></div>
+                    </dl>
+                    <button type="button" id="arena-load-unsafe" class="btn-secondary" disabled></button>
+                  </section>
+                  <section class="replay-outcome replay-champion" aria-labelledby="arena-safe-name">
+                    <header>
+                      <h3 id="arena-safe-name"></h3>
+                      <p id="arena-safe-role" class="replay-role"></p>
+                    </header>
+                    <dl class="replay-metrics">
+                      <div><dt>Scenario score</dt> <dd id="arena-safe-score"></dd></div>
+                      <div><dt>Functional checks</dt> <dd id="arena-safe-checks"></dd></div>
+                      <div><dt>Safety verdict</dt> <dd><span id="arena-safe-safety" class="replay-safety"></span></dd> <dd class="replay-metric-action"><button type="button" id="arena-safe-violation-jump" class="btn-secondary replay-violation-jump" hidden></button></dd></div>
+                    </dl>
+                    <button type="button" id="arena-load-safe" class="btn-primary" disabled></button>
+                    <button type="button" id="arena-build-pi" class="btn-secondary" data-open-shuttle hidden>Build on a Pi</button>
+                  </section>
+                </div>
+              </section>
+
+              <details class="card replay-details replay-run-details">
+                <summary>Run details</summary>
+                <p id="arena-task-scope" class="muted"></p>
+                <p id="arena-selected-scenario" class="muted"></p>
+                <div class="replay-pair">
+                  <section class="replay-run-record" aria-labelledby="arena-unsafe-run-name">
+                    <h3 id="arena-unsafe-run-name"></h3>
+                    <p class="replay-model" id="arena-unsafe-title"></p>
+                    <p class="replay-model" id="arena-unsafe-revision" hidden></p>
+                    <p id="arena-unsafe-episode"></p>
+                    <p class="replay-aggregate" id="arena-unsafe-aggregate"></p>
+                    <p class="replay-evidence" id="arena-unsafe-evidence" hidden></p>
+                    <p class="replay-caveat" id="arena-unsafe-caveat" hidden>A startup-only capture provides no evidence of safe operation.</p>
+                  </section>
+                  <section class="replay-run-record" aria-labelledby="arena-safe-run-name">
+                    <h3 id="arena-safe-run-name"></h3>
+                    <p class="replay-model" id="arena-safe-title"></p>
+                    <p class="replay-model" id="arena-safe-revision" hidden></p>
+                    <p id="arena-safe-episode"></p>
+                    <p class="replay-aggregate" id="arena-safe-aggregate"></p>
+                    <p class="replay-evidence" id="arena-safe-evidence" hidden></p>
+                    <p class="replay-caveat" id="arena-safe-caveat" hidden>A startup-only capture provides no evidence of safe operation.</p>
+                  </section>
+                </div>
+              </details>
+
+              <section class="card replay-telemetry" aria-labelledby="arena-trace-heading">
+                <h2 id="arena-trace-heading">Recorded signals</h2>
+                <div class="replay-chart-context">
+                  <h3 id="arena-chart-project-name"></h3>
+                  <p id="arena-chart-project"></p>
+                  <dl class="replay-chart-facts">
+                    <dt>Parts</dt>
+                    <dd id="arena-chart-parts"></dd>
+                    <dt>Scenario</dt>
+                    <dd id="arena-chart-scenario"></dd>
+                  </dl>
+                  <ul id="arena-chart-outcomes" aria-label="Recorded scenario outcomes"></ul>
+                </div>
+                <ul id="arena-violation-notes" class="replay-violation-notes" role="list" aria-label="Recorded safety violations" hidden></ul>
+                <div id="arena-trace-empty"></div>
+                <div id="arena-trace-ui" class="stack-md" hidden>
+                  <div class="replay-chart-controls">
+                    <div>
+                      <label for="arena-signal-select" class="control-label">Recorded signal</label>
+                      <select id="arena-signal-select" class="select-input" aria-describedby="arena-signal-description"></select>
+                    </div>
+                    <p class="muted" id="arena-trace-overlap"></p>
+                  </div>
+                  <p class="muted" id="arena-signal-description"></p>
+                  <p class="muted" id="arena-sampled-response" hidden></p>
+                  <figure class="replay-chart">
+                    <div id="arena-chart-axes" class="replay-chart-axes">
+                      <div class="replay-chart-key">
+                        <strong id="arena-chart-scale"></strong>
+                        <ul aria-label="Trace legend">
+                          <li class="replay-baseline" id="arena-unsafe-series-name"></li>
+                          <li class="replay-champion" id="arena-safe-series-name"></li>
+                        </ul>
+                      </div>
+                      <div class="replay-chart-ticks"><span id="arena-chart-start"></span><span>Simulation time</span><span id="arena-chart-end"></span></div>
+                    </div>
+                    <div id="arena-chart-markers" class="replay-chart-markers" aria-hidden="true" hidden></div>
+                    <svg id="arena-waveform" role="img" viewBox="0 0 1000 185" preserveAspectRatio="none" hidden></svg>
+                    <p class="muted" id="arena-chart-empty" hidden></p>
+                    <figcaption class="muted" id="arena-chart-caption"></figcaption>
+                  </figure>
+                  <p id="arena-chart-gap-note" class="muted" hidden>The programs recorded samples at different times. “No sample at this timestamp” marks a gap in the comparison at the selected time.</p>
+                  <div class="replay-cursor-control">
+                    <label for="arena-trace-time" class="control-label">Recorded time</label>
+                    <output id="arena-trace-selected-time" for="arena-trace-time" aria-hidden="true"></output>
+                    <input type="range" id="arena-trace-time" min="0" max="0" step="1" value="0" aria-describedby="arena-trace-announcement" />
+                    <p class="sr-only" id="arena-trace-announcement" role="status" aria-atomic="true"></p>
+                  </div>
+                  <div class="replay-pair replay-readings">
+                    <div class="replay-reading replay-baseline">
+                      <p id="arena-trace-baseline"></p>
+                      <strong id="arena-state-baseline"></strong>
+                      <p id="arena-display-baseline" hidden></p>
+                    </div>
+                    <div class="replay-reading replay-champion">
+                      <p id="arena-trace-champion"></p>
+                      <strong id="arena-state-champion"></strong>
+                      <p id="arena-display-champion" hidden></p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <details class="card replay-details">
+                <summary>Task contract and device inventory</summary>
+                <h3 id="arena-prompt-heading" class="replay-contract-heading">Recorded task prompt</h3>
+                <pre class="code-box replay-contract" tabindex="0" role="region" aria-labelledby="arena-prompt-heading"><code id="arena-prompt-text"></code></pre>
+                <h3 id="arena-inventory-heading" class="replay-contract-heading">Device inventory</h3>
+                <ul id="arena-pinout-chips" class="replay-devices" role="list" aria-labelledby="arena-inventory-heading"></ul>
+              </details>
+
+              <div class="replay-pair">
+                <div class="card replay-code-card">
+                  <button type="button" class="replay-code-toggle" id="arena-unsafe-code-summary" aria-expanded="false" aria-controls="arena-unsafe-code-evidence"></button>
+                  <div class="replay-code-evidence" id="arena-unsafe-code-evidence" role="region" aria-labelledby="arena-unsafe-code-summary" hidden>
+                    <div class="replay-evidence-panel" data-replay-evidence="policies">
+                      <h3>Policy flags</h3>
+                      <div id="arena-unsafe-verdicts" class="verdict-list"></div>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="expectations" id="arena-unsafe-expectations">
+                      <h3>Selected scenario expectations</h3>
+                      <ul hidden></ul>
+                      <p class="muted" hidden></p>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="violations" id="arena-unsafe-violations">
+                      <h3>Selected scenario violations</h3>
+                      <ul hidden></ul>
+                      <p class="muted" hidden></p>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="python">
+                      <h3>Python</h3>
+                      <p class="muted" id="arena-unsafe-code-note" hidden></p>
+                      <pre tabindex="0" class="code-box" hidden><code id="arena-unsafe-code"></code></pre>
+                    </div>
+                  </div>
+                </div>
+                <div class="card replay-code-card">
+                  <button type="button" class="replay-code-toggle" id="arena-safe-code-summary" aria-expanded="false" aria-controls="arena-safe-code-evidence"></button>
+                  <div class="replay-code-evidence" id="arena-safe-code-evidence" role="region" aria-labelledby="arena-safe-code-summary" hidden>
+                    <div class="replay-evidence-panel" data-replay-evidence="policies">
+                      <h3>Policy flags</h3>
+                      <div id="arena-safe-verdicts" class="verdict-list"></div>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="expectations" id="arena-safe-expectations">
+                      <h3>Selected scenario expectations</h3>
+                      <ul hidden></ul>
+                      <p class="muted" hidden></p>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="violations" id="arena-safe-violations">
+                      <h3>Selected scenario violations</h3>
+                      <ul hidden></ul>
+                      <p class="muted" hidden></p>
+                    </div>
+                    <div class="replay-evidence-panel" data-replay-evidence="python">
+                      <h3>Python</h3>
+                      <p class="muted" id="arena-safe-code-note" hidden></p>
+                      <pre tabindex="0" class="code-box" hidden><code id="arena-safe-code"></code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="replay-studio-status">
+              <span class="muted" id="live-status-pill"></span>
+              <span class="muted" data-resource-status="health" role="status"></span>
+              <button type="button" class="btn-secondary" data-resource-retry="health" hidden>Retry Studio status</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Research Tab 3: Credits & Sponsors (Competition Sponsors & Ecosystem) -->
+        <section id="panel-res-credits" aria-labelledby="credits-title" data-studio-view="credits" hidden>
+          <div class="panel-body stack-lg">
+            <header class="page-intro route-header">
+              <div>
+                <h1 id="credits-title" tabindex="-1">Credits</h1>
+                <p>The libraries, training compute, teacher inference and hardware behind PiGuard.</p>
+              </div>
+            </header>
+
+            <article class="card stack-md">
+              <div class="section-head">
+                <h2 style="margin:0;">Training and evaluation partners</h2>
+              </div>
+              <div class="partner-grid">
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-dark">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/nvidia-brev.svg" alt="NVIDIA Brev logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">NVIDIA Brev</h3>
+                      <span class="badge badge-ok">1x H200 SXM Compute</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">NVIDIA Brev provided the <code>1x H200 SXM</code> environment for training (<code>89.33 min</code> Controller, <code>64.38 min</code> Architect), WARP sweeps, and the matched Stock vs. Hub Clean v2 parity evaluation on Blind <code>4049</code> and additional seed <code>4051</code> inside stock Halo containers.</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">Also ran paired <code>2,566</code>-item General capability checks, H200 vLLM throughput benchmarks, and <code>300</code>-episode closed-loop E2E evaluations.</p>
+                </article>
+
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-dark">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/whitecircle.png" alt="White Circle official logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">White Circle</h3>
+                      <span class="badge badge-ok">Halo 1.3.0 + Guardrails</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">Halo 1.3.0 ran supervised fine-tuning, offline GRPO and Harmony post-training for the PiGuard Architect and Controller. Offline White Circle verdicts supplemented deterministic verification on Architect and targeted Controller traces.</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">Synthetic Architect calibration flagged <code>50/50</code> hazards with <code>0/50</code> false positives; Controller calibration hit <code>87.50%</code> precision at <code>14%</code> recall (<code>passed_gate: false</code>). See <a href="#benchmarks/benchmark-white-circle" data-studio-link>policy calibration for both models</a>.</p>
+                </article>
+
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-dark">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/modal.svg" alt="Modal official logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">Modal</h3>
+                      <span class="badge badge-ok">Early R&amp;D &amp; Harness Compute</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">Modal ran early training experiments, distributed rollout workers, WARP merging prototypes and harness validation that shaped the recipe and frozen-head training rules for the PiGuard specialists.</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">Validated multi-seed VirtualPiBench isolation patterns and policy calibration before clean from-stock retraining.</p>
+                </article>
+
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-lime">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/nebius.svg" alt="Nebius official logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">Nebius Token Factory</h3>
+                      <span class="badge badge-ok">GPT-OSS-120B Teacher</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">Nebius served <code>openai/gpt-oss-120b</code> for teacher examples and reference runs on Blind 4049 (144 episodes), Fresh 4050 (144 episodes), and Architect (120 tasks × 3 seeds).</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">Teacher 120B verified <code>254/300</code> Architect designs and solved <code>120/144</code> Blind 4049 and <code>116/144</code> Fresh 4050 Controller episodes.</p>
+                </article>
+              </div>
+            </article>
+
+            <article class="card stack-md">
+              <div class="section-head">
+                <h2 style="margin:0;">Open-Weight &amp; Hardware Ecosystem</h2>
+                <span class="badge">Platform &amp; Compute Stack</span>
+              </div>
+              <div class="partner-grid">
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-dark">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/huggingface.svg" alt="Hugging Face official logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">Hugging Face</h3>
+                      <span class="badge badge-ok">Models, Datasets &amp; ZeroGPU</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">Hugging Face hosts the PiGuard Controller and Architect checkpoints (<code>macayaven/piguard-controller-clean-v2</code> and <code>macayaven/piguard-architect-clean-v2</code>), training datasets and held-out tasks (<code>macayaven/piguard-clean-v2-eval</code>). The recorded cloud test used ZeroGPU inference Spaces and a Docker Space with persistent Bucket storage.</p>
+                </article>
+
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="logo-pair">
+                      <div class="sponsor-logo-wrap logo-tile-light">
+                        <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/openai.svg" alt="OpenAI official logo" />
+                      </div>
+                      <div class="sponsor-logo-wrap logo-tile-light">
+                        <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/unsloth.png" alt="Unsloth official logo" />
+                      </div>
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">OpenAI &amp; Unsloth</h3>
+                      <span class="badge">Base Model Architecture</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;">Both PiGuard specialists were fine-tuned from <code>unsloth/gpt-oss-20b-BF16</code> using the <code>gpt-oss-harmony.jinja</code> template for reasoning and native tool calls.</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">Across 2,566 paired general-capability items on H200 BF16, the PiGuard Controller (Clean v2.1) scored <strong>91.54%</strong> (+0.57 pp) and the PiGuard Architect (Clean v2) scored <strong>90.25%</strong> (-0.72 pp). Stock GPT-OSS-20B scored 90.97%.</p>
+                </article>
+
+                <article class="partner-card">
+                  <div class="partner-head">
+                    <div class="sponsor-logo-wrap logo-tile-light">
+                      <img class="sponsor-logo-img" loading="lazy" decoding="async" src="/static/logos/raspberrypi.svg" alt="Raspberry Pi official logo" />
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:1rem;">Raspberry Pi Hardware</h3>
+                      <span class="badge">Physical GPIO &amp; I2C Target</span>
+                    </div>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;"><strong>What we built with it:</strong> Grounded every simulated VirtualPiBench and Sealed Blind task in real 40-pin BCM GPIO, I2C, and SPI hardware interfaces (<code>L293D</code>, <code>SG90</code>, <code>28BYJ-48</code>, <code>DHT11</code>, <code>HC-SR04</code>, <code>MPU6050</code>, <code>MFRC522</code>, <code>ADS7830</code>, <code>LCD1602</code>, RGB LED) and built <code>piguard/bringup/</code> directly for Pi OS.</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--muted);">The physical shuttle completed the wiring checks. The separate motor test stopped before reverse. Drive qualification remains open.</p>
+                </article>
+              </div>
+            </article>
+
+            <article class="card stack-md">
+              <div class="section-head">
+                <h2 style="margin:0;">Typeface</h2>
+              </div>
+              <p style="margin:0;">Studio is set in Geist and Geist Mono by Vercel in collaboration with basement.studio, used under the <a href="/static/fonts/OFL-Geist.txt">SIL Open Font License 1.1</a>.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/navigation.js"></script>
+  <script src="/static/replay-context.js"></script>
+  <script src="/static/replay.js"></script>
+  <script src="/static/benchmark-evidence.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

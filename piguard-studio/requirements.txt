@@ -1,0 +1,6 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+whitecircle>=0.2.0
+reportlab>=4.2.0
+pillow>=10.0.0

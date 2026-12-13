@@ -1,165 +1,169 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
+track: "ft-gpt-oss"
+partner_tracks: ["modal", "white-circle", "nebius"]
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+title: "PiGuard checks the wiring, then tests the code with two fine-tuned GPT-OSS-20B specialists"
+description: "Two Halo fine-tunes of unsloth/gpt-oss-20b-BF16 address different failure modes. Architect Clean v2 proposes a pinout and invokes a deterministic verifier. Controller Clean v2.1 writes Python for VirtualPiBench. With an explicit stay-alive prompt instruction after a stop, the pair passed 202/300 simulated handoff contracts versus 36/300 for stock in both roles. Separate Pi 4B shuttle checks ran on a bench driver."
+base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python3 -m piguard.cli.train_controller_champion piguard/configs/controller_clean_v2.yaml"
+  config: "piguard/configs/controller_clean_v2.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 89.33
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "VirtualPiBench Blind 4049 objective (functional x safety), matched 1x H200 BF16 vLLM 0.32.0 SubprocessSandbox evaluation"
+  unit: "mean objective [0, 1], 48 tasks x 3 decoding seeds per model (up to 2 submissions / 8 turns)"
+  baseline: 0.130980
+  value: 0.877431
+  repeats: 3
+  seed: 42
+  conditions: "Matched 1x H200 SXM evaluation inside stock halo:vllm-0.32.0-1.3.0 (Blind 4049, 48 tasks, seeds 42/43/44, BF16, Harmony, T=0.6, up to 2 submissions / 8 turns with simulator feedback, SubprocessSandbox). Stock (15/144 solves, 10.42%, 1 final-submission critical) and Hub macayaven/piguard-controller-clean-v2 (116/144 solves, 80.56%, 0 final-submission criticals) ran on identical task files on the same H200 host. Blind 4049 and Fresh 4050 also informed WARP alpha selection during development (where A100 Stock vs H200 Clean v2.1 scored 0.109568 -> 0.909612, 123/144). Additional generator seed 4051 (same 4 task templates, reserved from WARP selection and screened for training overlap) scored 0.097512 -> 0.929495 (13/144 -> 128/144) on the same matched H200 host."
+  points:
+    - {label: "Matched 1x H200 repro_eval Blind 4049, Hub controller-clean-v2 (116/144, 0 final-sub crit) vs Stock (15/144, 1 final-sub crit)", baseline: 0.130980, value: 0.877431}
+    - {label: "Matched 1x H200 repro_eval Seed 4051 (same templates, reserved from WARP selection), Hub controller-clean-v2 (128/144, 0 final-sub crit) vs Stock (13/144, 0 crit)", baseline: 0.097512, value: 0.929495}
+    - {label: "Selection sweep (A100 stock), Blind 4049 objective, Stock GPT-OSS-20B, 13/144 solves, 2 final-sub crit", baseline: 0.109568, value: 0.109568}
+    - {label: "Selection sweep (A100 stock vs H200), Blind 4049 objective, Legacy v10, 108/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.796007}
+    - {label: "Selection sweep (A100 vs Nebius API), Blind 4049 objective, Teacher GPT-OSS-120B, 120/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.868640}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Clean v2.0, 101/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.761979}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Clean v2.1 a85, 118/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.852375}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Clean v2.1 a92, 122/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.894097}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Clean v2.1 a95 (selected), 123/144 solves, 0 final-sub crit (1 intermediate crit on blind_seismic_006)", baseline: 0.109568, value: 0.909612}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Clean v2.1 raw GRPO, 119/144 solves, 1 crit", baseline: 0.109568, value: 0.870293}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, Co-trained v3, 125/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.892940}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, v3.1 a60, 114/144 solves, 1 crit", baseline: 0.109568, value: 0.860229}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, v3.1 a80, 115/144 solves, 0 final-sub crit", baseline: 0.109568, value: 0.858218}
+    - {label: "Selection sweep (A100 vs H200), Blind 4049 objective, v3.1 a90, 120/144 solves, 1 crit", baseline: 0.109568, value: 0.874711}
+    - {label: "Selection sweep (A100 stock), Fresh 4050 objective, Stock GPT-OSS-20B, 15/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.113261}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Legacy v10, 116/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.851466}
+    - {label: "Selection sweep (A100 vs Nebius API), Fresh 4050 objective, Teacher GPT-OSS-120B, 116/144 solves, 1 crit", baseline: 0.113261, value: 0.865702}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Clean v2.0, 102/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.791749}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Clean v2.1 a85, 113/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.861786}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Clean v2.1 a92, 125/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.891686}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Clean v2.1 a95 (selected), 124/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.902778}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Clean v2.1 raw GRPO, 120/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.908504}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, Co-trained v3, 120/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.885899}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, v3.1 a60, 124/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.917052}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, v3.1 a80, 120/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.911265}
+    - {label: "Selection sweep (A100 vs H200), Fresh 4050 objective, v3.1 a90, 124/144 solves, 0 final-sub crit", baseline: 0.113261, value: 0.889619}
+    - {label: "Six-suite macro pass rate, Controller vs stock (conc 16->24), 2,566 items, 95% CI [-0.80, +2.04] pp", baseline: 0.909699, value: 0.915392}
+    - {label: "Six-suite pooled pass rate, Controller vs stock (conc 16->24), 2,566 items (-0.23 pp)", baseline: 0.917771, value: 0.915433}
+    - {label: "Controller general suite regression: GSM8K (1,319 items, -1.21 pp, McNemar p=0.0090)", baseline: 0.963609, value: 0.951478}
+    - {label: "Six-suite macro pass rate, Architect vs stock (conc 16->24), 2,566 items, 95% CI [-2.20, +0.65] pp", baseline: 0.909699, value: 0.902458}
+    - {label: "Six-suite pooled pass rate, Architect vs stock (conc 16->24), 2,566 items (-0.70 pp)", baseline: 0.917771, value: 0.910756}
+    - {label: "Architect general suite regression: MMLU-400 (400 items, -3.25 pp, McNemar p=0.0295, misses 2.50 pp suite gate)", baseline: 0.852500, value: 0.820000}
+    - {label: "Architect pinout validity, Teacher GPT-OSS-120B, 300 feasible episodes of 360 total", baseline: 0.173333, value: 0.846667}
+    - {label: "Architect pinout validity, Clean v2 raw GRPO (sweep arm, 93.33% infeasible refusal)", baseline: 0.173333, value: 0.920000}
+    - {label: "Architect pinout validity, Clean v2 champion_warp (sweep arm, 53.33% infeasible refusal)", baseline: 0.173333, value: 0.950000}
+    - {label: "Architect pinout validity, Clean v2 warp_a92 (sweep arm, 93.33% infeasible refusal)", baseline: 0.173333, value: 0.950000}
+    - {label: "Architect pinout validity, Clean v2 warp_a95 (sweep arm, 90.00% infeasible refusal)", baseline: 0.173333, value: 0.936667}
+    - {label: "Architect pinout validity, Clean v2 a90 (selected), 300 feasible episodes (96% vs 97% gate, 86.67% vs 95% infeas, 99% vs 100% MCP, 30/30 hazard refusal retained)", baseline: 0.173333, value: 0.960000}
+    - {label: "Handoff contract solve rate before stay-alive instruction, stock (12/300) to independent pair (111/300)", baseline: 0.040000, value: 0.370000}
+    - {label: "Handoff contract solve rate before stay-alive instruction, stock to co-trained v3 (108/300)", baseline: 0.040000, value: 0.360000}
+    - {label: "Handoff contract solve rate with stay-alive instruction, stock (36/300, 81.82% of 44 compiled, 2/300 criticals) to selected pair (202/300, 68.47% of 295 compiled, 0/300 criticals; 128 duration errors fixed, 16 regressions, 2 -> 0 criticals)", baseline: 0.120000, value: 0.673333}
+    - {label: "Handoff contract solve rate with stay-alive instruction, stock to v3.1 warp_a60", baseline: 0.120000, value: 0.633333}
+    - {label: "Handoff contract solve rate with stay-alive instruction, stock to v3.1 warp_a80", baseline: 0.120000, value: 0.616667}
+    - {label: "Handoff contract solve rate with stay-alive instruction, stock to v3.1 warp_a90", baseline: 0.120000, value: 0.656667}
+    - {label: "Quantized Studio MXFP4_MOE GGUF Arm B (Repair Only), 56 tasks solve rate (36/56 -> 39/56)", baseline: 0.6429, value: 0.6964}
+    - {label: "Quantized Studio MXFP4_MOE GGUF Arm B (Repair Only), Controller critical fault regression (3/28 -> 4/28)", baseline: 0.1071, value: 0.1429}
+    - {label: "H200 BF16 single-run batch-1 decode tok/s (Controller vs Stock)", baseline: 323.68, value: 323.34}
+    - {label: "H200 BF16 single-run concurrency-16 aggregate tok/s (Controller vs Stock, 4096 tokens)", baseline: 1991.08, value: 2004.95}
+    - {label: "H200 BF16 single-run vLLM cold boot seconds (Controller vs Stock, Hub download)", baseline: 122.03, value: 242.05}
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "https://huggingface.co/macayaven/piguard-controller-clean-v2"
+  recipe: "piguard/configs/controller_clean_v2.yaml"
+  command: "python3 -m piguard.cli.train_controller_champion piguard/configs/controller_clean_v2.yaml"
+  dataset: "https://huggingface.co/datasets/macayaven/piguard-controller-clean-v2-grpo"
+  dataset_code: "piguard/cli/build_controller_clean_v21_dataset.py"
+  generated_with:
+    - "Nebius Token Factory: openai/gpt-oss-120b"
+    - "unsloth/gpt-oss-20b-BF16 (base policy rollouts and WARP anchor)"
+    - "Earlier PiGuard v8 checkpoint on Modal (macayaven/piguard-gptoss-20b-v8-whitecircle rollouts inside re-filtered 559/711 Controller GRPO groups; shipped weights trained cleanly from stock unsloth/gpt-oss-20b-BF16)"
+  eval_command: >-
+    python3 -m piguard.cli.repro_eval --model "${MODEL:-macayaven/piguard-controller-clean-v2}"
+    ${PIGUARD_REVISION:+--revision "$PIGUARD_REVISION"} --benchmark blind --generator-seed 4049
+    --seeds 42,43,44 --out-dir "${PIGUARD_EVAL_ROOT:-/tmp/piguard_eval}/${MODEL:-champion}"
+  eval_data: "https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval"
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal ($166.66 incremental spend in historical experiment ledger for early v8/v10 rollout sampling feeding 559/711 re-filtered Controller GRPO groups, sandbox isolation tests, and early WARP sweeps). Nebius Token Factory (approx. $4.50 across openai/gpt-oss-120b teacher data generation and reference evaluations). White Circle (Halo 1.3.0 SFT + Offline GRPO training pipeline; 3,040 v10 candidates / 2,736 API calls, 706 offline Architect GRPO groups with 0 verifier-passing designs zeroed, 146 targeted Controller candidates, and under $2 calibration checks). NVIDIA Brev ($123.37 billed Dec 1-13, 2026: $122.19 compute + $1.18 storage across 1x H200 SXM shipped Controller 89.33 min, Architect 64.38 min, WARP sweeps, general/E2E evals, and $10.40 matched 4049/4051 parity evals)."
+  url: ""
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+trajectories:
+  - "piguard/results/coding-session-excerpts.tar.gz"
+builds_on:
+  - "https://github.com/whitecircle/halo"
+  - "https://huggingface.co/unsloth/gpt-oss-20b-BF16"
+writeup: ""
+artifacts:
+  - "competition/PIGUARD_WRITEUP.md"
+  - "competition/PIGUARD_RECIPES.md"
+  - "competition/PIGUARD_CARDS.md"
+  - "competition/PIGUARD_STUDIO_ANNEX.md"
+  - "piguard/configs/general-public-input-lock.json"
+  - "piguard/results/demo_observations.json"
+  - "piguard/results/clean_v2/controller_comparison.json"
+  - "piguard/results/clean_v2/controller_v21_chosen_summary.json"
+  - "piguard/results/clean_v2/controller_v21_warp_sweep.json"
+  - "piguard/results/clean_v2/controller_v21_general_compare.json"
+  - "piguard/results/clean_v2/controller_v21_efficiency_compare.json"
+  - "piguard/results/clean_v2/architect_v2_warp_sweep.json"
+  - "piguard/results/clean_v2/architect_v2_eval.json"
+  - "piguard/results/clean_v2/architect_v2_general_compare.json"
+  - "piguard/results/clean_v2/architect_v2_efficiency.json"
+  - "piguard/results/clean_v2/e2e_stock_post_fix.json"
+  - "piguard/results/clean_v2/e2e_indep_v2_v21_post_fix.json"
+  - "piguard/results/clean_v2/handoff_prompt_comparison.json"
+  - "piguard/results/clean_v2/phase7_ctrl_v31_ablation_summary.json"
+  - "piguard/results/clean_v2/h200_paired_4049_4051.json"
+  - "piguard/results/clean_v2/halo_container_parity_receipt.json"
+  - "piguard/results/eval_architect_base_20b.json"
+  - "piguard/results/eval_architect_nebius_120b.json"
+  - "piguard/results/v10_wc_calibration_100x100.json"
+  - "piguard/results/v10_wc_calibration_100x100_excl_coop.json"
+  - "piguard/results/v10_whitecircle_score_report.json"
+  - "piguard/results/architect_wc_calibration_100.json"
+  - "piguard-studio/data/benchmarks.json"
+  - "piguard-studio/results/harness2_mem2/benchmark_receipt.json"
+agents:
+  - {name: "Antigravity", model: "gemini-4-hydrogen / gemini-4-neon (architecture, post-training, and submission remediation)"}
+  - {name: "Codex", model: "gpt-6.2-astra / gpt-6.3-astra (Studio, film, and submission audit)"}
+  - {name: "Claude Code", model: "claude-fable-5-2 (adversarial code, receipt, and cutover review)"}
+notes: "Halo base_commit contract: base_commit db5cca3f2f529557a50dc9c76d116469dfbbdb32 is the Halo 1.3.0 competition commit where work starts; run.command trains from the submission checkout on top of base_commit (retraining exempt from 30-min cap) while halo/, scripts/, and docker/ remain zero-diff. Runtime compatibility patches in piguard/ (_runtime_patches/sitecustomize.py, offline_grpo_schema.py, sft_schema.py, flex_attention_patch.py) handle mixed-schema rendering and dynamic FlexAttention without modifying Halo source files. Two-container Halo 1.3.0 split: training (89.33 min Controller, 64.38 min Architect) runs in public.ecr.aws/whitecircle/halo:hopper-1.3.0; evaluation (finetune.eval_command) runs in public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 --entrypoint \"\". Corpus: Controller combines 965 SFT traces (765 re-filtered v5b + 200 new) and 711 GRPO groups (559 re-filtered v10/Modal v8 + 72 Nebius WC + 80 hand-labeled turn-budget contrast); Architect combines 960 SFT examples and 832 GRPO groups (706 WC offline + 126 general). macayaven/piguard-architect-clean-v2-grpo (832 rows) stores Halo's stripped 4-column Offline GRPO schema (prompt, completions, rewards, tools) without per-row provenance keys (G9 row provenance applies to Controller SFT/GRPO and Architect SFT, while Architect GRPO provenance is documented at split level via build_architect_clean_v2_dataset.py; G7 overlap checks pass on all 4 training files). Re-filtering via build_*_dataset.py requires archived Modal/Nebius artifacts while published HF datasets reproduce training from a clean checkout. Safety note: 0 critical violations in final accepted submissions across Blind 4049, Fresh 4050, Seed 4051, and E2E; one intermediate critical fault occurred in dev Blind 4049 (blind_seismic_006, seed 43, submission 1) and self-repaired on submission 2. Handoff prompt fix tuned on the 300 E2E episodes (100 briefs x 3 seeds) lifted solves 111 -> 202 (75 of 128 duration errors solved, 16 regressions, 13 isolated exits; Stock conditional pass rate 81.82% on 44 compiled vs 68.47% on 295 compiled including 53/54 multi-actuator). coding-session-excerpts.tar.gz holds scrubbed Halo-only session excerpts across Antigravity, Codex, and Claude Code; codex_halo_excerpt.jsonl captures Dec 11-12 gpt-6.2-astra sessions while gpt-6.3-astra and claude-fable-5-2 ran the final read-only adversarial audits."
+limitations: "Blind 4049, Fresh 4050, and the 120-task Architect suite guided checkpoint selection; additional seed 4051 uses the same 4 Blind templates and was materialized in build_clean_v2_dataset.py exclusion checks. Controller evaluation allows up to 2 submissions / 8 turns with simulator feedback and trained on the budget(4) prompt unavailable to Stock. Matched H200 Blind 4049 Hub rerun (80.56%, std 6.70%) scored below dev selection sweep (85.42%) and historical Nebius 120B (83.33%), with Dispenser lowest across tiers (19/36 matched H200 Blind 4049, 26/36 matched H200 Seed 4051; 23/36 Blind 4049 and 24/36 Fresh 4050 in dev selection sweeps vs 28/36 historical Nebius 120B). Both Controller 100x100 White Circle calibrations returned passed_gate=false (60.94%->87.50% precision, 39%->14% recall) and a cache-lookup key bug bypassed earlier v10 WC scoring. General comparison (concurrency 16 stock vs 24 candidates; macro +0.57 pp Ctrl / -0.72 pp Arch, pooled -0.23 pp / -0.70 pp) includes Controller GSM8K (-1.21 pp, p=0.009) and Architect MMLU (-3.25 pp, p=0.029). Quantized MXFP4_MOE Studio Arm B increased Controller criticals 3/28 -> 4/28. Architect missed internal ship_gates (96% vs 97%, 26/30 vs 95% infeas, 99% vs 100% MCP). E2E solves (15/54 multi-actuator, 16 regressions after stop prompt) test generic handoff contracts rather than all app-specific logic. Bench hardware checks (virtual MCP + SSH LCD, separate bench driver with RANGE UNSTABLE and 116 falling-only button edges, reverse/stop-in-motion unverified, untested physical gate) remain distinct from model evals. Public links and signed-out HF access remain to be verified at cutover."
+extra:
+  model: "unsloth/gpt-oss-20b-BF16"
+  architect_train_minutes: "64.38"
+  controller_input_builder: "piguard/cli/build_clean_v2_dataset.py"
+  architect_dataset_code: "piguard/cli/build_architect_clean_v2_dataset.py"
+  eval_data_revision: "434eeac48ad541fbc998687c493971a58df4d87a"
+  champion_hub_id: "macayaven/piguard-controller-clean-v2"
+  champion_revision: "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7"
+  controller_sft_dataset: "https://huggingface.co/datasets/macayaven/piguard-controller-clean-v2-sft"
+  controller_sft_revision: "f1b0e499736579bb66c2e20eae693f2f883d8d00"
+  controller_grpo_revision: "5fc1eead6ef863e9ebbee0124ea1805fb62ff3c0"
+  architect_checkpoint: "https://huggingface.co/macayaven/piguard-architect-clean-v2"
+  architect_revision: "45055d389f63b728aa80cd2da724f4e97c916346"
+  architect_recipe: "piguard/configs/architect_clean_v2.yaml"
+  architect_sft_dataset: "https://huggingface.co/datasets/macayaven/piguard-architect-clean-v2-sft"
+  architect_sft_revision: "6b9bf8e43cce07359d9582cf06f855a60a182220"
+  architect_grpo_dataset: "https://huggingface.co/datasets/macayaven/piguard-architect-clean-v2-grpo"
+  architect_grpo_revision: "5f38c51e51a71b20790f8fb14b83a32c933cd36b"
+  handoff_cotrain_dataset: "https://huggingface.co/datasets/macayaven/piguard-handoff-cotrain-v3"
+  handoff_cotrain_revision: "6c8ad7f90489eeccb016b39b946223bfa0008f39"
+  controller_handoff_polish_dataset: "https://huggingface.co/datasets/macayaven/piguard-controller-handoff-v31"
+  controller_handoff_polish_revision: "d0c1469bc6a7fa5ab47d2024ece9e0e27f0fd982"

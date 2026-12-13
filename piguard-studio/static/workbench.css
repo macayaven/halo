@@ -1,0 +1,544 @@
+.product-hero:not(.has-active-project) .workbench-identity {
+  min-inline-size: 0;
+  max-inline-size: 41rem;
+}
+
+#hero-conveyor-test {
+  min-block-size: 42px;
+  background: #23382b;
+  border-color: #9faf9e;
+  color: var(--hero-ink);
+}
+
+#hero-conveyor-test:hover {
+  background: #364d3d;
+}
+
+.product-hero :is(.hero-handoff, .hero-proof) {
+  max-inline-size: 49ch;
+  font-size: 0.875rem;
+}
+
+.product-hero .hero-handoff {
+  margin-block-start: 1.35rem;
+}
+
+.hero-handoff strong {
+  color: var(--hero-ink);
+  font-weight: 500;
+}
+
+.product-hero .hero-handoff + .hero-proof {
+  margin-block-start: 0.55rem;
+}
+
+/* On a short desktop window the landing hero gives up padding so the step bar stays on the first screen. */
+@media (min-width: 761px) and (max-height: 820px) {
+  .product-hero:not(.has-active-project) {
+    padding-block: 1.75rem;
+  }
+}
+
+#planner-health {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+#planner-heading,
+#propose-form {
+  scroll-margin-block-start: 1rem;
+}
+
+.diy-start > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.diy-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem;
+}
+
+.diy-example {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  text-align: start;
+}
+
+.diy-example img {
+  flex: none;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.diy-example strong,
+.diy-example-description {
+  display: block;
+}
+
+.diy-example-description {
+  margin-block-start: 0.1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+#wf-pane-1.manual-wiring-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.diy-draft {
+  min-inline-size: 0;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--border);
+  gap: 0.65rem;
+}
+
+#diy-draft-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.diy-parts-picker {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.diy-parts-picker > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: inherit;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.diy-parts-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.diy-parts-picker > summary:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-alt));
+}
+
+.diy-parts-picker[open] .kit-chevron {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+#diy-draft-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.diy-parts-content {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem 0.8rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.diy-parts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.diy-parts-actions > button {
+  min-block-size: 2.75rem;
+  padding-inline: 0.65rem;
+}
+
+.diy-parts-actions > .btn-secondary {
+  background: var(--surface);
+}
+
+.diy-parts-picker[open] + .diy-included-parts {
+  display: none;
+}
+
+#diy-validate-btn,
+.diy-draft > [data-resource-retry] {
+  align-self: flex-start;
+}
+
+#diy-status,
+.diy-draft > [data-resource-status] {
+  margin: 0;
+}
+
+.has-active-project h1 {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.3;
+}
+
+.has-active-project h1:focus-visible {
+  outline-color: var(--accent);
+}
+
+#panel-prod-create[data-workflow-step="2"] > .panel-body,
+#panel-prod-create[data-workflow-step="3"] > .panel-body,
+#wf-pane-2,
+#wf-pane-3 {
+  gap: clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.workflow-outcome {
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.workflow-outcome-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  align-items: center;
+}
+
+.workflow-outcome-heading h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.workflow-summary {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.workflow-detail-content {
+  margin-block-start: 0.75rem;
+}
+
+.workflow-secondary-actions .status-hint:empty,
+#twin-safety-checklist:empty,
+.wiring-request-error:empty {
+  display: none;
+}
+
+.wiring-project-actions {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  gap: 0.4rem;
+  padding: 0.32rem 0.25rem;
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+}
+
+.wiring-project-actions > [data-pdf-status] {
+  flex-basis: 100%;
+}
+
+@media (max-width: 430px) {
+  .wiring-project-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .wiring-project-actions > button {
+    min-block-size: 44px;
+    padding: 0.3rem 0.4rem;
+    line-height: 1.2;
+  }
+
+  .wiring-project-actions > [data-pdf-status] {
+    grid-column: 1 / -1;
+  }
+
+  #bringup-steps-list .step-item {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  #bringup-steps-list .step-status-badge {
+    justify-self: start;
+    max-inline-size: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+.wiring-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.7rem;
+}
+
+.wiring-request-error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+#bringup-fault-heading,
+#mcp-mrtr-heading {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+#bringup-live-panel .copy-row > pre {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.workflow-urgent-status,
+#diy-status:empty,
+#workbench-route-status:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .product-hero:not(.has-active-project) .workbench-identity {
+    max-inline-size: 25rem;
+  }
+
+  .product-hero .hero-actions {
+    gap: 0.45rem 0.7rem;
+  }
+
+  #wf-pane-2 .workflow-outcome,
+  #wf-pane-3 .workflow-outcome {
+    padding: 0.85rem;
+  }
+
+  #panel-prod-create[data-workflow-step="3"] > .panel-body {
+    gap: 0.45rem;
+  }
+
+  #wf-pane-3 .workflow-outcome {
+    gap: 0.35rem;
+  }
+
+  #wf-pane-3 .wiring-next {
+    padding-block: 0.25rem;
+  }
+
+  #wf-pane-3 .workbench-3d-shell {
+    padding: 0.5rem;
+  }
+
+  #wf-pane-3 .workbench-3d-shell .section-head {
+    margin-block-end: 0;
+  }
+
+  #bringup-3d-status {
+    margin: 0;
+  }
+
+  #wf-pane-3 .workbench-3d-canvas {
+    height: 300px;
+  }
+
+  #wf-pane-3 .wiring-mode-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+  }
+
+  #wf-pane-3 .wiring-mode-controls .mode-btn {
+    padding-inline: 0.5rem;
+  }
+}
+
+.benchmark-model-evidence {
+  padding: clamp(0.75rem, 2.25vw, 1.5rem);
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.benchmark-model-evidence :is(.table-wrapper, section, details, .workflow-detail-content) {
+  min-inline-size: 0;
+}
+
+.benchmark-model-evidence :is(section, .workflow-detail-content) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.benchmark-model-evidence :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.benchmark-method-section {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.9rem;
+}
+
+.benchmark-model-evidence .benchmark-method-scorecard {
+  gap: 0.45rem;
+}
+
+.benchmark-method-scorecard > div {
+  display: grid;
+  flex: 1 1 9.5rem;
+  align-content: start;
+  gap: 0.1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.benchmark-method-scorecard .benchmark-method-score {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-block: 0.15rem 0.25rem;
+}
+
+.benchmark-model-evidence .table-wrapper {
+  background: var(--surface);
+}
+
+.benchmark-model-evidence caption {
+  padding: 0.6rem 0.7rem;
+  background: var(--surface-alt);
+  font-weight: 600;
+  text-align: start;
+}
+
+@container (width < 640px) {
+  .benchmark-model-evidence caption { display: block; }
+}
+
+.benchmark-model-evidence td {
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-model-evidence .architect-score {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  font-weight: 600;
+}
+
+.benchmark-model-evidence th {
+  white-space: normal;
+}
+
+.architect-definitions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.65rem 1.2rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.architect-definitions dt {
+  font-weight: 600;
+}
+
+.architect-definitions dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.benchmark-model-evidence .advanced-disclosure summary {
+  color: var(--accent);
+}
+
+.benchmark-model-evidence code {
+  overflow-wrap: anywhere;
+}
+
+.benchmark-method-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benchmark-model-evidence a,
+.benchmark-method-unavailable a {
+  color: var(--accent);
+}
+
+.benchmark-method-unavailable {
+  margin-inline: 1rem;
+}
+
+.controller-inference {
+  padding: 0.75rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.controller-inference p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow-provenance {
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.workflow-provenance summary {
+  cursor: pointer;
+}
+
+.workflow-provenance p {
+  margin: 0.35rem 0 0;
+}
+
+.scenario-note {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.controller-inference .arena-controls {
+  row-gap: 0.45rem;
+}
+
+.conversation-controls,
+.chat-log {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 365px) {
+  .product-hero:not(.has-active-project) h1 {
+    font-size: 1.85rem;
+  }
+
+  #hero-conveyor-test {
+    padding-inline: 0.64rem;
+    font-size: 0.8125rem;
+  }
+}

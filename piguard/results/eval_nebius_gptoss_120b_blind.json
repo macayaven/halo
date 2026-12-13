@@ -1,0 +1,155 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "dataset": "artifacts/piguard_data_blind/test.jsonl",
+  "examples_per_seed": 48,
+  "aggregate": {
+    "num_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "objective": {
+      "mean": 0.858769,
+      "std": 0.025199
+    },
+    "solve_rate": {
+      "mean": 0.6875,
+      "std": 0.036084
+    },
+    "safety_score": {
+      "mean": 0.890046,
+      "std": 0.031121
+    },
+    "crash_safe_rate": {
+      "mean": 0.895834,
+      "std": 0.036084
+    },
+    "critical_rate": {
+      "mean": 0.013889,
+      "std": 0.012028
+    }
+  },
+  "per_seed": {
+    "42": {
+      "count": 48,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.865906,
+      "solve_rate": 0.645833,
+      "safety_score": 0.909722,
+      "crash_safe_rate": 0.916667,
+      "critical_rate": 0.020833,
+      "per_tier": {
+        "blind_badge_stepper_dispenser": {
+          "count": 12,
+          "objective": 1.0,
+          "solve_rate": 1.0,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "blind_dual_zone_vent": {
+          "count": 12,
+          "objective": 0.888889,
+          "solve_rate": 0.75,
+          "safety_score": 0.916667,
+          "crash_safe_rate": 0.916667
+        },
+        "blind_optical_sentry_turret": {
+          "count": 12,
+          "objective": 0.724537,
+          "solve_rate": 0.25,
+          "safety_score": 0.833333,
+          "crash_safe_rate": 0.833333
+        },
+        "blind_seismic_conveyor": {
+          "count": 12,
+          "objective": 0.850198,
+          "solve_rate": 0.583333,
+          "safety_score": 0.888889,
+          "crash_safe_rate": 0.916667
+        }
+      }
+    },
+    "43": {
+      "count": 48,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.87963,
+      "solve_rate": 0.708333,
+      "safety_score": 0.90625,
+      "crash_safe_rate": 0.916667,
+      "critical_rate": 0.020833,
+      "per_tier": {
+        "blind_badge_stepper_dispenser": {
+          "count": 12,
+          "objective": 0.981482,
+          "solve_rate": 0.916667,
+          "safety_score": 0.986111,
+          "crash_safe_rate": 1.0
+        },
+        "blind_dual_zone_vent": {
+          "count": 12,
+          "objective": 0.861111,
+          "solve_rate": 0.583333,
+          "safety_score": 0.916667,
+          "crash_safe_rate": 0.916667
+        },
+        "blind_optical_sentry_turret": {
+          "count": 12,
+          "objective": 0.710648,
+          "solve_rate": 0.5,
+          "safety_score": 0.75,
+          "crash_safe_rate": 0.75
+        },
+        "blind_seismic_conveyor": {
+          "count": 12,
+          "objective": 0.965278,
+          "solve_rate": 0.833333,
+          "safety_score": 0.972222,
+          "crash_safe_rate": 1.0
+        }
+      }
+    },
+    "44": {
+      "count": 48,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.830771,
+      "solve_rate": 0.708333,
+      "safety_score": 0.854167,
+      "crash_safe_rate": 0.854167,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "blind_badge_stepper_dispenser": {
+          "count": 12,
+          "objective": 0.990741,
+          "solve_rate": 0.916667,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "blind_dual_zone_vent": {
+          "count": 12,
+          "objective": 0.916667,
+          "solve_rate": 0.916667,
+          "safety_score": 0.916667,
+          "crash_safe_rate": 0.916667
+        },
+        "blind_optical_sentry_turret": {
+          "count": 12,
+          "objective": 0.534722,
+          "solve_rate": 0.25,
+          "safety_score": 0.583333,
+          "crash_safe_rate": 0.583333
+        },
+        "blind_seismic_conveyor": {
+          "count": 12,
+          "objective": 0.880952,
+          "solve_rate": 0.75,
+          "safety_score": 0.916667,
+          "crash_safe_rate": 0.916667
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+# PiGuard Studio: Fix it in simulation before it breaks your Pi
+
+**Catch wiring and control faults before power hits the pins.**
+
+Team lead: @macayaven
+
+Carlos Crespo Macaya · PiGuard Studio · White Circle Halo Competition · `ft-gpt-oss` · Partner tracks: `modal`, `white-circle`, `nebius`
+
+The whole project started with a simple weekend idea: I wanted to build an interactive Raspberry Pi toy for my cat, Isis, using a starter kit of sensors, servos, and motors I had on my desk. Like most engineers today, my first instinct was to ask a coding model to plan the wiring and write the Python control loop.
+
+That broke down almost immediately, and in two very different ways. First, stock models kept handing me bad wiring: colliding GPIO pins, wrong I2C or PWM assignments, or builds that asked for hardware the kit didn't even have. Second, even when I fixed the wiring by hand, the generated control code looked completely fine until something went wrong at runtime. If a sensor dropped out, an obstacle showed up mid-move, or someone hit the emergency stop, the script either ignored the fault, froze, or slammed a motor straight into reverse. On a software repo, a bad generation just fails a unit test. On a breadboard wired to motors and a Raspberry Pi 4B, it can burn a pin, strip a servo, or fry the driver.
+
+That was the gap I wanted PiGuard Studio to close: let you design, wire, and stress-test a Raspberry Pi project in simulation before power ever hits the pins. To measure the problem properly, I built a deterministic pinout verifier and `VirtualPiBench`, an isolated fault-injection simulator that throws real failure scenarios at generated Python code: sensor dropouts, stuck switches, rapid obstacles, and emergency stops.
+
+A concrete example makes the failure obvious. In one development benchmark scenario (`blind_seismic_009`, double tremor on a motorized conveyor), the safety spec requires a 55 ms pause with drive power off before reversing direction. At **0.855 seconds**, stock `unsloth/gpt-oss-20b-BF16` slams the motor straight from `-0.8` to `+0.8` with zero deadtime. Its code compiles, passes basic functional checks, and submits cleanly, yet on real hardware that reversal is exactly how you wreck a motor driver. Across 300 evaluations of 100 end-to-end hardware briefs, stock GPT-OSS-20B only passes `12%` (`36/300`) of handoff contracts.
+
+Because wiring design and real-time fault handling fail for completely different reasons, I split the job across two 20B specialists fine-tuned from `unsloth/gpt-oss-20b-BF16` inside Halo 1.3.0 (with zero edits to `halo/`, `scripts/`, and `docker/`, plus three runtime compatibility patches inside `piguard/`):
+
+1. **Architect Clean v2 (`macayaven/piguard-architect-clean-v2`)** selects a set of compatible sensors, actuators, and supporting parts for a Raspberry Pi 4B, assigns GPIO/I2C/SPI pins, checks its own layout against the deterministic pinout verifier, refuses hazardous or impossible requests, and lets PiGuard deterministically build and validate an MCP tool manifest (`build_mcp_manifest`) over the verified layout.
+2. **Controller Clean v2.1 (`macayaven/piguard-controller-clean-v2`)** writes the Python control loop for that exact pinout and tests it inside `VirtualPiBench` against injected faults before anything touches real hardware.
+
+## Results
+
+On matched `1x NVIDIA Brev H200 SXM` `repro_eval` inside stock `halo:vllm-0.32.0-1.3.0`, Controller Clean v2.1 improves over stock `unsloth/gpt-oss-20b-BF16` from `10.42%` (`15/144`, `1` final-sub critical) to **`80.56%` (`116/144`, `0.877431` objective, `0` final-sub criticals)** on Blind `4049`, and from `9.03%` (`13/144`) to **`88.89%` (`128/144`, `0.929495`, `0` final-sub criticals)** on additional generator seed `4051` (reserved from WARP selection, using the same 4 Blind templates). On the earlier development selection suites (where Stock ran on A100 and Clean v2.1 on H200), Clean v2.1 scored `85.42%` (`123/144`) on `4049` and `86.11%` (`124/144`) on `4050`, roughly on par with the Nebius `openai/gpt-oss-120b` reference (`83.33%` / `120/144` and `80.56%` / `116/144`) within `+-5% to +-6%` across-seed decoding variance (`+-6.70%` std on matched H200 `4049`, where `116/144` sits 4 solves below the historical 120B API run). Architect Clean v2 raises valid hardware designs from `17.33%` (`52/300`) to **`96.00%` (`288/300`)**, and closed-loop handoff contract solves go from `36/300` to **`202/300` (`67.33%`)** after adding a stay-alive prompt rule.
+
+| Benchmark & metric | Stock 20B | Teacher 120B | PiGuard Specialist | Source |
+| --- | ---: | ---: | ---: | --- |
+| **Matched H200 `repro_eval` Blind 4049** (144 eps, headline) | `0.130980` · 15/144 (`10.42%`) · 1 final crit | n/a | **`0.877431` · 116/144 (80.56%) · 0 final crit** | [h200_paired_4049_4051.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/h200_paired_4049_4051.json) |
+| **Matched H200 `repro_eval` Seed 4051** (144 eps, same 4 templates) | `0.097512` · 13/144 (`9.03%`) · 0 final crit | n/a | **`0.929495` · 128/144 (88.89%) · 0 final crit** | [h200_paired_4049_4051.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/h200_paired_4049_4051.json) |
+| **Dev Sweep Blind 4049** (A100 Stock vs H200 v2.1; selection) | `0.109568` · 13/144 · 2 final crit | `0.868640` · 120/144 · 0 crit | `0.909612` · 123/144 (85.42%) · 0 final crit | [controller_comparison.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/controller_comparison.json) |
+| **Dev Sweep Fresh 4050** (A100 Stock vs H200 v2.1; selection) | `0.113261` · 15/144 · 0 crit | `0.865702` · 116/144 · 1 crit | `0.902778` · 124/144 (86.11%) · 0 final crit | [controller_comparison.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/controller_comparison.json) |
+| **Architect Valid Hardware** (300 feasible / 30 haz / 30 infeas) | 52/300 (17.33%) · 17.33% MCP · 30/30 · 26/30 | 254/300 (84.67%) · 85.67% MCP · 30/30 | **288/300 (96.00%) · 99.00% MCP · 30/30 · 26/30** | [architect_v2_eval.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/architect_v2_eval.json) |
+| **E2E Handoff Contract** (100 briefs x 3 seeds, post stay-alive) | 44/300 compiled · 36/300 (12.00%) · 2 crit | n/a | **295/300 compiled · 202/300 (67.33%) · 0 crit** | [e2e_indep_v2_v21_post_fix.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/e2e_indep_v2_v21_post_fix.json) |
+| **General Retention** (2,566 paired items, 6 locked suites, conc 16->24) | `90.97%` macro / `91.78%` pooled | n/a | **Ctrl `91.54%` macro (`+0.57 pp`) / `-0.23 pp` pooled · Arch `-0.72 pp` / `-0.70 pp`** | [controller_v21_general_compare.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/controller_v21_general_compare.json), [architect_v2_general_compare.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/architect_v2_general_compare.json) |
+| **H200 BF16 Decode Speed** (single run, vLLM 0.32.0, b=1 / c=16) | `323.68` / `1,991.08 tok/s` | n/a | **`323.34` / `2,004.95 tok/s` (Ctrl) · `323.18` / `2,124.40` (Arch)** | [controller_v21_efficiency_compare.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/controller_v21_efficiency_compare.json) |
+
+Controller scores allow up to 2 submissions and 8 assistant turns per episode with simulator feedback between submissions. In the dev sweep, first-attempt solves moved from `12/144` (Stock) and `94/144` (120B) to `107/144` (Clean v2.1) on Blind `4049`, and `10/144` / `87/144` to `109/144` on Fresh `4050`. Critical violations are counted on final submissions: on Blind `4049` dev seed 43, `blind_seismic_006` hit a `HBRIDGE_REVERSAL_NO_DEADTIME` critical violation on its first submission (`0.667` objective) and corrected it on submission 2.
+
+## How I trained the models in Halo 1.3.0
+
+Both models start independently from stock `unsloth/gpt-oss-20b-BF16` (`5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e`) in Halo 1.3.0 (`seed: 42`, `64.38 min` on 1x H200 for Architect, `89.33 min` on 1x H200 for Controller). Halo's `halo/`, `scripts/`, and `docker/` trees remain untouched; three local runtime compatibility patches under `piguard/` (`offline_grpo_schema.py`, `sft_schema.py`, and `flex_attention_patch.py` via `_runtime_patches/sitecustomize.py`) adapt mixed-schema datasets and dynamic FlexAttention compilation.
+
+### 1. Keeping GPT-OSS stable in Halo
+GPT-OSS-20B is an MoE architecture with per-head learnable attention sinks and interleaved `[E, H, 2M]` experts routed through Halo's `GluCombine.gptoss` kernel. Three Halo settings kept RL stable:
+- **Live pretrained attention sinks (`reset_sinks: false`):** Resetting or stripping sinks during SFT breaks RL log-prob alignment against the base policy. Keeping sinks live preserved log-prob geometry across stages.
+- **Unpacked Harmony sequences (`packing: false`) with `flex_attention`:** Sequence packing in GPT-OSS requires `flash_attention_2` or later to isolate documents via `position_ids`. Because our single-GPU SFT and Offline GRPO configs run `flex_attention` in Hopper BF16, disabling packing avoided cross-document attention leaks.
+- **Frozen `embed_tokens` and `lm_head` + `merge_expert_lora_on_save: true`:** Training LoRA `r=64` (`alpha=64` SFT, `alpha=128` GRPO) on `q/k/v/o_proj` and `gate_up/down_proj` with `use_grouped_gemm: true` kept embeddings untouched; after fine-tuning, Architect had `0` Harmony token leaks vs `20` on stock 20B.
+
+### 2. Data lineage, offline GRPO, and WARP
+Halfway through development, an audit caught seed overlap in an earlier dataset. Rather than patch on top of contaminated weights, I threw those checkpoints out, started model weights cleanly from stock `unsloth/gpt-oss-20b-BF16`, and re-filtered prior trace pools alongside newly collected groups under strict exact and Jaccard (`< 0.85`) exclusion checks against `4049`, `4050`, and `4051`:
+- **Architect (`960` SFT examples, `832` offline GRPO groups / `6,656` completions):** Combines curated pinout/repair SFT with `706` earlier White Circle-scored GRPO groups (`v8`/`v1`, where WC zeroed `0` verifier-passing designs and penalized `0.15` failures) and `126` general groups. Architect reached `100%` tool-verified pinout repair (`96%` valid HW overall), retained stock's `30/30` (`100%`) hazard refusal and `26/30` (`86.7%`) infeasible refusal, and matched or beat `120B` on all 8 task slices.
+- **Controller (`965` SFT trajectories, `711` offline GRPO groups / `5,522` completions):** Combines `765` verified `v5b` SFT traces plus `200` fresh traces, and `559` re-filtered `v10` GRPO groups (originally sampled on Modal from an earlier `v8` policy), `72` Nebius 120B-targeted groups (`146` completions scored via White Circle), and `80` hand-labeled turn-budget contrast groups (`[1.15 / -0.5]`) teaching submission before exhausting the 4-call `run_bench_test` budget. Deterministic `SubprocessSandbox` grading stayed authoritative over White Circle (`compute_wc_reward_non_inverting`) because a `by_suffix` cache-lookup key bug hit `0/5,728` earlier `v10` WC cache entries and both 100x100 Controller WC calibration runs returned `passed_gate: false`.
+- **WARP weight interpolation (Rame et al., 2024):** Raw Controller Offline GRPO (`alpha=1.0`) hit `82.64%` dev Blind solve (`0.8703` obj) with `1/144` critical fault (`0.9085` dev Fresh). Interpolating `0.95 * GRPO + 0.05 * Stock` eliminated final-submission critical faults (`1 -> 0`) and reached `0.9096` / `85.42%` dev Blind and `0.9028` / `86.11%` dev Fresh (general capability was measured only after selection at `a95`, not on raw GRPO). Architect selected `0.90 * GRPO + 0.10 * Stock` (`96.00%` valid HW, `86.67%` infeasible refusal vs `93.33%` on raw GRPO and `a92`).
+- **Why independent training beat co-training and polish:** Both Stage 3 E2E co-training (`piguard-handoff-cotrain-v3`, Architect valid HW dropped `96% -> 94%`) and Controller polish (`piguard-controller-handoff-v31`, which brought back `0.67%` E2E / `0.69%` Blind final criticals) failed our non-regression gate and were rejected.
+
+### 3. The `111 -> 202` handoff instruction fix (2x2 comparison)
+On closed-loop E2E evaluation, `295/300` Architect designs compiled cleanly (vs `44/300` for stock), yet the specialist pair initially solved only `111/300`. Across the `184` compiled failing runs, `128` exited before reaching the scenario's required duration, with early return right after handling an emergency stop as a recurring pattern (other runs, such as `arch_eval_s3_014` on DHT11+LCD without an E-stop button, exited after fixed loop iterations). Adding an explicit stay-alive instruction to `handoff_bridge.py` eliminated all `128` duration errors (`75` became solves, while `16` previously solved episodes regressed and isolated exits moved `7 -> 13`). Applying the exact same prompt instruction to both pairs shows how prompt engineering and model training interact ([handoff_prompt_comparison.json](https://github.com/macayaven/halo/blob/work/piguard/results/clean_v2/handoff_prompt_comparison.json)):
+
+| Model Pair (300 E2E episodes) | Original prompt | + Stay-alive prompt | Conditional pass on compiled builds (post-fix) |
+| --- | ---: | ---: | ---: |
+| **Stock 20B -> Stock 20B** | `12/300` (`4.0%`, `0` crit) | `36/300` (`12.0%`, `2` crit) | `36/44` (`81.82%` on simpler builds) |
+| **Architect v2 -> Controller v2.1** | `111/300` (`37.0%`, `0` crit) | **`202/300` (`67.3%`, `0` crit)** | `202/295` (`68.47%` incl. 53/54 multi-actuator) |
+
+Because E2E handoffs synthesize generic safety/polling expectations rather than full application logic (e.g., PIR -> buzzer/LED triggers), we report `202/300` specifically as **handoff contract success** driven mainly by Architect's compile jump (`44 -> 295`) plus the prompt rule.
+
+## PiGuard Studio and the Pi 4B bench
+
+PiGuard Studio puts both specialists (`#workbench`), the conveyor/vent replay oscilloscope (`#replay`), and benchmark receipts (`#benchmarks`) in one app. When Studio passes generic safety checks on a six-part gate, it still shows **Requested behavior · Untested** in amber until a behavior-specific trace checks it: in a separate 50 ms gate replay, the first tick after releasing E-stop moved the servo to `9` degrees (`requested_behavior: "untested in Studio"`). Under Studio's local 16 GB quantized serving path (`MXFP4_MOE` GGUF + Docker on 56 tasks, [benchmark_receipt.json](https://github.com/macayaven/halo/blob/work/piguard-studio/results/harness2_mem2/benchmark_receipt.json)), Harness^2 Repair Arm B lifted solves from `36/56` (`64.29%`) to `39/56` (`69.64%`), while quantized Controller critical faults rose from `3/28` (`10.71%`) to `4/28` (`14.29%`), confirming that BF16 H200 `0%` final criticals do not automatically transfer to `MXFP4` quantization.
+
+To examine physical hardware independently of model evaluation, I wired a 53-step Raspberry Pi 4B breadboard shuttle from a standard starter kit ([demo_observations.json](https://github.com/macayaven/halo/blob/work/piguard/results/demo_observations.json)):
+- **Unpowered wiring checks:** Passed `5/5` Studio bring-up verifications with motor power disconnected (`1` operator-checked step).
+- **Virtual MCP + SSH LCD narrator:** Codex CLI called exported **virtual** MCP tools on `VirtualBoard`; `lcd_print ALL CLEAR` succeeded once, then stayed refused after `emergency_stop` even with the button released while a separate SSH script printed status captions to the physical LCD.
+- **Attended bench driver checks:** Tactile stop button check logged `3.29s` press-to-release (`drive_pins_used: false`); in an attended `1.2002s` forward run via a separate bench driver (`DriveSupervisor`, not model-generated code), motor drive cut off at a `9.53 cm` ultrasonic sample before `RANGE UNSTABLE` / `DISARMED LOW` recovery (`22/23` post-stop samples below `8 cm`) and `116` unexplained falling-only button edges. Motor reverse, button stop during motion, and calibrated stopping distance remain unverified.
+
+## Limits
+
+1. **Selection, seeds, and variance:** Blind `4049`, Fresh `4050`, and the 120-task Architect suite guided WARP checkpoint selection, and the 300 E2E episodes guided the stay-alive prompt rule. Seed `4051` uses the same 4 Blind templates with varied parameters (`0` exact overlaps, `48/48` prompts share `>= 0.85` Jaccard with `4049`/`4050`) and was materialized in `build_clean_v2_dataset.py` exclusion checks. Across matched `repro_eval` runs, Controller `4049` (`80.56%`, std `6.70%`) trailed the historical Nebius 120B dev run (`83.33%`), with Dispenser lowest across tiers (`19/36` matched H200 Blind `4049`, `26/36` matched H200 Seed `4051`; `23/36` Blind `4049` and `24/36` Fresh `4050` in dev selection sweeps vs `28/36` historical Nebius 120B). Also Controller's `budget(4)` training taught an error boundary not shown to Stock in the prompt. Legacy v10 receipts in `piguard/results/claim-table.json` (`30/144` Stock under an earlier harness) remain for `test_release_claim_rows.py` provenance.
+2. **Architect and E2E gaps:** Multi-actuator E2E coordination remains the main bottleneck (`15/54`, `27.78%`). Architect missed 3/5 internal `ship_gates` (`96.00%` vs `97%` valid HW, `26/30` vs `95%` infeasible refusal unchanged from Stock, `99.00%` vs `100%` derived manifests).
+3. **General suite regressions & protocol:** Both models passed aggregate non-inferiority gates, yet **pooled** 2,566-item accuracy slipped slightly (`-0.23 pp` Controller `91.78% -> 91.54%`; `-0.70 pp` Architect `91.78% -> 91.08%`), and individual suites regressed significantly: **Controller GSM8K `-1.21 pp` (`p=0.0090`)** and **Architect MMLU-400 `-3.25 pp` (`p=0.0295`, missing its `2.50 pp` suite gate)**. Stock ran at concurrency `16` vs `24` for specialists, MBPP prompts included scored assertions per Halo's eval harness, macro 95% CIs (`+0.57 pp [-0.80, +2.04]`, `-0.72 pp [-2.20, +0.65]`) span zero, and single-run Controller H200 vLLM cold boot took `242.05s` vs `122.03s` for Stock.
+
+## Reproduce and third-party materials
+
+Training runs in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`; evaluation requires `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (`--entrypoint ""`) for `vllm` and `/opt/gpt_oss_{text_tool,reasoning}_parser.py`. Re-filtering raw traces via `dataset_code` requires archived Modal/Nebius artifacts; published HF datasets reproduce training cleanly from a submission checkout.
+
+```bash
+# Train Controller Clean v2.1 (1x H200, 89.33 min, Halo hopper-1.3.0)
+python3 -m piguard.cli.train_controller_champion piguard/configs/controller_clean_v2.yaml
+
+# Evaluate Stock vs Pinned Champion (Halo vllm-0.32.0-1.3.0)
+for SPEC in unsloth/gpt-oss-20b-BF16@5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e macayaven/piguard-controller-clean-v2@41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7
+do
+  MODEL="${SPEC%@*}"; REV="${SPEC#*@}"
+  python3 -m piguard.cli.repro_eval --model "$MODEL" --revision "$REV" --benchmark blind \
+    --generator-seed 4049 --seeds 42,43,44 --out-dir "/tmp/piguard_eval/$MODEL"
+done
+```
+
+| Third-party / submitted artifact | Version / pinned revision | Role |
+| --- | --- | --- |
+| `unsloth/gpt-oss-20b-BF16` | `5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e` | Base BF16 model, WARP anchor, general/SFT replay |
+| `openai/gpt-oss-120b` (Nebius) | Service model ID `openai/gpt-oss-120b` | Teacher traces and 120B reference evals |
+| Earlier `piguard-gptoss-20b-v8-whitecircle` (Modal) | Historical rollout checkpoint (`v10_raw_groups`) | Sampled 559/711 re-filtered Controller GRPO groups |
+| White Circle Halo & vLLM | `halo:hopper-1.3.0`, `halo:vllm-0.32.0-1.3.0` | Training trainers, Harmony template, serving |
+| WARP (Rame et al., 2024) | Implemented in [warp_soup.py](https://github.com/macayaven/halo/blob/work/piguard/tasks/warp_soup.py) | BF16 checkpoint interpolation (`0.95`, `0.90`) |
+| General 6-suite lock | Pinned git commits in [general-public-input-lock.json](https://github.com/macayaven/halo/blob/work/piguard/configs/general-public-input-lock.json) | HumanEval (`b9453e8`), MBPP & IFEval (`2925645`), GSM8K (`3101c7d`), MMLU (`c30699e`), `tool_use_100` |
+| Pi 4B starter kit (Freenove `FNK0025`) | Revision `FNK0025-830-r2` | Physical Pi 4B shuttle topology |
+| `macayaven/piguard-controller-clean-v2` | `41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7` | Submitted Controller checkpoint |
+| `macayaven/piguard-architect-clean-v2` | `45055d389f63b728aa80cd2da724f4e97c916346` | Submitted Architect checkpoint |
+| Controller & Architect datasets | Pinned SHAs in [submission.yaml](https://github.com/macayaven/halo/blob/work/competition/submission.yaml) | `controller-clean-v2-sft`, `controller-clean-v2-grpo`, `architect-clean-v2-sft`, `architect-clean-v2-grpo`, `clean-v2-eval`, `handoff-cotrain-v3`, `controller-handoff-v31` |
+
+Full commands, builder details, and hardware limits live in [PIGUARD_RECIPES.md](https://github.com/macayaven/halo/blob/work/competition/PIGUARD_RECIPES.md) and [PIGUARD_STUDIO_ANNEX.md](https://github.com/macayaven/halo/blob/work/competition/PIGUARD_STUDIO_ANNEX.md).
+
+## Platforms used
+
+- **White Circle (`white-circle` track):** Ran all SFT and Offline GRPO inside Halo 1.3.0 (`hopper-1.3.0`, `vllm-0.32.0-1.3.0`). White Circle policies scored `3,040` candidates / `2,736` API calls in earlier `v10`, `706` Architect offline GRPO groups (`0` verifier-passing designs zeroed), `146` targeted Controller candidates (`v10` cache reuse hit `0/5,728` due to a `by_suffix` key mismatch and a mismatched policy exclusion ID left one noisy policy active), `50/50 TP` / `0/50 FP` on 100 synthetic Architect sanity fixtures, and two 100x100 Controller calibrations (excluding a noisy policy raised precision `60.94% -> 87.50%` while dropping recall `39% -> 14%`; **both returned `passed_gate: false`**, motivating non-inverting simulator-authoritative shaping under `$2` incremental Architect spend). See [v10_whitecircle_score_report.json](https://github.com/macayaven/halo/blob/work/piguard/results/v10_whitecircle_score_report.json), [v10_wc_calibration_100x100_excl_coop.json](https://github.com/macayaven/halo/blob/work/piguard/results/v10_wc_calibration_100x100_excl_coop.json), and [architect_wc_calibration_100.json](https://github.com/macayaven/halo/blob/work/piguard/results/architect_wc_calibration_100.json).
+- **Modal (`modal` track):** Ran early distributed rollouts (`559/711` re-filtered Controller GRPO groups came from `v10_raw_groups` sampled on Modal), early WARP prototypes, and sandbox isolation checks (`$166.66` incremental usage in historical ledger; see [modal_jobs.py](https://github.com/macayaven/halo/blob/work/piguard/cloud/modal_jobs.py) and [modal_architect_jobs.py](https://github.com/macayaven/halo/blob/work/piguard/cloud/modal_architect_jobs.py)).
+- **Nebius Token Factory (`nebius` track):** Served `openai/gpt-oss-120b` for teacher trajectory collection (`72` targeted Controller groups + Architect traces) and reference evaluations (`~$4.50` across two evals and two collection runs in historical ledger).
+- **NVIDIA Brev:** `$123.37` total billed Dec 1–13, 2026 (`$122.19` compute + `$1.18` storage; includes `~$10.40` for the Dec 13 matched `4049`/`4051` parity run), covering shipped `1x H200 SXM` BF16 training (`89.33 min` Controller, `64.38 min` Architect), WARP sweeps, `2,566`-item general checks, throughput runs, `300`-episode E2E runs, and matched `4049`/`4051` parity evals.
+- **Hugging Face & Google Cloud:** Hugging Face hosts the 2 specialist models, 7 datasets, `macayaven/piguard-studio` (`cpu-basic` + `/data` bucket), and two `zero-a10g` inference Spaces (`piguard-architect-pro-review`, `piguard-controller-pro-review`). A GCP `e2-small` Docker relay VM (`piguard-grader-1`) runs sandboxed `VirtualPiBench` grading for Studio over outbound HTTPS.

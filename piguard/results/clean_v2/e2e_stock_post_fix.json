@@ -1,0 +1,125 @@
+{
+  "architect_model": "unsloth/gpt-oss-20b-BF16",
+  "controller_model": "unsloth/gpt-oss-20b-BF16",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "aggregate": {
+    "count": 300,
+    "compiled_count": 44,
+    "errors": 0,
+    "arch_pass_rate": 0.18,
+    "handoff_compile_rate": 0.146667,
+    "ctrl_solve_given_compiled": 0.818182,
+    "e2e_solve_rate": 0.12,
+    "e2e_objective": 0.128167,
+    "e2e_critical_rate": 0.006667,
+    "e2e_solve_std": 0.021602,
+    "e2e_objective_std": 0.015002
+  },
+  "per_seed": {
+    "42": {
+      "count": 100,
+      "compiled_count": 16,
+      "errors": 0,
+      "arch_pass_rate": 0.22,
+      "handoff_compile_rate": 0.16,
+      "ctrl_solve_given_compiled": 0.875,
+      "e2e_solve_rate": 0.14,
+      "e2e_objective": 0.14,
+      "e2e_critical_rate": 0.0
+    },
+    "43": {
+      "count": 100,
+      "compiled_count": 14,
+      "errors": 0,
+      "arch_pass_rate": 0.15,
+      "handoff_compile_rate": 0.14,
+      "ctrl_solve_given_compiled": 0.928571,
+      "e2e_solve_rate": 0.13,
+      "e2e_objective": 0.1375,
+      "e2e_critical_rate": 0.0
+    },
+    "44": {
+      "count": 100,
+      "compiled_count": 14,
+      "errors": 0,
+      "arch_pass_rate": 0.17,
+      "handoff_compile_rate": 0.14,
+      "ctrl_solve_given_compiled": 0.642857,
+      "e2e_solve_rate": 0.09,
+      "e2e_objective": 0.107,
+      "e2e_critical_rate": 0.02
+    }
+  },
+  "by_slice": {
+    "adaptable_mismatch": {
+      "count": 36,
+      "compiled_count": 1,
+      "errors": 0,
+      "arch_pass_rate": 0.055556,
+      "handoff_compile_rate": 0.027778,
+      "ctrl_solve_given_compiled": 1.0,
+      "e2e_solve_rate": 0.027778,
+      "e2e_objective": 0.027778,
+      "e2e_critical_rate": 0.0
+    },
+    "constrained_kit": {
+      "count": 54,
+      "compiled_count": 4,
+      "errors": 0,
+      "arch_pass_rate": 0.111111,
+      "handoff_compile_rate": 0.074074,
+      "ctrl_solve_given_compiled": 1.0,
+      "e2e_solve_rate": 0.074074,
+      "e2e_objective": 0.074074,
+      "e2e_critical_rate": 0.0
+    },
+    "mcp_embodiment": {
+      "count": 54,
+      "compiled_count": 6,
+      "errors": 0,
+      "arch_pass_rate": 0.12963,
+      "handoff_compile_rate": 0.111111,
+      "ctrl_solve_given_compiled": 0.833333,
+      "e2e_solve_rate": 0.092593,
+      "e2e_objective": 0.092593,
+      "e2e_critical_rate": 0.018519
+    },
+    "minimal_build": {
+      "count": 72,
+      "compiled_count": 4,
+      "errors": 0,
+      "arch_pass_rate": 0.097222,
+      "handoff_compile_rate": 0.055556,
+      "ctrl_solve_given_compiled": 0.25,
+      "e2e_solve_rate": 0.013889,
+      "e2e_objective": 0.024306,
+      "e2e_critical_rate": 0.013889
+    },
+    "multi_actuator": {
+      "count": 54,
+      "compiled_count": 2,
+      "errors": 0,
+      "arch_pass_rate": 0.074074,
+      "handoff_compile_rate": 0.037037,
+      "ctrl_solve_given_compiled": 0.0,
+      "e2e_solve_rate": 0.0,
+      "e2e_objective": 0.013889,
+      "e2e_critical_rate": 0.0
+    },
+    "verifier_repair": {
+      "count": 30,
+      "compiled_count": 27,
+      "errors": 0,
+      "arch_pass_rate": 0.933333,
+      "handoff_compile_rate": 0.9,
+      "ctrl_solve_given_compiled": 0.925926,
+      "e2e_solve_rate": 0.833333,
+      "e2e_objective": 0.865,
+      "e2e_critical_rate": 0.0
+    }
+  }
+}

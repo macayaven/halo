@@ -1,0 +1,37 @@
+{
+  "architect_heldout": {
+    "rows": 120,
+    "source": "piguard.architect.dataset",
+    "training_seed": 202601,
+    "evaluation_seed": 202699,
+    "eval_sha256": "e042582925ab8a619c3a6f11da237e63528a5b03e93af218d600d2c791213676",
+    "byte_match_to_frozen_heldout": true
+  },
+  "general_audit": {
+    "humaneval.jsonl": {
+      "sha256": "1ef1aed0cfa6bb249329eff5b5eee2a55cae9ecf49ac57b4eea6d5874a4c6758",
+      "rows": 164
+    },
+    "mbpp_sanitized.jsonl": {
+      "sha256": "0d2e067dbd6339daaf47795dfd6d00cd9b28e118db1176e74931afc97b37cba9",
+      "rows": 257
+    },
+    "gsm8k_test.jsonl": {
+      "sha256": "e6a7c0536702f700315c4bcc624364a069a5cd7b46815b110d0576de1aeeaba0",
+      "rows": 1319
+    },
+    "mmlu_400.jsonl": {
+      "sha256": "98cbbe9a8cd26d873db422ad870fc992d669e82360607b5f9a2dc6a56baad9f6",
+      "rows": 400
+    },
+    "ifeval_det.jsonl": {
+      "sha256": "3bb33e5b7875190000f5c983936983b8e178619d75fdab30656205a05851ce72",
+      "rows": 326
+    },
+    "tool_use_100.jsonl": {
+      "sha256": "2f464f4299ddf000f6da6128b3324343c9d827c7525135cbca2ce1647973f36e",
+      "rows": 100
+    }
+  },
+  "scope": "Fingerprint menu for independently obtained general-audit fixtures. The exact upstream preprocessing and sampling recipe is separate from specialist post-training."
+}

@@ -1,0 +1,132 @@
+# Stage 2 Ablation A: Environmental GRPO on gpt-oss-20b SFT v2 with VirtualPiBench-Hard verifier rewards only.
+# Uses eager attention on Hopper (H200) to carry live frozen attention sinks.
+# Launch via piguard/cli/train_grpo.py so environment_type "piguard" is registered on all Ray actors.
+
+# --- Model ---
+model_name_or_path: macayaven/piguard-gptoss-20b-sft
+attn_implementation: eager
+reset_sinks: false
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+
+# --- Parallelism (pure DP, ZeRO-3) ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+# --- Environment ---
+environment_type: piguard
+max_turns: 8
+answer_field: answer
+context_fields:
+- id
+- tier
+environment_kwargs:
+  sandbox_backend: subprocess
+  wall_timeout_s: 10.0
+  max_submissions: 2
+  max_test_calls: 4
+  submission_reward: 0.05
+  resubmission_penalty: 0.15
+  verdict_detail: outcome
+  no_tool_use_penalty: 0.2
+  turn_overflow_penalty: 0.25
+  length_cutoff_penalty: 0.05
+  tool_error_penalty: 0.05
+
+# --- Rewards (Verifier Only) ---
+rewards:
+  - source: environment
+
+# --- Ray Workers ---
+rollout_actor_budget: 16
+max_concurrent_rollouts: 16
+
+# --- vLLM Servers ---
+rollout_server_url: "http://127.0.0.1:8000"
+rollout_group_port: 51216
+rollout_connection_timeout: 180.0
+request_timeout: 240.0
+max_retries: 1
+episode_timeout: 600
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_stop_tokens: ["<|call|>"]
+rollout_max_tokens: 6144
+rollout_max_answer_tokens: 3072
+rollout_max_episode_tokens: 16384
+rollout_reasoning_end_token: "<|end|><|start|>assistant<|channel|>final<|message|>"
+
+# --- Prefetch ---
+enable_prefetch: true
+
+# --- Dataset ---
+dataset:
+- macayaven/piguard-rl-hard@train
+
+# --- Sequence Lengths ---
+max_prompt_length: null
+max_train_row_tokens: 9216
+
+# --- GRPO Objective (DAPO, KL-free, rollout expert replay) ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards_std_floor: 0.2
+routing_replay: rollout
+num_generations_eval: 1
+scale_rewards: batch
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+max_steps: 50
+learning_rate: 3.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 42
+
+# --- Optimization ---
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output & Eval ---
+output_dir: checkpoints/piguard-grpo-gptoss-20b-verifier-only
+save_steps: 25
+save_total_limit: 2
+eval_strategy: "no"
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: "none"

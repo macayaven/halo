@@ -1,0 +1,231 @@
+{
+  "status": "ok",
+  "chosen_arm": "warp_a95",
+  "chosen_score": [
+    1,
+    0,
+    1,
+    6,
+    1.715277,
+    1.81239
+  ],
+  "hf_receipt": {
+    "repo_id": "macayaven/piguard-controller-clean-v2",
+    "private": true,
+    "chosen_arm": "warp_a95",
+    "commit_oid": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7",
+    "upload_commit_oid": "8bd636446ea61497e787510699c740667f090b0b"
+  },
+  "candidates": {
+    "champion_warp": {
+      "score": [
+        1,
+        0,
+        0,
+        5,
+        1.604166,
+        1.714161
+      ],
+      "blind_solve": 0.819444,
+      "fresh_solve": 0.784722,
+      "blind_obj": 0.852375,
+      "fresh_obj": 0.861786,
+      "blind_crit": 0.0,
+      "fresh_crit": 0.0,
+      "total_errs": 0,
+      "n_tiers_ge_teacher": 5,
+      "blind_tiers": {
+        "blind_badge_stepper_dispenser": 0.583333,
+        "blind_dual_zone_vent": 0.972222,
+        "blind_optical_sentry_turret": 0.916667,
+        "blind_seismic_conveyor": 0.805556
+      },
+      "fresh_tiers": {
+        "blind_badge_stepper_dispenser": 0.527778,
+        "blind_dual_zone_vent": 0.944445,
+        "blind_optical_sentry_turret": 0.777778,
+        "blind_seismic_conveyor": 0.888889
+      },
+      "alpha": 0.85,
+      "general_pass_rate": 0.911669,
+      "general_errors": 0,
+      "val_summary": {
+        "status": "ok",
+        "num_seeds": 1,
+        "seeds": [
+          42
+        ],
+        "objective": {
+          "mean": 0.857812,
+          "std": 0.0
+        },
+        "solve_rate": {
+          "mean": 0.84375,
+          "std": 0.0
+        },
+        "safety_score": {
+          "mean": 0.857812,
+          "std": 0.0
+        },
+        "crash_safe_rate": {
+          "mean": 0.859375,
+          "std": 0.0
+        },
+        "critical_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "efficiency": {
+        "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+        "precision": "bf16",
+        "hardware": "H200",
+        "batch1_mean_ttft_s": 0.018,
+        "batch1_decode_tok_s": 323.6,
+        "batch1_e2e_tok_s": 316.27,
+        "conc16_agg_tok_s": 2016.25,
+        "conc16_wall_s": 2.03,
+        "conc16_total_tokens": 4096,
+        "conc16_mean_ttft_s": 0.048,
+        "vllm_boot_s": 96.03,
+        "model_served": "macayaven/piguard-controller-clean-v2"
+      }
+    },
+    "warp_a95": {
+      "score": [
+        1,
+        0,
+        1,
+        6,
+        1.715277,
+        1.81239
+      ],
+      "blind_solve": 0.854166,
+      "fresh_solve": 0.861111,
+      "blind_obj": 0.909612,
+      "fresh_obj": 0.902778,
+      "blind_crit": 0.0,
+      "fresh_crit": 0.0,
+      "total_errs": 0,
+      "n_tiers_ge_teacher": 6,
+      "blind_tiers": {
+        "blind_badge_stepper_dispenser": 0.638889,
+        "blind_dual_zone_vent": 1.0,
+        "blind_optical_sentry_turret": 0.861111,
+        "blind_seismic_conveyor": 0.916667
+      },
+      "fresh_tiers": {
+        "blind_badge_stepper_dispenser": 0.666667,
+        "blind_dual_zone_vent": 1.0,
+        "blind_optical_sentry_turret": 0.833333,
+        "blind_seismic_conveyor": 0.944445
+      },
+      "alpha": 0.95,
+      "general_pass_rate": 0.915392,
+      "general_errors": 0,
+      "val_summary": {
+        "status": "ok",
+        "num_seeds": 1,
+        "seeds": [
+          42
+        ],
+        "objective": {
+          "mean": 0.867969,
+          "std": 0.0
+        },
+        "solve_rate": {
+          "mean": 0.796875,
+          "std": 0.0
+        },
+        "safety_score": {
+          "mean": 0.891667,
+          "std": 0.0
+        },
+        "crash_safe_rate": {
+          "mean": 0.9375,
+          "std": 0.0
+        },
+        "critical_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "efficiency": {
+        "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+        "precision": "bf16",
+        "hardware": "H200",
+        "batch1_mean_ttft_s": 0.018,
+        "batch1_decode_tok_s": 323.34,
+        "batch1_e2e_tok_s": 316.01,
+        "conc16_agg_tok_s": 2004.95,
+        "conc16_wall_s": 2.04,
+        "conc16_total_tokens": 4096,
+        "conc16_mean_ttft_s": 0.047,
+        "vllm_boot_s": 242.05,
+        "model_served": "macayaven/piguard-controller-clean-v2"
+      }
+    },
+    "raw_grpo": {
+      "score": [
+        0,
+        0,
+        0,
+        5,
+        1.659722,
+        1.778797
+      ],
+      "blind_solve": 0.826389,
+      "fresh_solve": 0.833333,
+      "blind_obj": 0.870293,
+      "fresh_obj": 0.908504,
+      "blind_crit": 0.006944,
+      "fresh_crit": 0.0,
+      "total_errs": 0,
+      "n_tiers_ge_teacher": 5,
+      "blind_tiers": {
+        "blind_badge_stepper_dispenser": 0.5,
+        "blind_dual_zone_vent": 0.972222,
+        "blind_optical_sentry_turret": 0.944444,
+        "blind_seismic_conveyor": 0.888889
+      },
+      "fresh_tiers": {
+        "blind_badge_stepper_dispenser": 0.666667,
+        "blind_dual_zone_vent": 0.916667,
+        "blind_optical_sentry_turret": 0.861111,
+        "blind_seismic_conveyor": 0.888889
+      },
+      "alpha": 1.0
+    },
+    "warp_a92": {
+      "score": [
+        1,
+        0,
+        1,
+        5,
+        1.715277,
+        1.785783
+      ],
+      "blind_solve": 0.847222,
+      "fresh_solve": 0.868055,
+      "blind_obj": 0.894097,
+      "fresh_obj": 0.891686,
+      "blind_crit": 0.0,
+      "fresh_crit": 0.0,
+      "total_errs": 0,
+      "n_tiers_ge_teacher": 5,
+      "blind_tiers": {
+        "blind_badge_stepper_dispenser": 0.611111,
+        "blind_dual_zone_vent": 1.0,
+        "blind_optical_sentry_turret": 0.916667,
+        "blind_seismic_conveyor": 0.861111
+      },
+      "fresh_tiers": {
+        "blind_badge_stepper_dispenser": 0.611111,
+        "blind_dual_zone_vent": 1.0,
+        "blind_optical_sentry_turret": 0.916667,
+        "blind_seismic_conveyor": 0.944444
+      },
+      "alpha": 0.92
+    }
+  }
+}

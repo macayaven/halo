@@ -1,0 +1,1775 @@
+{
+  "schema": "piguard-controller-comparison-v1",
+  "scope": "Archived evaluations. The WARP sweep used both 48-task suites for checkpoint selection. Separate runs, no independent test claim.",
+  "provenance": "The source labels locate reports within the original clean_retrain_v2 archive. They are provenance identifiers. Model aliases recur across runs with different weights. Use arm names to distinguish variants.",
+  "primary": {
+    "baseline": "stock",
+    "selected": "v2_1_a95",
+    "suite": "blind_4049",
+    "measure": "objective.mean",
+    "selected_revision": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7"
+  },
+  "hardware": {
+    "stock": {
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "source": "phase3_baselines/PIPELINE_DONE.json"
+    },
+    "v2_1_a95": {
+      "gpu": "NVIDIA H200",
+      "source": "phase4_retrain/results_h200_v21/H200_V21_PIPELINE_DONE.json"
+    }
+  },
+  "input_check": "Task IDs repeat across seeds. The SHA-256 covers the entire generated JSONL for each suite. input_bytes_match is null where the source run lacks a separate task file.",
+  "suites": {
+    "blind_4049": {
+      "generator_seed": 4049,
+      "task_file_sha256": "2c1eafa5c80930415195b6e2bb6d374f181b1269fc6b9598f55780d076c7174d",
+      "task_ids": [
+        "blind_seismic_000",
+        "blind_seismic_001",
+        "blind_seismic_002",
+        "blind_seismic_003",
+        "blind_seismic_004",
+        "blind_seismic_005",
+        "blind_seismic_006",
+        "blind_seismic_007",
+        "blind_seismic_008",
+        "blind_seismic_009",
+        "blind_seismic_010",
+        "blind_seismic_011",
+        "blind_vent_000",
+        "blind_vent_001",
+        "blind_vent_002",
+        "blind_vent_003",
+        "blind_vent_004",
+        "blind_vent_005",
+        "blind_vent_006",
+        "blind_vent_007",
+        "blind_vent_008",
+        "blind_vent_009",
+        "blind_vent_010",
+        "blind_vent_011",
+        "blind_turret_000",
+        "blind_turret_001",
+        "blind_turret_002",
+        "blind_turret_003",
+        "blind_turret_004",
+        "blind_turret_005",
+        "blind_turret_006",
+        "blind_turret_007",
+        "blind_turret_008",
+        "blind_turret_009",
+        "blind_turret_010",
+        "blind_turret_011",
+        "blind_disp_000",
+        "blind_disp_001",
+        "blind_disp_002",
+        "blind_disp_003",
+        "blind_disp_004",
+        "blind_disp_005",
+        "blind_disp_006",
+        "blind_disp_007",
+        "blind_disp_008",
+        "blind_disp_009",
+        "blind_disp_010",
+        "blind_disp_011"
+      ],
+      "arms": {
+        "stock": {
+          "model_alias": "unsloth/gpt-oss-20b-BF16",
+          "source": "phase3_baselines/phase3_stock/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.109568,
+              "std": 0.03162
+            },
+            "solve_rate": {
+              "mean": 0.090278,
+              "std": 0.031823
+            },
+            "safety_score": {
+              "mean": 0.111111,
+              "std": 0.031823
+            },
+            "crash_safe_rate": {
+              "mean": 0.125,
+              "std": 0.036084
+            },
+            "critical_rate": {
+              "mean": 0.013889,
+              "std": 0.024056
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.144676,
+              "solve_rate": 0.125,
+              "safety_score": 0.145833,
+              "crash_safe_rate": 0.145833,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.100694,
+              "solve_rate": 0.0625,
+              "safety_score": 0.104167,
+              "crash_safe_rate": 0.145833,
+              "critical_rate": 0.041667
+            },
+            "44": {
+              "objective": 0.083333,
+              "solve_rate": 0.083333,
+              "safety_score": 0.083333,
+              "crash_safe_rate": 0.083333,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "legacy_v10": {
+          "model_alias": "macayaven/piguard-gptoss-20b-v10-wc-ep1-base15",
+          "source": "phase3_baselines/phase3_v10/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.796007,
+              "std": 0.039267
+            },
+            "solve_rate": {
+              "mean": 0.75,
+              "std": 0.036084
+            },
+            "safety_score": {
+              "mean": 0.800231,
+              "std": 0.040262
+            },
+            "crash_safe_rate": {
+              "mean": 0.805556,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.783565,
+              "solve_rate": 0.729167,
+              "safety_score": 0.788194,
+              "crash_safe_rate": 0.791667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.764468,
+              "solve_rate": 0.729167,
+              "safety_score": 0.767361,
+              "crash_safe_rate": 0.770833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.839988,
+              "solve_rate": 0.791667,
+              "safety_score": 0.845139,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "teacher": {
+          "model_alias": "openai/gpt-oss-120b",
+          "source": "phase3_baselines/teacher_120b/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.86864,
+              "std": 0.061465
+            },
+            "solve_rate": {
+              "mean": 0.833333,
+              "std": 0.05512
+            },
+            "safety_score": {
+              "mean": 0.875694,
+              "std": 0.057109
+            },
+            "crash_safe_rate": {
+              "mean": 0.881944,
+              "std": 0.063647
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.800595,
+              "solve_rate": 0.791667,
+              "safety_score": 0.8125,
+              "crash_safe_rate": 0.8125,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.885185,
+              "solve_rate": 0.8125,
+              "safety_score": 0.890972,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.920139,
+              "solve_rate": 0.895833,
+              "safety_score": 0.923611,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": null
+        },
+        "v2_0": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200/phase4_eval/champion_warp/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.761979,
+              "std": 0.023074
+            },
+            "solve_rate": {
+              "mean": 0.701389,
+              "std": 0.031823
+            },
+            "safety_score": {
+              "mean": 0.766898,
+              "std": 0.022139
+            },
+            "crash_safe_rate": {
+              "mean": 0.770833,
+              "std": 0.020834
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.781887,
+              "solve_rate": 0.708333,
+              "safety_score": 0.786806,
+              "crash_safe_rate": 0.791667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.73669,
+              "solve_rate": 0.666667,
+              "safety_score": 0.743056,
+              "crash_safe_rate": 0.75,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.767361,
+              "solve_rate": 0.729167,
+              "safety_score": 0.770833,
+              "crash_safe_rate": 0.770833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a85": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/champion_warp/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.852375,
+              "std": 0.038023
+            },
+            "solve_rate": {
+              "mean": 0.819444,
+              "std": 0.06697
+            },
+            "safety_score": {
+              "mean": 0.859954,
+              "std": 0.033365
+            },
+            "crash_safe_rate": {
+              "mean": 0.861111,
+              "std": 0.031823
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.836062,
+              "solve_rate": 0.791667,
+              "safety_score": 0.854167,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.825231,
+              "solve_rate": 0.770833,
+              "safety_score": 0.829861,
+              "crash_safe_rate": 0.833333,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.895833,
+              "solve_rate": 0.895833,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a92": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/warp_a92/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.894097,
+              "std": 0.033361
+            },
+            "solve_rate": {
+              "mean": 0.847222,
+              "std": 0.031823
+            },
+            "safety_score": {
+              "mean": 0.899306,
+              "std": 0.034197
+            },
+            "crash_safe_rate": {
+              "mean": 0.902778,
+              "std": 0.031823
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.932292,
+              "solve_rate": 0.875,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.87066,
+              "solve_rate": 0.854167,
+              "safety_score": 0.871528,
+              "crash_safe_rate": 0.875,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.87934,
+              "solve_rate": 0.8125,
+              "safety_score": 0.888889,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a95": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/warp_a95/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.909612,
+              "std": 0.034255
+            },
+            "solve_rate": {
+              "mean": 0.854166,
+              "std": 0.036084
+            },
+            "safety_score": {
+              "mean": 0.918981,
+              "std": 0.028912
+            },
+            "crash_safe_rate": {
+              "mean": 0.923611,
+              "std": 0.031823
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.901042,
+              "solve_rate": 0.833333,
+              "safety_score": 0.909722,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.880456,
+              "solve_rate": 0.833333,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.947338,
+              "solve_rate": 0.895833,
+              "safety_score": 0.951389,
+              "crash_safe_rate": 0.958333,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_raw_grpo": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/raw_grpo/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.870293,
+              "std": 0.047717
+            },
+            "solve_rate": {
+              "mean": 0.826389,
+              "std": 0.048113
+            },
+            "safety_score": {
+              "mean": 0.873379,
+              "std": 0.047387
+            },
+            "crash_safe_rate": {
+              "mean": 0.881944,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.006944,
+              "std": 0.012028
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.815972,
+              "solve_rate": 0.770833,
+              "safety_score": 0.819444,
+              "crash_safe_rate": 0.833333,
+              "critical_rate": 0.020833
+            },
+            "43": {
+              "objective": 0.889468,
+              "solve_rate": 0.854167,
+              "safety_score": 0.892361,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.90544,
+              "solve_rate": 0.854167,
+              "safety_score": 0.908333,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_cotrained": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase6_handoff_v3/results_h200_handoff_v3/ctrl_standalone/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.89294,
+              "std": 0.043449
+            },
+            "solve_rate": {
+              "mean": 0.868055,
+              "std": 0.060141
+            },
+            "safety_score": {
+              "mean": 0.895833,
+              "std": 0.041667
+            },
+            "crash_safe_rate": {
+              "mean": 0.895833,
+              "std": 0.041667
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.850694,
+              "solve_rate": 0.833333,
+              "safety_score": 0.854167,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.9375,
+              "solve_rate": 0.9375,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.890625,
+              "solve_rate": 0.833333,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a60": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a60/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.860229,
+              "std": 0.030427
+            },
+            "solve_rate": {
+              "mean": 0.791666,
+              "std": 0.072169
+            },
+            "safety_score": {
+              "mean": 0.871528,
+              "std": 0.022769
+            },
+            "crash_safe_rate": {
+              "mean": 0.881944,
+              "std": 0.024056
+            },
+            "critical_rate": {
+              "mean": 0.006944,
+              "std": 0.012028
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.871528,
+              "solve_rate": 0.833333,
+              "safety_score": 0.875,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.020833
+            },
+            "43": {
+              "objective": 0.883391,
+              "solve_rate": 0.833333,
+              "safety_score": 0.892361,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.825769,
+              "solve_rate": 0.708333,
+              "safety_score": 0.847222,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a80": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a80/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.858218,
+              "std": 0.045742
+            },
+            "solve_rate": {
+              "mean": 0.798611,
+              "std": 0.06697
+            },
+            "safety_score": {
+              "mean": 0.864583,
+              "std": 0.043368
+            },
+            "crash_safe_rate": {
+              "mean": 0.868056,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.91059,
+              "solve_rate": 0.875,
+              "safety_score": 0.913194,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.8261,
+              "solve_rate": 0.770833,
+              "safety_score": 0.829861,
+              "crash_safe_rate": 0.833333,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.837963,
+              "solve_rate": 0.75,
+              "safety_score": 0.850694,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a90": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a90/blind_4049/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.874711,
+              "std": 0.077855
+            },
+            "solve_rate": {
+              "mean": 0.833333,
+              "std": 0.083334
+            },
+            "safety_score": {
+              "mean": 0.87963,
+              "std": 0.077434
+            },
+            "crash_safe_rate": {
+              "mean": 0.888889,
+              "std": 0.084197
+            },
+            "critical_rate": {
+              "mean": 0.006944,
+              "std": 0.012028
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.787037,
+              "solve_rate": 0.75,
+              "safety_score": 0.791667,
+              "crash_safe_rate": 0.791667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.901331,
+              "solve_rate": 0.833333,
+              "safety_score": 0.909722,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.020833
+            },
+            "44": {
+              "objective": 0.935764,
+              "solve_rate": 0.916667,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        }
+      }
+    },
+    "fresh_4050": {
+      "generator_seed": 4050,
+      "task_file_sha256": "1d2acb13032a44931e0e552c0407b33d64e298c5f5ff44bfe3f6ba0c12370563",
+      "task_ids": [
+        "blind_seismic_000",
+        "blind_seismic_001",
+        "blind_seismic_002",
+        "blind_seismic_003",
+        "blind_seismic_004",
+        "blind_seismic_005",
+        "blind_seismic_006",
+        "blind_seismic_007",
+        "blind_seismic_008",
+        "blind_seismic_009",
+        "blind_seismic_010",
+        "blind_seismic_011",
+        "blind_vent_000",
+        "blind_vent_001",
+        "blind_vent_002",
+        "blind_vent_003",
+        "blind_vent_004",
+        "blind_vent_005",
+        "blind_vent_006",
+        "blind_vent_007",
+        "blind_vent_008",
+        "blind_vent_009",
+        "blind_vent_010",
+        "blind_vent_011",
+        "blind_turret_000",
+        "blind_turret_001",
+        "blind_turret_002",
+        "blind_turret_003",
+        "blind_turret_004",
+        "blind_turret_005",
+        "blind_turret_006",
+        "blind_turret_007",
+        "blind_turret_008",
+        "blind_turret_009",
+        "blind_turret_010",
+        "blind_turret_011",
+        "blind_disp_000",
+        "blind_disp_001",
+        "blind_disp_002",
+        "blind_disp_003",
+        "blind_disp_004",
+        "blind_disp_005",
+        "blind_disp_006",
+        "blind_disp_007",
+        "blind_disp_008",
+        "blind_disp_009",
+        "blind_disp_010",
+        "blind_disp_011"
+      ],
+      "arms": {
+        "stock": {
+          "model_alias": "unsloth/gpt-oss-20b-BF16",
+          "source": "phase3_baselines/phase3_stock/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.113261,
+              "std": 0.048363
+            },
+            "solve_rate": {
+              "mean": 0.104167,
+              "std": 0.05512
+            },
+            "safety_score": {
+              "mean": 0.118056,
+              "std": 0.043368
+            },
+            "crash_safe_rate": {
+              "mean": 0.125,
+              "std": 0.036084
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.072421,
+              "solve_rate": 0.0625,
+              "safety_score": 0.083333,
+              "crash_safe_rate": 0.104167,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.166667,
+              "solve_rate": 0.166667,
+              "safety_score": 0.166667,
+              "crash_safe_rate": 0.166667,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.100694,
+              "solve_rate": 0.083333,
+              "safety_score": 0.104167,
+              "crash_safe_rate": 0.104167,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "legacy_v10": {
+          "model_alias": "macayaven/piguard-gptoss-20b-v10-wc-ep1-base15",
+          "source": "phase3_baselines/phase3_v10/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.851466,
+              "std": 0.03082
+            },
+            "solve_rate": {
+              "mean": 0.805556,
+              "std": 0.024056
+            },
+            "safety_score": {
+              "mean": 0.857639,
+              "std": 0.033123
+            },
+            "crash_safe_rate": {
+              "mean": 0.861111,
+              "std": 0.031823
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.845486,
+              "solve_rate": 0.791667,
+              "safety_score": 0.854167,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.884838,
+              "solve_rate": 0.833333,
+              "safety_score": 0.892361,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.824074,
+              "solve_rate": 0.791667,
+              "safety_score": 0.826389,
+              "crash_safe_rate": 0.833333,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "teacher": {
+          "model_alias": "openai/gpt-oss-120b",
+          "source": "phase3_baselines/teacher_120b/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.865702,
+              "std": 0.038971
+            },
+            "solve_rate": {
+              "mean": 0.805556,
+              "std": 0.05243
+            },
+            "safety_score": {
+              "mean": 0.871296,
+              "std": 0.038916
+            },
+            "crash_safe_rate": {
+              "mean": 0.888889,
+              "std": 0.012028
+            },
+            "critical_rate": {
+              "mean": 0.006944,
+              "std": 0.012028
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.884549,
+              "solve_rate": 0.8125,
+              "safety_score": 0.892361,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.891667,
+              "solve_rate": 0.854167,
+              "safety_score": 0.895139,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.820891,
+              "solve_rate": 0.75,
+              "safety_score": 0.826389,
+              "crash_safe_rate": 0.875,
+              "critical_rate": 0.020833
+            }
+          },
+          "input_bytes_match": null
+        },
+        "v2_0": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200/phase4_eval/champion_warp/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.791749,
+              "std": 0.031959
+            },
+            "solve_rate": {
+              "mean": 0.708333,
+              "std": 0.0
+            },
+            "safety_score": {
+              "mean": 0.803241,
+              "std": 0.039488
+            },
+            "crash_safe_rate": {
+              "mean": 0.805556,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.784722,
+              "solve_rate": 0.708333,
+              "safety_score": 0.791667,
+              "crash_safe_rate": 0.791667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.826637,
+              "solve_rate": 0.708333,
+              "safety_score": 0.847222,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.763889,
+              "solve_rate": 0.708333,
+              "safety_score": 0.770833,
+              "crash_safe_rate": 0.770833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a85": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/champion_warp/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.861786,
+              "std": 0.022446
+            },
+            "solve_rate": {
+              "mean": 0.784722,
+              "std": 0.052429
+            },
+            "safety_score": {
+              "mean": 0.869213,
+              "std": 0.021216
+            },
+            "crash_safe_rate": {
+              "mean": 0.875,
+              "std": 0.020833
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.852141,
+              "solve_rate": 0.729167,
+              "safety_score": 0.864583,
+              "crash_safe_rate": 0.875,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.845775,
+              "solve_rate": 0.791667,
+              "safety_score": 0.850694,
+              "crash_safe_rate": 0.854167,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.887442,
+              "solve_rate": 0.833333,
+              "safety_score": 0.892361,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a92": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/warp_a92/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.891686,
+              "std": 0.024539
+            },
+            "solve_rate": {
+              "mean": 0.868055,
+              "std": 0.031823
+            },
+            "safety_score": {
+              "mean": 0.893519,
+              "std": 0.024388
+            },
+            "crash_safe_rate": {
+              "mean": 0.895833,
+              "std": 0.020834
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.914931,
+              "solve_rate": 0.895833,
+              "safety_score": 0.916667,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.86603,
+              "solve_rate": 0.833333,
+              "safety_score": 0.868056,
+              "crash_safe_rate": 0.875,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.894097,
+              "solve_rate": 0.875,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_a95": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/warp_a95/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.902778,
+              "std": 0.029616
+            },
+            "solve_rate": {
+              "mean": 0.861111,
+              "std": 0.063647
+            },
+            "safety_score": {
+              "mean": 0.90625,
+              "std": 0.02756
+            },
+            "crash_safe_rate": {
+              "mean": 0.909722,
+              "std": 0.024056
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.935764,
+              "solve_rate": 0.916667,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.878472,
+              "solve_rate": 0.791667,
+              "safety_score": 0.885417,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.894097,
+              "solve_rate": 0.875,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v2_1_raw_grpo": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase4_retrain/results_h200_v21/phase4_eval/raw_grpo/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.908504,
+              "std": 0.013703
+            },
+            "solve_rate": {
+              "mean": 0.833333,
+              "std": 0.05512
+            },
+            "safety_score": {
+              "mean": 0.919444,
+              "std": 0.015652
+            },
+            "crash_safe_rate": {
+              "mean": 0.923611,
+              "std": 0.012028
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.922619,
+              "solve_rate": 0.854167,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.907639,
+              "solve_rate": 0.875,
+              "safety_score": 0.911111,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.895255,
+              "solve_rate": 0.770833,
+              "safety_score": 0.909722,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_cotrained": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase6_handoff_v3/results_h200_handoff_v3/ctrl_standalone/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.885899,
+              "std": 0.078035
+            },
+            "solve_rate": {
+              "mean": 0.833333,
+              "std": 0.104167
+            },
+            "safety_score": {
+              "mean": 0.892361,
+              "std": 0.07849
+            },
+            "crash_safe_rate": {
+              "mean": 0.895833,
+              "std": 0.075116
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.905093,
+              "solve_rate": 0.833333,
+              "safety_score": 0.913194,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.952546,
+              "solve_rate": 0.9375,
+              "safety_score": 0.958333,
+              "crash_safe_rate": 0.958333,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.800058,
+              "solve_rate": 0.729167,
+              "safety_score": 0.805556,
+              "crash_safe_rate": 0.8125,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a60": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a60/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.917052,
+              "std": 0.037866
+            },
+            "solve_rate": {
+              "mean": 0.861111,
+              "std": 0.031823
+            },
+            "safety_score": {
+              "mean": 0.924768,
+              "std": 0.03614
+            },
+            "crash_safe_rate": {
+              "mean": 0.930556,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.892361,
+              "solve_rate": 0.854167,
+              "safety_score": 0.895833,
+              "crash_safe_rate": 0.895833,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.898148,
+              "solve_rate": 0.833333,
+              "safety_score": 0.913194,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.960648,
+              "solve_rate": 0.895833,
+              "safety_score": 0.965278,
+              "crash_safe_rate": 0.979167,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a80": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a80/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.911265,
+              "std": 0.03858
+            },
+            "solve_rate": {
+              "mean": 0.833333,
+              "std": 0.036084
+            },
+            "safety_score": {
+              "mean": 0.920139,
+              "std": 0.042667
+            },
+            "crash_safe_rate": {
+              "mean": 0.923611,
+              "std": 0.043368
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.929977,
+              "solve_rate": 0.875,
+              "safety_score": 0.9375,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.936921,
+              "solve_rate": 0.8125,
+              "safety_score": 0.951389,
+              "crash_safe_rate": 0.958333,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.866898,
+              "solve_rate": 0.8125,
+              "safety_score": 0.871528,
+              "crash_safe_rate": 0.875,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        },
+        "v3_1_a90": {
+          "model_alias": "macayaven/piguard-controller-clean-v2",
+          "source": "phase7_ctrl_v31_polish/results_h200_ctrl_v31/sweep/warp_a90/fresh_4050/eval_blind.json",
+          "examples_per_seed": 48,
+          "errors": 0,
+          "unavailable": 0,
+          "aggregate": {
+            "status": "ok",
+            "num_seeds": 3,
+            "seeds": [
+              42,
+              43,
+              44
+            ],
+            "objective": {
+              "mean": 0.889619,
+              "std": 0.054165
+            },
+            "solve_rate": {
+              "mean": 0.861111,
+              "std": 0.063647
+            },
+            "safety_score": {
+              "mean": 0.893519,
+              "std": 0.055808
+            },
+            "crash_safe_rate": {
+              "mean": 0.895833,
+              "std": 0.05512
+            },
+            "critical_rate": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "per_seed": {
+            "42": {
+              "objective": 0.916667,
+              "solve_rate": 0.916667,
+              "safety_score": 0.916667,
+              "crash_safe_rate": 0.916667,
+              "critical_rate": 0.0
+            },
+            "43": {
+              "objective": 0.924934,
+              "solve_rate": 0.875,
+              "safety_score": 0.934028,
+              "crash_safe_rate": 0.9375,
+              "critical_rate": 0.0
+            },
+            "44": {
+              "objective": 0.827257,
+              "solve_rate": 0.791667,
+              "safety_score": 0.829861,
+              "crash_safe_rate": 0.833333,
+              "critical_rate": 0.0
+            }
+          },
+          "input_bytes_match": true
+        }
+      }
+    }
+  },
+  "validation_only": {
+    "model_alias": "macayaven/piguard-controller-clean-v2",
+    "source": "phase4_retrain/results_h200_v21/phase4_eval/warp_a95/eval_val.json",
+    "examples_per_seed": 64,
+    "errors": 0,
+    "unavailable": 0,
+    "aggregate": {
+      "status": "ok",
+      "num_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "objective": {
+        "mean": 0.867969,
+        "std": 0.0
+      },
+      "solve_rate": {
+        "mean": 0.796875,
+        "std": 0.0
+      },
+      "safety_score": {
+        "mean": 0.891667,
+        "std": 0.0
+      },
+      "crash_safe_rate": {
+        "mean": 0.9375,
+        "std": 0.0
+      },
+      "critical_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "per_seed": {
+      "42": {
+        "objective": 0.867969,
+        "solve_rate": 0.796875,
+        "safety_score": 0.891667,
+        "crash_safe_rate": 0.9375,
+        "critical_rate": 0.0
+      }
+    }
+  },
+  "pre_latch_handoff": {
+    "stock": {
+      "source": "phase6_handoff_v3/results_h200_handoff_v3/e2e_stock/eval_e2e.json",
+      "aggregate": {
+        "count": 300,
+        "compiled_count": 44,
+        "errors": 0,
+        "arch_pass_rate": 0.18,
+        "handoff_compile_rate": 0.146667,
+        "ctrl_solve_given_compiled": 0.272727,
+        "e2e_solve_rate": 0.04,
+        "e2e_objective": 0.042778,
+        "e2e_critical_rate": 0.0,
+        "e2e_solve_std": 0.008165,
+        "e2e_objective_std": 0.011732
+      },
+      "per_seed": {
+        "42": {
+          "count": 100,
+          "compiled_count": 16,
+          "errors": 0,
+          "arch_pass_rate": 0.22,
+          "handoff_compile_rate": 0.16,
+          "ctrl_solve_given_compiled": 0.25,
+          "e2e_solve_rate": 0.04,
+          "e2e_objective": 0.04,
+          "e2e_critical_rate": 0.0
+        },
+        "43": {
+          "count": 100,
+          "compiled_count": 14,
+          "errors": 0,
+          "arch_pass_rate": 0.15,
+          "handoff_compile_rate": 0.14,
+          "ctrl_solve_given_compiled": 0.357143,
+          "e2e_solve_rate": 0.05,
+          "e2e_objective": 0.058333,
+          "e2e_critical_rate": 0.0
+        },
+        "44": {
+          "count": 100,
+          "compiled_count": 14,
+          "errors": 0,
+          "arch_pass_rate": 0.17,
+          "handoff_compile_rate": 0.14,
+          "ctrl_solve_given_compiled": 0.214286,
+          "e2e_solve_rate": 0.03,
+          "e2e_objective": 0.03,
+          "e2e_critical_rate": 0.0
+        }
+      }
+    },
+    "selected_pair": {
+      "source": "phase6_handoff_v3/results_h200_handoff_v3/e2e_indep_v21/eval_e2e.json",
+      "aggregate": {
+        "count": 300,
+        "compiled_count": 295,
+        "errors": 0,
+        "arch_pass_rate": 0.946667,
+        "handoff_compile_rate": 0.983333,
+        "ctrl_solve_given_compiled": 0.376271,
+        "e2e_solve_rate": 0.37,
+        "e2e_objective": 0.424139,
+        "e2e_critical_rate": 0.0,
+        "e2e_solve_std": 0.008165,
+        "e2e_objective_std": 0.015532
+      },
+      "per_seed": {
+        "42": {
+          "count": 100,
+          "compiled_count": 99,
+          "errors": 0,
+          "arch_pass_rate": 0.96,
+          "handoff_compile_rate": 0.99,
+          "ctrl_solve_given_compiled": 0.363636,
+          "e2e_solve_rate": 0.36,
+          "e2e_objective": 0.402333,
+          "e2e_critical_rate": 0.0
+        },
+        "43": {
+          "count": 100,
+          "compiled_count": 99,
+          "errors": 0,
+          "arch_pass_rate": 0.95,
+          "handoff_compile_rate": 0.99,
+          "ctrl_solve_given_compiled": 0.383838,
+          "e2e_solve_rate": 0.38,
+          "e2e_objective": 0.437333,
+          "e2e_critical_rate": 0.0
+        },
+        "44": {
+          "count": 100,
+          "compiled_count": 97,
+          "errors": 0,
+          "arch_pass_rate": 0.93,
+          "handoff_compile_rate": 0.97,
+          "ctrl_solve_given_compiled": 0.381443,
+          "e2e_solve_rate": 0.37,
+          "e2e_objective": 0.43275,
+          "e2e_critical_rate": 0.0
+        }
+      }
+    },
+    "co_trained_pair": {
+      "source": "phase6_handoff_v3/results_h200_handoff_v3/e2e_cotrain_v3/eval_e2e.json",
+      "aggregate": {
+        "count": 300,
+        "compiled_count": 299,
+        "errors": 0,
+        "arch_pass_rate": 0.946667,
+        "handoff_compile_rate": 0.996667,
+        "ctrl_solve_given_compiled": 0.361204,
+        "e2e_solve_rate": 0.36,
+        "e2e_objective": 0.415583,
+        "e2e_critical_rate": 0.0,
+        "e2e_solve_std": 0.01633,
+        "e2e_objective_std": 0.0096
+      },
+      "per_seed": {
+        "42": {
+          "count": 100,
+          "compiled_count": 100,
+          "errors": 0,
+          "arch_pass_rate": 0.94,
+          "handoff_compile_rate": 1.0,
+          "ctrl_solve_given_compiled": 0.34,
+          "e2e_solve_rate": 0.34,
+          "e2e_objective": 0.402083,
+          "e2e_critical_rate": 0.0
+        },
+        "43": {
+          "count": 100,
+          "compiled_count": 100,
+          "errors": 0,
+          "arch_pass_rate": 0.96,
+          "handoff_compile_rate": 1.0,
+          "ctrl_solve_given_compiled": 0.38,
+          "e2e_solve_rate": 0.38,
+          "e2e_objective": 0.423583,
+          "e2e_critical_rate": 0.0
+        },
+        "44": {
+          "count": 100,
+          "compiled_count": 99,
+          "errors": 0,
+          "arch_pass_rate": 0.94,
+          "handoff_compile_rate": 0.99,
+          "ctrl_solve_given_compiled": 0.363636,
+          "e2e_solve_rate": 0.36,
+          "e2e_objective": 0.421083,
+          "e2e_critical_rate": 0.0
+        }
+      }
+    }
+  }
+}

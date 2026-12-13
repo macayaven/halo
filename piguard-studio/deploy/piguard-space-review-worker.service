@@ -1,0 +1,16 @@
+[Unit]
+Description=PiGuard private hosted review inference worker
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/piguard/llamaswap.env
+EnvironmentFile=%h/.config/piguard/space-worker.env
+ExecStart=/usr/bin/python3 %h/piguard-studio/deploy/atlas_review_worker.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

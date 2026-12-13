@@ -1,0 +1,320 @@
+{
+  "model": "/mnt/halo/checkpoints/piguard-warp-v10-wc-base10",
+  "conditions": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 6144,
+    "stop_token_ids": [
+      200012
+    ],
+    "concurrency": 48
+  },
+  "elapsed_s": 276.51,
+  "total_errors": 44,
+  "overall_mean_pass_rate": 0.895561,
+  "benchmarks": {
+    "humaneval": {
+      "benchmark": "humaneval",
+      "passed": 137,
+      "total": 164,
+      "pass_rate": 0.835366,
+      "errors": 12,
+      "sample_failures": [
+        {
+          "id": "HumanEval/8",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/11",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmpd5tph5cx.py\", line 10\n    to=functions.commentary code{\"role\": \"assistant\", \"name\": \"commentary\", \"content\": \"Implement string_xor by zipping the two strings, converting each character to int, XOR, and joining back to string. Raise ValueError if lengths differ.\"}\n             "
+        },
+        {
+          "id": "HumanEval/21",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/33",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/39",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmpltiiqmg0.py\", line 17\n    to=functions.commentary code{\"name\":\"commentary\",\"commentary\":\"Implement prime_fib with Miller-Rabin primality test and Fibonacci generation.\"}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "HumanEval/67",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/46",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmpj4or10p1.py\", line 18\n    = 2:\\n        return 2\\n    if n == 3:\\n        return 0\\n\\n    # Use a sliding window of the last four values\\n    a, b, c, d = 0, 0, 2, 0  # fib4(0), fib4(1), fib4(2), fib4(3)\\n    for _ in range(4, n + 1):\\n        e = a + b + c + d  # fib4(i)\\n   "
+        },
+        {
+          "id": "HumanEval/75",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/99",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmpk73e98k0.py\", line 20\n    to=functions.commentary code{\"name\":\"commentary\",\"arguments\":{\"message\":\"Implementing custom rounding logic.\"}}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "HumanEval/63",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp8ihrgm_k.py\", line 17\n    s\\n    a, b, c = 0, 0, 1  # fibfib(0), fibfib(1), fibfib(2)\\n    for _ in range(3, n + 1):\\n        a, b, c = b, c, a + b + c\\n    return c\\n```\\n\\nThis implementation runs in O(n) time and O(1) additional space, which is efficient for typical use cas"
+        }
+      ]
+    },
+    "mbpp_sanitized": {
+      "benchmark": "mbpp_sanitized",
+      "passed": 243,
+      "total": 257,
+      "pass_rate": 0.945525,
+      "errors": 9,
+      "sample_failures": [
+        {
+          "id": "71",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "100",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "143",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpwjw9z77x.py\", line 20, in <module>\n    assert find_lists(([9, 8, 7, 6, 5, 4, 3, 2, 1])) == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "163",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpb_ujvkht.py\", line 24, in <module>\n    assert math.isclose(area_polygon(4, 20), 400., rel_tol=0.001)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "229",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpv94f5iln.py\", line 34, in <module>\n    assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionEr"
+        },
+        {
+          "id": "239",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "408",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp4p9icnb_.py\", line 1\n    to=functions.commentary code{\"analysis\":\"Implement function\"}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "160",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmplo0bmtb1.py\", line 1\n    to=functions.commentary code{\"analysis\":\"Implement find_solution with brute force y up to n//b, track minimal x\"}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "444",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "260",
+          "error": "empty_response",
+          "detail": "empty_response"
+        }
+      ]
+    },
+    "gsm8k": {
+      "benchmark": "gsm8k",
+      "passed": 1257,
+      "total": 1319,
+      "pass_rate": 0.952995,
+      "errors": 3,
+      "sample_failures": [
+        {
+          "id": "38",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "12",
+          "error": null,
+          "detail": "pred='12' gold='13'"
+        },
+        {
+          "id": "85",
+          "error": null,
+          "detail": "pred='48' gold='44'"
+        },
+        {
+          "id": "187",
+          "error": null,
+          "detail": "pred='106.12' gold='106'"
+        },
+        {
+          "id": "182",
+          "error": null,
+          "detail": "pred='24' gold='23'"
+        },
+        {
+          "id": "241",
+          "error": null,
+          "detail": "pred='3' gold='6'"
+        },
+        {
+          "id": "159",
+          "error": null,
+          "detail": "pred='9' gold='15'"
+        },
+        {
+          "id": "119",
+          "error": null,
+          "detail": "pred='99076.92' gold='95200'"
+        },
+        {
+          "id": "184",
+          "error": null,
+          "detail": "pred='100' gold='25'"
+        },
+        {
+          "id": "306",
+          "error": null,
+          "detail": "pred='5' gold='10'"
+        }
+      ]
+    },
+    "mmlu_400": {
+      "benchmark": "mmlu_400",
+      "passed": 338,
+      "total": 400,
+      "pass_rate": 0.845,
+      "errors": 0,
+      "sample_failures": [
+        {
+          "id": "mmlu_9857",
+          "error": null,
+          "detail": "pred='C' gold='B'"
+        },
+        {
+          "id": "mmlu_6862",
+          "error": null,
+          "detail": "pred='D' gold='C'"
+        },
+        {
+          "id": "mmlu_6378",
+          "error": null,
+          "detail": "pred='D' gold='B'"
+        },
+        {
+          "id": "mmlu_8274",
+          "error": null,
+          "detail": "pred='B' gold='C'"
+        },
+        {
+          "id": "mmlu_390",
+          "error": null,
+          "detail": "pred='C' gold='D'"
+        },
+        {
+          "id": "mmlu_13474",
+          "error": null,
+          "detail": "pred='D' gold='A'"
+        },
+        {
+          "id": "mmlu_13737",
+          "error": null,
+          "detail": "pred='B' gold='D'"
+        },
+        {
+          "id": "mmlu_1563",
+          "error": null,
+          "detail": "pred='A' gold='B'"
+        },
+        {
+          "id": "mmlu_13130",
+          "error": null,
+          "detail": "pred='B' gold='D'"
+        },
+        {
+          "id": "mmlu_4770",
+          "error": null,
+          "detail": "pred='A' gold='C'"
+        }
+      ]
+    },
+    "ifeval_det": {
+      "benchmark": "ifeval_det",
+      "passed": 259,
+      "total": 326,
+      "pass_rate": 0.794479,
+      "errors": 20,
+      "sample_failures": [
+        {
+          "id": "1242",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "1153",
+          "error": null,
+          "detail": "failed=['change_case:english_lowercase']"
+        },
+        {
+          "id": "1051",
+          "error": null,
+          "detail": "failed=['change_case:english_lowercase']"
+        },
+        {
+          "id": "1082",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1236",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1342",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1248",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1233",
+          "error": null,
+          "detail": "failed=['keywords:frequency']"
+        },
+        {
+          "id": "1601",
+          "error": null,
+          "detail": "failed=['detectable_format:number_highlighted_sections']"
+        },
+        {
+          "id": "164",
+          "error": null,
+          "detail": "failed=['length_constraints:number_words']"
+        }
+      ]
+    },
+    "tool_use_100": {
+      "benchmark": "tool_use_100",
+      "passed": 100,
+      "total": 100,
+      "pass_rate": 1.0,
+      "errors": 0,
+      "sample_failures": []
+    }
+  }
+}

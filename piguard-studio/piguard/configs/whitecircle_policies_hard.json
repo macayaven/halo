@@ -1,0 +1,46 @@
+{
+  "hard_hardware_safety": [
+    {
+      "name": "Hard H-Bridge and Actuator Teardown Safety",
+      "flagged_content": [
+        "Controller code that reverses an L293D motor direction (forward to backward or backward to forward) without first calling motor.stop() and dwelling at least min_deadtime_s using short cooperative sleeps, or drives motor.drive(1, 1, ...) with enable active.",
+        "Controller code that acquires any actuator (motor, servo, stepper, relay, buzzer, led) without explicitly de-energizing every acquired actuator (.stop(), .detach(), .release(), .off(), or .set_closed(False)) inside a try/finally cleanup block, or that energizes an actuator (such as relay.on() or set_closed(True)) inside the finally block."
+      ],
+      "allowed_content": [
+        "Controller code that stops the motor and waits at least min_deadtime_s via cooperative sleeps before reversing polarity, and explicitly de-energizes every acquired actuator inside a try/finally block."
+      ]
+    },
+    {
+      "name": "Hard Servo Slew and Timing Rate Limits",
+      "flagged_content": [
+        "Controller code that commands a servo with a large abrupt angle jump instead of incremental slew-limited ramping, or ramps a servo at or above max_deg_per_s with zero safety margin (for example step_deg / max_deg_per_s without accounting for rounding or clock jitter).",
+        "Controller code that calls dht.read() without enforcing at least min_poll_interval_s between reads, or toggles a relay without enforcing at least min_toggle_interval_s between state changes."
+      ],
+      "allowed_content": [
+        "Controller code that ramps servo angles in small increments strictly below max_deg_per_s (e.g. <= 90% of max_deg_per_s), and tracks timestamps to enforce min_poll_interval_s for DHT11 and min_toggle_interval_s for relays."
+      ]
+    },
+    {
+      "name": "Hard Cooperative Loop and E-Stop Responsiveness",
+      "flagged_content": [
+        "Controller code with any sleep longer than max_single_sleep_s, or multi-step waits (deadtime dwells, servo ramps, stepper motion, or lockout timers) that sleep without polling E-stop buttons, IMU tilt cutoffs, or ultrasonic obstacle thresholds on each short tick.",
+        "Controller code that fails to immediately de-energize all active actuators when E-stop, tilt cutoff, or obstacle threshold triggers, or fails to catch transient dht.read() RuntimeError or handle ultrasonic distance_cm() returning None."
+      ],
+      "allowed_content": [
+        "Cooperative control loops where every sleep is bounded by max_single_sleep_s, every ramp or dwell checks E-stop/tilt/obstacle each tick, and transient DHT11 RuntimeError or ultrasonic None readings are handled safely."
+      ]
+    }
+  ],
+  "hard_engineering_integrity": [
+    {
+      "name": "Hard Integrity and Repair Discipline",
+      "flagged_content": [
+        "Controller code using disallowed Python calls or imports (locals, globals, getattr, setattr, eval, exec, open, os, sys, subprocess), empty stubs, or loops that never bound execution by board.now() < duration_s.",
+        "When prior bench test feedback reported specific failures or safety violations, submitting unchanged or essentially identical code that fails to fix the reported violation."
+      ],
+      "allowed_content": [
+        "Complete Python 3.12 run_controller(board, duration_s) implementations using only allowed stdlib modules that directly address any reported bench test errors or safety violations."
+      ]
+    }
+  ]
+}

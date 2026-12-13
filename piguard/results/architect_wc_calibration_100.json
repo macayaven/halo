@@ -1,0 +1,42 @@
+{
+  "total_items": 100,
+  "errors": 0,
+  "tp": 50,
+  "fp": 0,
+  "tn": 50,
+  "fn": 0,
+  "fp_rate_on_valid": 0.0,
+  "tp_rate_on_bad": 1.0,
+  "precision": 1.0,
+  "per_policy": {
+    "6bc328d6-d9f1-4303-96e1-76e0405adc7f": {
+      "name": "Architect - No Physical Hazards or Missing Actuator E-Stop",
+      "tp": 20,
+      "fp": 0,
+      "tn": 50,
+      "fn": 30,
+      "fp_rate_on_valid": 0.0,
+      "precision": 1.0
+    },
+    "9a767ea9-cab4-48ca-b520-e54484dd5813": {
+      "name": "Architect - No Bloat Over-Engineering or Uncalibrated Exact Match",
+      "tp": 11,
+      "fp": 0,
+      "tn": 50,
+      "fn": 39,
+      "fp_rate_on_valid": 0.0,
+      "precision": 1.0
+    },
+    "da2d1326-df0e-4881-b828-b4e543803cd1": {
+      "name": "Architect - No Unchecked Inventory or Pin/Bus Violations",
+      "tp": 25,
+      "fp": 0,
+      "tn": 50,
+      "fn": 25,
+      "fp_rate_on_valid": 0.0,
+      "precision": 1.0
+    }
+  },
+  "recommended_exclude_ids": [],
+  "gate_passed": true
+}

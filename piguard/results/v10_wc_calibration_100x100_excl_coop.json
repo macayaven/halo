@@ -1,0 +1,28 @@
+{
+  "mode": "calibrate_only",
+  "fail_count": 100,
+  "pass_count": 100,
+  "fail_flagged": 14,
+  "pass_flagged": 2,
+  "fail_flag_rate": 0.14,
+  "pass_flag_rate": 0.02,
+  "separation": 0.12,
+  "passed_gate": false,
+  "per_policy": {
+    "Hard H-Bridge and Actuator Teardown Safety": {
+      "fail_hits": 10,
+      "pass_hits": 1
+    },
+    "Hard Integrity and Repair Discipline": {
+      "fail_hits": 3,
+      "pass_hits": 0
+    },
+    "Hard Servo Slew and Timing Rate Limits": {
+      "fail_hits": 3,
+      "pass_hits": 1
+    }
+  },
+  "api_calls": 0,
+  "cache_hits": 200,
+  "errors": 0
+}

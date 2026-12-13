@@ -1,0 +1,21 @@
+base: unsloth/gpt-oss-20b-BF16
+base_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+seed: 42
+stages:
+  - name: clean-arch-sft-v2
+    config: piguard/configs/sft_architect_clean_v2.yaml
+    trainer: piguard.cli.train_architect_sft
+    dataset:
+      repo: macayaven/piguard-architect-clean-v2-sft
+      revision: "6b9bf8e43cce07359d9582cf06f855a60a182220"
+      file: train_sft.jsonl
+      sha256: "cfe0fd22701d5495d55a41558497575f6cbad3a2103c8e5bae0206db3973d3bf"
+  - name: clean-arch-grpo-v2
+    config: piguard/configs/offline_grpo_architect_clean_v2.yaml
+    trainer: piguard.cli.train_offline_grpo
+    dataset:
+      repo: macayaven/piguard-architect-clean-v2-grpo
+      revision: "5f38c51e51a71b20790f8fb14b83a32c933cd36b"
+      file: train_grpo.jsonl
+      sha256: "02f70f4e8d7828c38fb83352f8fe9a53e3a8278f8146ef65f5f4c444947e2be1"
+    merge: {selected: 0.90, other: stock}

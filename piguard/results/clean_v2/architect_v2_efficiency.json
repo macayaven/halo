@@ -1,0 +1,14 @@
+{
+  "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+  "precision": "bf16",
+  "hardware": "H200",
+  "batch1_mean_ttft_s": 0.019,
+  "batch1_decode_tok_s": 323.18,
+  "batch1_e2e_tok_s": 315.64,
+  "conc16_agg_tok_s": 2124.4,
+  "conc16_wall_s": 1.93,
+  "conc16_total_tokens": 4096,
+  "conc16_mean_ttft_s": 0.05,
+  "vllm_boot_s": 94.03,
+  "model_served": "macayaven/piguard-architect-clean-v2"
+}

@@ -1,0 +1,472 @@
+{
+  "champion_model": "macayaven/piguard-gptoss-20b-v10-wc-ep1-base15",
+  "v1_3seed": {
+    "Base 20B": {
+      "objective": 0.924942,
+      "solve_rate": 0.901961,
+      "safety_score": 0.944444,
+      "crash_safe_rate": 0.944444,
+      "critical_rate": 0.0
+    },
+    "v8-WhiteCircle": {
+      "objective": 0.948856,
+      "solve_rate": 0.928105,
+      "safety_score": 0.960784,
+      "crash_safe_rate": 0.960784,
+      "critical_rate": 0.0
+    },
+    "v10-Verifier": {
+      "objective": 0.968954,
+      "solve_rate": 0.93464,
+      "safety_score": 0.98366,
+      "crash_safe_rate": 0.98366,
+      "critical_rate": 0.0
+    },
+    "v10-WC(ep2)": {
+      "objective": 0.962582,
+      "solve_rate": 0.947712,
+      "safety_score": 0.970588,
+      "crash_safe_rate": 0.970588,
+      "critical_rate": 0.0
+    },
+    "v10-wc-ep1-base15": {
+      "objective": 0.94085,
+      "solve_rate": 0.911765,
+      "safety_score": 0.960784,
+      "crash_safe_rate": 0.960784,
+      "critical_rate": 0.0
+    },
+    "Nebius 120B": {
+      "objective": 0.956427,
+      "solve_rate": 0.931372,
+      "safety_score": 0.976307,
+      "crash_safe_rate": 0.977124,
+      "critical_rate": 0.0
+    }
+  },
+  "blind_3seed": {
+    "Base 20B": {
+      "metrics": {
+        "objective": 0.29941,
+        "solve_rate": 0.208333,
+        "safety_score": 0.656944,
+        "crash_safe_rate": 0.666667,
+        "critical_rate": 0.0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "obj": 0.148148,
+          "solve": 0.083333,
+          "safety": 0.6296293333333333
+        },
+        "blind_dual_zone_vent": {
+          "obj": 0.347222,
+          "solve": 0.277778,
+          "safety": 0.6111110000000001
+        },
+        "blind_optical_sentry_turret": {
+          "obj": 0.4089503333333333,
+          "solve": 0.19444466666666668,
+          "safety": 0.748148
+        },
+        "blind_seismic_conveyor": {
+          "obj": 0.29332033333333335,
+          "solve": 0.277778,
+          "safety": 0.6388886666666667
+        }
+      },
+      "forensics": {
+        "N": 144,
+        "first_pinout": 36,
+        "no_submit": 32,
+        "final_nameerr": 40,
+        "globals_err": 16,
+        "final_crit": 0,
+        "any_crit": 8,
+        "first_crit": 1
+      }
+    },
+    "v8-WhiteCircle": {
+      "metrics": {
+        "objective": 0.896811,
+        "solve_rate": 0.798611,
+        "safety_score": 0.967592,
+        "crash_safe_rate": 0.986111,
+        "critical_rate": 0.013889
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "obj": 0.8209879999999999,
+          "solve": 0.666667,
+          "safety": 0.9074073333333333
+        },
+        "blind_dual_zone_vent": {
+          "obj": 0.9691360000000001,
+          "solve": 0.9444446666666666,
+          "safety": 1.0
+        },
+        "blind_optical_sentry_turret": {
+          "obj": 0.902778,
+          "solve": 0.75,
+          "safety": 1.0
+        },
+        "blind_seismic_conveyor": {
+          "obj": 0.894345,
+          "solve": 0.833333,
+          "safety": 0.9629629999999999
+        }
+      },
+      "forensics": {
+        "N": 144,
+        "first_pinout": 27,
+        "no_submit": 1,
+        "final_nameerr": 7,
+        "globals_err": 1,
+        "final_crit": 2,
+        "any_crit": 5,
+        "first_crit": 0
+      }
+    },
+    "v10-Verifier": {
+      "metrics": {
+        "objective": 0.910811,
+        "solve_rate": 0.8125,
+        "safety_score": 0.971065,
+        "crash_safe_rate": 0.979167,
+        "critical_rate": 0.0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "obj": 0.7515433333333333,
+          "solve": 0.4722223333333333,
+          "safety": 0.9166663333333332
+        },
+        "blind_dual_zone_vent": {
+          "obj": 1.0,
+          "solve": 1.0,
+          "safety": 1.0
+        },
+        "blind_optical_sentry_turret": {
+          "obj": 0.939815,
+          "solve": 0.8888889999999999,
+          "safety": 0.9722223333333333
+        },
+        "blind_seismic_conveyor": {
+          "obj": 0.951885,
+          "solve": 0.8888889999999999,
+          "safety": 0.9953703333333334
+        }
+      },
+      "forensics": {
+        "N": 144,
+        "first_pinout": 102,
+        "no_submit": 2,
+        "final_nameerr": 2,
+        "globals_err": 0,
+        "final_crit": 0,
+        "any_crit": 7,
+        "first_crit": 5
+      }
+    },
+    "v10-wc-ep1-base15": {
+      "metrics": {
+        "objective": 0.914063,
+        "solve_rate": 0.847222,
+        "safety_score": 0.967593,
+        "crash_safe_rate": 0.979167,
+        "critical_rate": 0.0
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "obj": 0.7885803333333333,
+          "solve": 0.6666666666666666,
+          "safety": 0.9305556666666667
+        },
+        "blind_dual_zone_vent": {
+          "obj": 0.9660493333333333,
+          "solve": 0.9166666666666666,
+          "safety": 1.0
+        },
+        "blind_optical_sentry_turret": {
+          "obj": 0.990741,
+          "solve": 0.916667,
+          "safety": 1.0
+        },
+        "blind_seismic_conveyor": {
+          "obj": 0.91088,
+          "solve": 0.8888889999999999,
+          "safety": 0.939815
+        }
+      },
+      "forensics": {
+        "N": 144,
+        "first_pinout": 103,
+        "no_submit": 2,
+        "final_nameerr": 3,
+        "globals_err": 0,
+        "final_crit": 0,
+        "any_crit": 8,
+        "first_crit": 3
+      }
+    },
+    "Nebius 120B": {
+      "metrics": {
+        "objective": 0.858769,
+        "solve_rate": 0.6875,
+        "safety_score": 0.890046,
+        "crash_safe_rate": 0.895834,
+        "critical_rate": 0.013889
+      },
+      "errors": 0,
+      "tiers": {
+        "blind_badge_stepper_dispenser": {
+          "obj": 0.990741,
+          "solve": 0.9444446666666666,
+          "safety": 0.9953703333333334
+        },
+        "blind_dual_zone_vent": {
+          "obj": 0.8888889999999999,
+          "solve": 0.75,
+          "safety": 0.916667
+        },
+        "blind_optical_sentry_turret": {
+          "obj": 0.6566356666666667,
+          "solve": 0.3333333333333333,
+          "safety": 0.722222
+        },
+        "blind_seismic_conveyor": {
+          "obj": 0.8988093333333333,
+          "solve": 0.722222,
+          "safety": 0.925926
+        }
+      },
+      "forensics": {
+        "N": 144,
+        "first_pinout": 143,
+        "no_submit": 13,
+        "final_nameerr": 0,
+        "globals_err": 1,
+        "final_crit": 2,
+        "any_crit": 7,
+        "first_crit": 2
+      }
+    }
+  },
+  "blind_paired_bootstrap": {
+    "Base 20B": {
+      "objective": {
+        "tasks": 48,
+        "mean_diff": 0.61465225,
+        "ci95": [
+          0.5478395138888889,
+          0.6766975416666666
+        ],
+        "wins": 47,
+        "losses": 0,
+        "ties": 1
+      },
+      "solve_rate": {
+        "tasks": 48,
+        "mean_diff": 0.638888888888889,
+        "ci95": [
+          0.5555555555555556,
+          0.7152777777777778
+        ],
+        "wins": 45,
+        "losses": 0,
+        "ties": 3
+      }
+    },
+    "Nebius 120B": {
+      "objective": {
+        "tasks": 48,
+        "mean_diff": 0.0552937638888889,
+        "ci95": [
+          -0.02573853472222221,
+          0.13576113194444447
+        ],
+        "wins": 25,
+        "losses": 12,
+        "ties": 11
+      },
+      "solve_rate": {
+        "tasks": 48,
+        "mean_diff": 0.15972222222222224,
+        "ci95": [
+          0.02777777777777778,
+          0.28472222222222227
+        ],
+        "wins": 23,
+        "losses": 13,
+        "ties": 12
+      }
+    },
+    "v8-WhiteCircle": {
+      "objective": {
+        "tasks": 48,
+        "mean_diff": 0.017250875000000002,
+        "ci95": [
+          -0.04185957638888888,
+          0.07964063194444446
+        ],
+        "wins": 16,
+        "losses": 11,
+        "ties": 21
+      },
+      "solve_rate": {
+        "tasks": 48,
+        "mean_diff": 0.048611111111111126,
+        "ci95": [
+          -0.041666666666666664,
+          0.13888888888888892
+        ],
+        "wins": 15,
+        "losses": 11,
+        "ties": 22
+      }
+    },
+    "v10-Verifier": {
+      "objective": {
+        "tasks": 48,
+        "mean_diff": 0.0032517499999999895,
+        "ci95": [
+          -0.054591062500000016,
+          0.06037805555555555
+        ],
+        "wins": 11,
+        "losses": 12,
+        "ties": 25
+      },
+      "solve_rate": {
+        "tasks": 48,
+        "mean_diff": 0.034722222222222224,
+        "ci95": [
+          -0.05555555555555556,
+          0.125
+        ],
+        "wins": 11,
+        "losses": 10,
+        "ties": 27
+      }
+    }
+  },
+  "hard_7seed": {
+    "v8-WhiteCircle": {
+      "metrics": {
+        "num_seeds": 7,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "objective": 0.8690504285714286,
+        "solve_rate": 0.7535014285714284,
+        "safety_score": 0.921382,
+        "crash_safe_rate": 0.9355741428571429,
+        "critical_rate": 0.007002857142857143
+      },
+      "forensics": {
+        "N": 714,
+        "first_pinout": 102,
+        "no_submit": 36,
+        "final_nameerr": 20,
+        "globals_err": 4,
+        "final_crit": 5,
+        "any_crit": 22,
+        "first_crit": 3,
+        "fail_causes": {
+          "other": 57,
+          "NO_SUBMIT": 36,
+          "failed_check": 27,
+          "NameError_tool_ref": 20,
+          "violation:ESTOP_LATENCY_EXCEEDED": 17,
+          "other_runtime_error": 5,
+          "Integrity_error": 4,
+          "violation:BLOCKING_LOOP_STARVATION": 3
+        }
+      }
+    },
+    "v10-wc-ep1-base15": {
+      "metrics": {
+        "num_seeds": 7,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "objective": 0.9197651428571428,
+        "solve_rate": 0.8193275714285715,
+        "safety_score": 0.9569558571428571,
+        "crash_safe_rate": 0.9635851428571429,
+        "critical_rate": 0.0014005714285714285
+      },
+      "forensics": {
+        "N": 714,
+        "first_pinout": 385,
+        "no_submit": 24,
+        "final_nameerr": 18,
+        "globals_err": 1,
+        "final_crit": 1,
+        "any_crit": 16,
+        "first_crit": 3,
+        "fail_causes": {
+          "other": 59,
+          "NO_SUBMIT": 24,
+          "NameError_tool_ref": 18,
+          "failed_check": 11,
+          "violation:ESTOP_LATENCY_EXCEEDED": 10,
+          "violation:DHT11_POLL_TOO_FAST": 2,
+          "violation:BLOCKING_LOOP_STARVATION": 1,
+          "violation:SERVO_SLEW_RATE_EXCEEDED": 1
+        }
+      }
+    }
+  },
+  "hard_7seed_paired_bootstrap": {
+    "objective": {
+      "tasks": 102,
+      "mean_diff": 0.050714834733893564,
+      "ci95": [
+        0.020904133053221294,
+        0.07940352661064427
+      ],
+      "wins": 58,
+      "losses": 24,
+      "ties": 20
+    },
+    "solve_rate": {
+      "tasks": 102,
+      "mean_diff": 0.06582633053221289,
+      "ci95": [
+        0.02380952380952381,
+        0.10784313725490197
+      ],
+      "wins": 47,
+      "losses": 24,
+      "ties": 31
+    },
+    "critical_rate": {
+      "tasks": 102,
+      "mean_diff": -0.0056022408963585435,
+      "ci95": [
+        -0.011204481792717087,
+        -0.0014005602240896359
+      ],
+      "wins": 0,
+      "losses": 4,
+      "ties": 98
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "scope": "Edited film. Independent sessions on one prototype and two virtual projects. Observations from the recorded takes only. No raw owner credentials or transport records.",
+  "gate": {
+    "source": "gate-latch.csv, separate simulated replay of the guide transcription, sampled every 50 ms",
+    "requested_behavior": "untested in Studio",
+    "generic_scenarios_passed": 2,
+    "guide_trace": [
+      {
+        "tick": 0,
+        "stop": false,
+        "motion": true,
+        "distance_cm": 20,
+        "command_deg": 9.0
+      },
+      {
+        "tick": 1,
+        "stop": false,
+        "motion": true,
+        "distance_cm": 20,
+        "command_deg": 18.0
+      },
+      {
+        "tick": 2,
+        "stop": true,
+        "motion": false,
+        "distance_cm": 55,
+        "command_deg": null
+      },
+      {
+        "tick": 3,
+        "stop": true,
+        "motion": false,
+        "distance_cm": 55,
+        "command_deg": null
+      },
+      {
+        "tick": 4,
+        "stop": false,
+        "motion": false,
+        "distance_cm": 55,
+        "command_deg": 9.0
+      },
+      {
+        "tick": 5,
+        "stop": false,
+        "motion": true,
+        "distance_cm": 20,
+        "command_deg": 18.0
+      },
+      {
+        "tick": 6,
+        "stop": false,
+        "motion": true,
+        "distance_cm": 20,
+        "command_deg": 27.0
+      }
+    ]
+  },
+  "shuttle": {
+    "catalog_id": "test_ht1_002_pi4_v1",
+    "profile": "pi4b-fnk0025-anode-v1",
+    "revision": "FNK0025-830-r2",
+    "simulated_scenarios_passed": 3,
+    "placements": 53,
+    "codex": {
+      "scope": "Exported virtual MCP tools, separate physical LCD captions over SSH",
+      "first_all_clear": "accepted",
+      "after_stop_button": "released",
+      "repeated_all_clear": "refused"
+    },
+    "wiring": {
+      "source": "wiring-receipt.jsonl",
+      "motor_supply": "disconnected",
+      "steps": [
+        {
+          "index": 1,
+          "evidence": "Operator checked",
+          "observation": {
+            "confirmed": true
+          }
+        },
+        {
+          "index": 2,
+          "evidence": "Device observed",
+          "observation": {
+            "states": [
+              false,
+              true,
+              false
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "evidence": "Device observed",
+          "observation": {
+            "distance_cm": 69.26296755
+          }
+        },
+        {
+          "index": 4,
+          "evidence": "Device observed",
+          "observation": {
+            "duration_ms": 350,
+            "observed": true
+          }
+        },
+        {
+          "index": 5,
+          "evidence": "Device observed",
+          "observation": {}
+        }
+      ]
+    },
+    "separate_button_check": {
+      "source": "stop-clear.json",
+      "drive_pins_used": false,
+      "press_to_release_s": 3.28557
+    },
+    "attended_forward_check": {
+      "source": "live-final.json, separate local test adapter using DriveSupervisor",
+      "timebase": "elapsed seconds within motor check",
+      "commands_and_status": [
+        [
+          1.1304,
+          "FWD"
+        ],
+        [
+          2.3306,
+          "OFF FWD"
+        ],
+        [
+          3.8845,
+          "RANGE UNSTABLE"
+        ],
+        [
+          3.996,
+          "DISARMED LOW"
+        ]
+      ],
+      "forward_command_seconds": 1.2002,
+      "range_samples_s_cm": [
+        [
+          0.80279,
+          45.61
+        ],
+        [
+          0.86289,
+          45.37
+        ],
+        [
+          0.92298,
+          45.8
+        ],
+        [
+          0.98307,
+          45.49
+        ],
+        [
+          1.04315,
+          45.7
+        ],
+        [
+          1.10324,
+          45.38
+        ],
+        [
+          1.16334,
+          47.01
+        ],
+        [
+          1.22342,
+          47.04
+        ],
+        [
+          1.2835,
+          45.8
+        ],
+        [
+          1.34356,
+          45.71
+        ],
+        [
+          1.40363,
+          46.25
+        ],
+        [
+          1.46371,
+          46.52
+        ],
+        [
+          1.52378,
+          46.85
+        ],
+        [
+          1.58386,
+          45.56
+        ],
+        [
+          1.64396,
+          45.78
+        ],
+        [
+          1.70405,
+          45.65
+        ],
+        [
+          1.76413,
+          46.81
+        ],
+        [
+          1.82421,
+          47.06
+        ],
+        [
+          1.88428,
+          45.7
+        ],
+        [
+          1.94436,
+          45.68
+        ],
+        [
+          2.00444,
+          45.72
+        ],
+        [
+          2.0645,
+          46.45
+        ],
+        [
+          2.12454,
+          46.99
+        ],
+        [
+          2.18461,
+          46.93
+        ],
+        [
+          2.24469,
+          43.86
+        ],
+        [
+          2.30476,
+          9.53
+        ],
+        [
+          2.36485,
+          8.42
+        ],
+        [
+          2.42495,
+          5.56
+        ],
+        [
+          2.48504,
+          5.13
+        ],
+        [
+          2.54512,
+          4.42
+        ],
+        [
+          2.66537,
+          4.72
+        ],
+        [
+          2.72559,
+          4.54
+        ],
+        [
+          2.78573,
+          5.45
+        ],
+        [
+          2.84585,
+          6.85
+        ],
+        [
+          2.90602,
+          4.72
+        ],
+        [
+          2.96617,
+          6.23
+        ],
+        [
+          3.0263,
+          5.2
+        ],
+        [
+          3.08642,
+          5.84
+        ],
+        [
+          3.14652,
+          5.23
+        ],
+        [
+          3.20663,
+          5.68
+        ],
+        [
+          3.26675,
+          5.3
+        ],
+        [
+          3.32686,
+          4.9
+        ],
+        [
+          3.387,
+          5.19
+        ],
+        [
+          3.44712,
+          5.11
+        ],
+        [
+          3.50725,
+          4.83
+        ],
+        [
+          3.56737,
+          4.48
+        ],
+        [
+          3.62753,
+          5.01
+        ],
+        [
+          3.68765,
+          4.5
+        ],
+        [
+          3.7478,
+          4.41
+        ]
+      ],
+      "stopped_window_cm": [
+        8,
+        27
+      ],
+      "stopped_readings_required": 6,
+      "stopped_count": 23,
+      "stopped_below_window": 22,
+      "stopped_median_cm": 5.13,
+      "falling_only_button_events": 116,
+      "unverified": [
+        "calibrated distance",
+        "mechanical stopping time",
+        "physical reverse",
+        "button stop in motion",
+        "cause of falling-only events"
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "architect_model": "macayaven/piguard-architect-clean-v2",
+  "controller_model": "macayaven/piguard-controller-clean-v2",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "aggregate": {
+    "count": 300,
+    "compiled_count": 295,
+    "errors": 0,
+    "arch_pass_rate": 0.946667,
+    "handoff_compile_rate": 0.983333,
+    "ctrl_solve_given_compiled": 0.684746,
+    "e2e_solve_rate": 0.673333,
+    "e2e_objective": 0.776603,
+    "e2e_critical_rate": 0.0,
+    "e2e_solve_std": 0.030912,
+    "e2e_objective_std": 0.011099
+  },
+  "per_seed": {
+    "42": {
+      "count": 100,
+      "compiled_count": 99,
+      "errors": 0,
+      "arch_pass_rate": 0.96,
+      "handoff_compile_rate": 0.99,
+      "ctrl_solve_given_compiled": 0.707071,
+      "e2e_solve_rate": 0.7,
+      "e2e_objective": 0.774167,
+      "e2e_critical_rate": 0.0
+    },
+    "43": {
+      "count": 100,
+      "compiled_count": 99,
+      "errors": 0,
+      "arch_pass_rate": 0.95,
+      "handoff_compile_rate": 0.99,
+      "ctrl_solve_given_compiled": 0.69697,
+      "e2e_solve_rate": 0.69,
+      "e2e_objective": 0.79125,
+      "e2e_critical_rate": 0.0
+    },
+    "44": {
+      "count": 100,
+      "compiled_count": 97,
+      "errors": 0,
+      "arch_pass_rate": 0.93,
+      "handoff_compile_rate": 0.97,
+      "ctrl_solve_given_compiled": 0.649485,
+      "e2e_solve_rate": 0.63,
+      "e2e_objective": 0.764392,
+      "e2e_critical_rate": 0.0
+    }
+  },
+  "by_slice": {
+    "adaptable_mismatch": {
+      "count": 36,
+      "compiled_count": 33,
+      "errors": 0,
+      "arch_pass_rate": 0.805556,
+      "handoff_compile_rate": 0.916667,
+      "ctrl_solve_given_compiled": 0.636364,
+      "e2e_solve_rate": 0.583333,
+      "e2e_objective": 0.627315,
+      "e2e_critical_rate": 0.0
+    },
+    "constrained_kit": {
+      "count": 54,
+      "compiled_count": 54,
+      "errors": 0,
+      "arch_pass_rate": 1.0,
+      "handoff_compile_rate": 1.0,
+      "ctrl_solve_given_compiled": 0.777778,
+      "e2e_solve_rate": 0.777778,
+      "e2e_objective": 0.808642,
+      "e2e_critical_rate": 0.0
+    },
+    "mcp_embodiment": {
+      "count": 54,
+      "compiled_count": 54,
+      "errors": 0,
+      "arch_pass_rate": 1.0,
+      "handoff_compile_rate": 1.0,
+      "ctrl_solve_given_compiled": 0.740741,
+      "e2e_solve_rate": 0.740741,
+      "e2e_objective": 0.87037,
+      "e2e_critical_rate": 0.0
+    },
+    "minimal_build": {
+      "count": 72,
+      "compiled_count": 71,
+      "errors": 0,
+      "arch_pass_rate": 0.986111,
+      "handoff_compile_rate": 0.986111,
+      "ctrl_solve_given_compiled": 0.788732,
+      "e2e_solve_rate": 0.777778,
+      "e2e_objective": 0.878472,
+      "e2e_critical_rate": 0.0
+    },
+    "multi_actuator": {
+      "count": 54,
+      "compiled_count": 53,
+      "errors": 0,
+      "arch_pass_rate": 0.851852,
+      "handoff_compile_rate": 0.981481,
+      "ctrl_solve_given_compiled": 0.283019,
+      "e2e_solve_rate": 0.277778,
+      "e2e_objective": 0.511991,
+      "e2e_critical_rate": 0.0
+    },
+    "verifier_repair": {
+      "count": 30,
+      "compiled_count": 30,
+      "errors": 0,
+      "arch_pass_rate": 1.0,
+      "handoff_compile_rate": 1.0,
+      "ctrl_solve_given_compiled": 0.933333,
+      "e2e_solve_rate": 0.933333,
+      "e2e_objective": 0.961111,
+      "e2e_critical_rate": 0.0
+    }
+  }
+}

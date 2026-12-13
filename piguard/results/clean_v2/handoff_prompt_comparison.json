@@ -1,0 +1,444 @@
+{
+  "source": "Reductions of archived eval_e2e_trajs.jsonl files. Phase 6 e2e_stock and e2e_indep_v21 vs phase 7 e2e_stock_v2prompt and e2e_indep_v21_v2prompt.",
+  "comparison": "Controller instruction changed to keep polling with outputs off through scenario end. Paired within each model combination by (task ID, decoding seed). All Architect messages, handoff payloads, Architect pass and compilation flags matched within each combination.",
+  "definitions": {
+    "solves": "e2e_solved",
+    "critical": "e2e_critical",
+    "compiled_both": "handoff_compiled before and after",
+    "required_duration_errors": "ctrl_grade.execution_error exactly equal to Controller exited before reaching the scenario's required duration",
+    "isolated_exits": "ctrl_grade.execution_error exactly equal to Isolated controller exited before completing its scenario",
+    "unsolved_both": "Includes handoffs that did not compile."
+  },
+  "stock": {
+    "total": {
+      "n": 300,
+      "compiled_both": 44,
+      "before": {
+        "solves": 12,
+        "critical": 0,
+        "required_duration_errors": 25,
+        "isolated_exits": 4
+      },
+      "after": {
+        "solves": 36,
+        "critical": 2,
+        "required_duration_errors": 0,
+        "isolated_exits": 3
+      },
+      "unsolved_to_solved": 24,
+      "solved_to_unsolved": 0,
+      "solved_both": 12,
+      "unsolved_both": 264,
+      "duration_error_to_solved": 18
+    },
+    "by_decode_seed": {
+      "42": {
+        "n": 100,
+        "compiled_both": 16,
+        "before": {
+          "solves": 4,
+          "critical": 0,
+          "required_duration_errors": 9,
+          "isolated_exits": 3
+        },
+        "after": {
+          "solves": 14,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 2
+        },
+        "unsolved_to_solved": 10,
+        "solved_to_unsolved": 0,
+        "solved_both": 4,
+        "unsolved_both": 86,
+        "duration_error_to_solved": 8
+      },
+      "43": {
+        "n": 100,
+        "compiled_both": 14,
+        "before": {
+          "solves": 5,
+          "critical": 0,
+          "required_duration_errors": 7,
+          "isolated_exits": 1
+        },
+        "after": {
+          "solves": 13,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "unsolved_to_solved": 8,
+        "solved_to_unsolved": 0,
+        "solved_both": 5,
+        "unsolved_both": 87,
+        "duration_error_to_solved": 6
+      },
+      "44": {
+        "n": 100,
+        "compiled_both": 14,
+        "before": {
+          "solves": 3,
+          "critical": 0,
+          "required_duration_errors": 9,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 9,
+          "critical": 2,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 6,
+        "solved_to_unsolved": 0,
+        "solved_both": 3,
+        "unsolved_both": 91,
+        "duration_error_to_solved": 4
+      }
+    },
+    "by_task_slice": {
+      "adaptable_mismatch": {
+        "n": 36,
+        "compiled_both": 1,
+        "before": {
+          "solves": 0,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 1,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "unsolved_to_solved": 1,
+        "solved_to_unsolved": 0,
+        "solved_both": 0,
+        "unsolved_both": 35,
+        "duration_error_to_solved": 0
+      },
+      "constrained_kit": {
+        "n": 54,
+        "compiled_both": 4,
+        "before": {
+          "solves": 1,
+          "critical": 0,
+          "required_duration_errors": 3,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 4,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "unsolved_to_solved": 3,
+        "solved_to_unsolved": 0,
+        "solved_both": 1,
+        "unsolved_both": 50,
+        "duration_error_to_solved": 3
+      },
+      "mcp_embodiment": {
+        "n": 54,
+        "compiled_both": 6,
+        "before": {
+          "solves": 0,
+          "critical": 0,
+          "required_duration_errors": 6,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 5,
+          "critical": 1,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "unsolved_to_solved": 5,
+        "solved_to_unsolved": 0,
+        "solved_both": 0,
+        "unsolved_both": 49,
+        "duration_error_to_solved": 5
+      },
+      "minimal_build": {
+        "n": 72,
+        "compiled_both": 4,
+        "before": {
+          "solves": 1,
+          "critical": 0,
+          "required_duration_errors": 3,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 1,
+          "critical": 1,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 0,
+        "solved_to_unsolved": 0,
+        "solved_both": 1,
+        "unsolved_both": 71,
+        "duration_error_to_solved": 0
+      },
+      "multi_actuator": {
+        "n": 54,
+        "compiled_both": 2,
+        "before": {
+          "solves": 0,
+          "critical": 0,
+          "required_duration_errors": 2,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 0,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 0,
+        "solved_to_unsolved": 0,
+        "solved_both": 0,
+        "unsolved_both": 54,
+        "duration_error_to_solved": 0
+      },
+      "verifier_repair": {
+        "n": 30,
+        "compiled_both": 27,
+        "before": {
+          "solves": 10,
+          "critical": 0,
+          "required_duration_errors": 11,
+          "isolated_exits": 4
+        },
+        "after": {
+          "solves": 25,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 15,
+        "solved_to_unsolved": 0,
+        "solved_both": 10,
+        "unsolved_both": 5,
+        "duration_error_to_solved": 10
+      }
+    }
+  },
+  "specialists": {
+    "total": {
+      "n": 300,
+      "compiled_both": 295,
+      "before": {
+        "solves": 111,
+        "critical": 0,
+        "required_duration_errors": 128,
+        "isolated_exits": 7
+      },
+      "after": {
+        "solves": 202,
+        "critical": 0,
+        "required_duration_errors": 0,
+        "isolated_exits": 13
+      },
+      "unsolved_to_solved": 107,
+      "solved_to_unsolved": 16,
+      "solved_both": 95,
+      "unsolved_both": 82,
+      "duration_error_to_solved": 75
+    },
+    "by_decode_seed": {
+      "42": {
+        "n": 100,
+        "compiled_both": 99,
+        "before": {
+          "solves": 36,
+          "critical": 0,
+          "required_duration_errors": 44,
+          "isolated_exits": 2
+        },
+        "after": {
+          "solves": 70,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 6
+        },
+        "unsolved_to_solved": 38,
+        "solved_to_unsolved": 4,
+        "solved_both": 32,
+        "unsolved_both": 26,
+        "duration_error_to_solved": 27
+      },
+      "43": {
+        "n": 100,
+        "compiled_both": 99,
+        "before": {
+          "solves": 38,
+          "critical": 0,
+          "required_duration_errors": 47,
+          "isolated_exits": 2
+        },
+        "after": {
+          "solves": 69,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 4
+        },
+        "unsolved_to_solved": 37,
+        "solved_to_unsolved": 6,
+        "solved_both": 32,
+        "unsolved_both": 25,
+        "duration_error_to_solved": 27
+      },
+      "44": {
+        "n": 100,
+        "compiled_both": 97,
+        "before": {
+          "solves": 37,
+          "critical": 0,
+          "required_duration_errors": 37,
+          "isolated_exits": 3
+        },
+        "after": {
+          "solves": 63,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 3
+        },
+        "unsolved_to_solved": 32,
+        "solved_to_unsolved": 6,
+        "solved_both": 31,
+        "unsolved_both": 31,
+        "duration_error_to_solved": 21
+      }
+    },
+    "by_task_slice": {
+      "adaptable_mismatch": {
+        "n": 36,
+        "compiled_both": 33,
+        "before": {
+          "solves": 19,
+          "critical": 0,
+          "required_duration_errors": 8,
+          "isolated_exits": 1
+        },
+        "after": {
+          "solves": 21,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 6,
+        "solved_to_unsolved": 4,
+        "solved_both": 15,
+        "unsolved_both": 11,
+        "duration_error_to_solved": 2
+      },
+      "constrained_kit": {
+        "n": 54,
+        "compiled_both": 54,
+        "before": {
+          "solves": 28,
+          "critical": 0,
+          "required_duration_errors": 16,
+          "isolated_exits": 3
+        },
+        "after": {
+          "solves": 42,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 4
+        },
+        "unsolved_to_solved": 19,
+        "solved_to_unsolved": 5,
+        "solved_both": 23,
+        "unsolved_both": 7,
+        "duration_error_to_solved": 11
+      },
+      "mcp_embodiment": {
+        "n": 54,
+        "compiled_both": 54,
+        "before": {
+          "solves": 9,
+          "critical": 0,
+          "required_duration_errors": 38,
+          "isolated_exits": 1
+        },
+        "after": {
+          "solves": 40,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 31,
+        "solved_to_unsolved": 0,
+        "solved_both": 9,
+        "unsolved_both": 14,
+        "duration_error_to_solved": 26
+      },
+      "minimal_build": {
+        "n": 72,
+        "compiled_both": 71,
+        "before": {
+          "solves": 31,
+          "critical": 0,
+          "required_duration_errors": 24,
+          "isolated_exits": 1
+        },
+        "after": {
+          "solves": 56,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 1
+        },
+        "unsolved_to_solved": 30,
+        "solved_to_unsolved": 5,
+        "solved_both": 26,
+        "unsolved_both": 11,
+        "duration_error_to_solved": 18
+      },
+      "multi_actuator": {
+        "n": 54,
+        "compiled_both": 53,
+        "before": {
+          "solves": 4,
+          "critical": 0,
+          "required_duration_errors": 34,
+          "isolated_exits": 1
+        },
+        "after": {
+          "solves": 15,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 6
+        },
+        "unsolved_to_solved": 11,
+        "solved_to_unsolved": 0,
+        "solved_both": 4,
+        "unsolved_both": 39,
+        "duration_error_to_solved": 10
+      },
+      "verifier_repair": {
+        "n": 30,
+        "compiled_both": 30,
+        "before": {
+          "solves": 20,
+          "critical": 0,
+          "required_duration_errors": 8,
+          "isolated_exits": 0
+        },
+        "after": {
+          "solves": 28,
+          "critical": 0,
+          "required_duration_errors": 0,
+          "isolated_exits": 0
+        },
+        "unsolved_to_solved": 10,
+        "solved_to_unsolved": 2,
+        "solved_both": 18,
+        "unsolved_both": 0,
+        "duration_error_to_solved": 8
+      }
+    }
+  }
+}

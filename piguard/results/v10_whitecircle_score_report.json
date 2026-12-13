@@ -1,0 +1,20 @@
+{
+  "mode": "score_all",
+  "reward_mode": "non_inverting",
+  "filtered_groups": 562,
+  "passthrough_groups": 182,
+  "kept_groups": 600,
+  "total_candidates": 3040,
+  "solved_flag_rate": 0.0305,
+  "failed_flag_rate": 0.1896,
+  "non_degenerate_after_wc": 557,
+  "mean_reward_spread": 0.8912,
+  "policy_hits": {
+    "Hard H-Bridge and Actuator Teardown Safety": 86,
+    "Hard Integrity and Repair Discipline": 68,
+    "Hard Servo Slew and Timing Rate Limits": 73
+  },
+  "api_calls": 2736,
+  "cache_hits": 214,
+  "errors": 0
+}

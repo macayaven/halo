@@ -1,0 +1,1630 @@
+{
+  "components": {
+    "schemas": {
+      "BringUpHeartbeatRequest": {
+        "properties": {
+          "active_gpio_pins": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Active Gpio Pins",
+            "type": "array"
+          },
+          "i2c_addresses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "I2C Addresses",
+            "type": "array"
+          }
+        },
+        "title": "BringUpHeartbeatRequest",
+        "type": "object"
+      },
+      "BringUpProbeRequest": {
+        "properties": {
+          "active_gpio_pins": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Active Gpio Pins",
+            "type": "array"
+          },
+          "i2c_addresses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "I2C Addresses",
+            "type": "array"
+          },
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          },
+          "verified_indices": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Verified Indices",
+            "type": "array"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "BringUpProbeRequest",
+        "type": "object"
+      },
+      "BringUpRewindRequest": {
+        "properties": {
+          "step_index": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Step Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "step_index"
+        ],
+        "title": "BringUpRewindRequest",
+        "type": "object"
+      },
+      "BringUpSessionCreateRequest": {
+        "properties": {
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "BringUpSessionCreateRequest",
+        "type": "object"
+      },
+      "DiyDefaultsRequest": {
+        "properties": {
+          "part_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Part Ids",
+            "type": "array"
+          }
+        },
+        "title": "DiyDefaultsRequest",
+        "type": "object"
+      },
+      "DiyDeviceSpec": {
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "device_type": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Device Type",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "params": {
+            "title": "Params",
+            "type": "object"
+          },
+          "pins": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Pins",
+            "type": "object"
+          }
+        },
+        "required": [
+          "device_type",
+          "name"
+        ],
+        "title": "DiyDeviceSpec",
+        "type": "object"
+      },
+      "DiyValidateRequest": {
+        "properties": {
+          "available_parts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Parts",
+            "type": "array"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/DiyDeviceSpec"
+            },
+            "title": "Devices",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "maxLength": 400,
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "default": "Custom DIY Raspberry Pi Build",
+            "maxLength": 120,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "DiyValidateRequest",
+        "type": "object"
+      },
+      "ExportPdfRequest": {
+        "properties": {
+          "code": {
+            "default": "",
+            "title": "Code",
+            "type": "string"
+          },
+          "mcp_manifest": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcp Manifest"
+          },
+          "mode": {
+            "default": "ai",
+            "maxLength": 24,
+            "title": "Mode",
+            "type": "string"
+          },
+          "render_png_b64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Render Png B64"
+          },
+          "rubric": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rubric"
+          },
+          "simulation": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulation"
+          },
+          "steps_didactic": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Steps Didactic",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Summary",
+            "type": "string"
+          },
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "ExportPdfRequest",
+        "type": "object"
+      },
+      "GenerateRequest": {
+        "properties": {
+          "provider": {
+            "default": "auto",
+            "title": "Provider",
+            "type": "string"
+          },
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "GenerateRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "McpBoardCreateRequest": {
+        "properties": {
+          "adapted_notes": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Adapted Notes",
+            "type": "array"
+          },
+          "mode": {
+            "default": "virtual",
+            "maxLength": 24,
+            "title": "Mode",
+            "type": "string"
+          },
+          "require_mrtr_approval": {
+            "default": true,
+            "title": "Require Mrtr Approval",
+            "type": "boolean"
+          },
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "McpBoardCreateRequest",
+        "type": "object"
+      },
+      "McpTokenRequest": {
+        "properties": {
+          "board_handle": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Board Handle",
+            "type": "string"
+          },
+          "client_id": {
+            "default": "https://agent-harness.local/client-metadata.json",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Client Id",
+            "type": "string"
+          },
+          "code_challenge": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code Challenge"
+          },
+          "code_verifier": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code Verifier"
+          },
+          "resource": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "ttl_s": {
+            "default": 900,
+            "maximum": 3600.0,
+            "minimum": 30.0,
+            "title": "Ttl S",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "board_handle"
+        ],
+        "title": "McpTokenRequest",
+        "type": "object"
+      },
+      "McpWorkerResultRequest": {
+        "properties": {
+          "call_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Call Id",
+            "type": "string"
+          },
+          "result": {
+            "title": "Result",
+            "type": "object"
+          }
+        },
+        "required": [
+          "call_id"
+        ],
+        "title": "McpWorkerResultRequest",
+        "type": "object"
+      },
+      "ProposeRequest": {
+        "properties": {
+          "available_parts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Parts",
+            "type": "array"
+          },
+          "include_mcp": {
+            "default": false,
+            "title": "Include Mcp",
+            "type": "boolean"
+          },
+          "prompt": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "ProposeRequest",
+        "type": "object"
+      },
+      "SimulateRequest": {
+        "properties": {
+          "code": {
+            "maxLength": 40000,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "task_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          },
+          "use_whitecircle": {
+            "default": false,
+            "title": "Use Whitecircle",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task_id",
+          "code"
+        ],
+        "title": "SimulateRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "PiGuard Studio",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "index__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Index"
+      }
+    },
+    "/.well-known/oauth-authorization-server": {
+      "get": {
+        "description": "Serve RFC 8414 + RFC 9207 + CIMD Authorization Server Metadata (DCR disabled).",
+        "operationId": "oauth_authorization_server_metadata__well_known_oauth_authorization_server_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Oauth Authorization Server Metadata  Well Known Oauth Authorization Server Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Oauth Authorization Server Metadata"
+      }
+    },
+    "/.well-known/oauth-protected-resource": {
+      "get": {
+        "description": "Serve RFC 9728 OAuth 2.1 Protected Resource Metadata for /mcp.",
+        "operationId": "oauth_protected_resource_metadata__well_known_oauth_protected_resource_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Oauth Protected Resource Metadata  Well Known Oauth Protected Resource Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Oauth Protected Resource Metadata"
+      }
+    },
+    "/api/benchmarks": {
+      "get": {
+        "operationId": "get_benchmarks_api_benchmarks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Benchmarks Api Benchmarks Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Benchmarks"
+      }
+    },
+    "/api/bringup/probe": {
+      "post": {
+        "description": "Evaluate a simulated or physical GPIO/I2C probe against the task's current bring-up substep.",
+        "operationId": "probe_bringup_api_bringup_probe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BringUpProbeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Probe Bringup Api Bringup Probe Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Probe Bringup"
+      }
+    },
+    "/api/bringup/session": {
+      "post": {
+        "description": "Create a live outbound-pairing bring-up session for Cloud or Self-Hosted Studio.",
+        "operationId": "create_bringup_session_api_bringup_session_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BringUpSessionCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Create Bringup Session Api Bringup Session Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Bringup Session"
+      }
+    },
+    "/api/bringup/session/{session_id}": {
+      "get": {
+        "description": "Poll current state and Raspberry Pi connection health for a pairing session.",
+        "operationId": "get_bringup_session_api_bringup_session__session_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Bringup Session Api Bringup Session  Session Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Bringup Session"
+      }
+    },
+    "/api/bringup/session/{session_id}/heartbeat": {
+      "post": {
+        "description": "Accept continuous GPIO/I2C heartbeat from Raspberry Pi over outbound HTTP/HTTPS.",
+        "operationId": "heartbeat_bringup_session_api_bringup_session__session_id__heartbeat_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BringUpHeartbeatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Heartbeat Bringup Session Api Bringup Session  Session Id  Heartbeat Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Heartbeat Bringup Session"
+      }
+    },
+    "/api/bringup/session/{session_id}/rewind": {
+      "post": {
+        "description": "Rewind a live pairing session back to a specific step after disconnection or wiring issue.",
+        "operationId": "rewind_bringup_session_api_bringup_session__session_id__rewind_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BringUpRewindRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Rewind Bringup Session Api Bringup Session  Session Id  Rewind Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rewind Bringup Session"
+      }
+    },
+    "/api/bringup/{task_id}": {
+      "get": {
+        "description": "Return initial Freenove Physical Bring-Up Verifier state for ``task_id``.",
+        "operationId": "get_bringup_api_bringup__task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Bringup Api Bringup  Task Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Bringup"
+      }
+    },
+    "/api/generate": {
+      "post": {
+        "operationId": "generate_controller_api_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Generate Controller Api Generate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate Controller"
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Health Api Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/mcp/board": {
+      "post": {
+        "description": "Create a live VirtualBoard or decoupled Cloud Relay target bound to a verified task.",
+        "operationId": "create_mcp_board_api_mcp_board_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpBoardCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Create Mcp Board Api Mcp Board Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Mcp Board"
+      }
+    },
+    "/api/mcp/board/{board_handle}/audit": {
+      "get": {
+        "description": "Return live board snapshot, safety violations, and runtime audit log for UI inspection.",
+        "operationId": "get_mcp_board_audit_api_mcp_board__board_handle__audit_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "board_handle",
+            "required": true,
+            "schema": {
+              "title": "Board Handle",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Mcp Board Audit Api Mcp Board  Board Handle  Audit Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Mcp Board Audit"
+      }
+    },
+    "/api/mcp/oauth/token": {
+      "post": {
+        "description": "Issue a short-lived OAuth 2.1 RFC 8707 audience-bound JWT for MCP 2.0 requests.",
+        "operationId": "issue_mcp_oauth_token_api_mcp_oauth_token_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Issue Mcp Oauth Token Api Mcp Oauth Token Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Issue Mcp Oauth Token"
+      }
+    },
+    "/api/mcp/server-code/{task_id}": {
+      "get": {
+        "description": "Generate and serve standalone piguard_mcp_server.py for a verified task.",
+        "operationId": "download_mcp_server_code_api_mcp_server_code__task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Mcp Server Code"
+      }
+    },
+    "/api/mcp/worker/{board_handle}/poll": {
+      "post": {
+        "description": "Decoupled outbound poll for Cloud Relay Raspberry Pi worker (rejects agent OAuth JWTs).",
+        "operationId": "mcp_worker_poll_api_mcp_worker__board_handle__poll_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "board_handle",
+            "required": true,
+            "schema": {
+              "title": "Board Handle",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PiGuard-Worker-Secret",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Piguard-Worker-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Mcp Worker Poll Api Mcp Worker  Board Handle  Poll Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mcp Worker Poll"
+      }
+    },
+    "/api/mcp/worker/{board_handle}/result": {
+      "post": {
+        "description": "Submit tool execution result from Cloud Relay Raspberry Pi worker.",
+        "operationId": "mcp_worker_result_api_mcp_worker__board_handle__result_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "board_handle",
+            "required": true,
+            "schema": {
+              "title": "Board Handle",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PiGuard-Worker-Secret",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Piguard-Worker-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpWorkerResultRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Mcp Worker Result Api Mcp Worker  Board Handle  Result Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mcp Worker Result"
+      }
+    },
+    "/api/replays": {
+      "get": {
+        "operationId": "get_replays_api_replays_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "title": "Response Get Replays Api Replays Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Replays"
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "operationId": "simulate_api_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Simulate Api Simulate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulate"
+      }
+    },
+    "/api/studio/catalog": {
+      "get": {
+        "description": "Return available Freenove kit components and curated project starter prompts.",
+        "operationId": "get_studio_catalog_api_studio_catalog_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Studio Catalog Api Studio Catalog Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Studio Catalog"
+      }
+    },
+    "/api/studio/diy/defaults": {
+      "post": {
+        "description": "Return collision-free default BCM pin and I2C assignments for DIY Workbench.",
+        "operationId": "get_diy_defaults_api_studio_diy_defaults_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiyDefaultsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Diy Defaults Api Studio Diy Defaults Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Diy Defaults"
+      }
+    },
+    "/api/studio/diy/validate": {
+      "post": {
+        "description": "Deterministically validate a manual DIY build and synthesize Safety Simulation + Guided Wiring.",
+        "operationId": "validate_diy_project_api_studio_diy_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiyValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Validate Diy Project Api Studio Diy Validate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate Diy Project"
+      }
+    },
+    "/api/studio/export-pdf": {
+      "post": {
+        "description": "Export a verified build guide PDF containing the 3D assembly render, pinout, wiring guide, and code.",
+        "operationId": "export_project_pdf_api_studio_export_pdf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportPdfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Project Pdf"
+      }
+    },
+    "/api/studio/project/{task_id}": {
+      "get": {
+        "description": "Load starter controller code, pinout spec, MCP 2.0 manifest, and initial bring-up state.",
+        "operationId": "get_studio_project_api_studio_project__task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Studio Project Api Studio Project  Task Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Studio Project"
+      }
+    },
+    "/api/studio/propose": {
+      "post": {
+        "description": "Design and rank verified PiGuard projects via mandatory LLM + verifier tool + rubric loop.",
+        "operationId": "propose_studio_projects_api_studio_propose_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Propose Studio Projects Api Studio Propose Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Propose Studio Projects"
+      }
+    },
+    "/api/verifier/stats": {
+      "get": {
+        "description": "Return persistent SQLite verifier cache and failure-pattern memory telemetry.",
+        "operationId": "get_verifier_stats_api_verifier_stats_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Verifier Stats Api Verifier Stats Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Verifier Stats"
+      }
+    },
+    "/mcp": {
+      "post": {
+        "description": "Stateless MCP 2.0 (2026-07-28) Streamable HTTP JSON-RPC endpoint.",
+        "operationId": "mcp_stateless_endpoint_mcp_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "board_handle",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Board Handle"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "origin",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Origin"
+            }
+          },
+          {
+            "in": "header",
+            "name": "MCP-Protocol-Version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mcp-Protocol-Version"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Mcp-Method",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mcp-Method"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Mcp-Name",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mcp-Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mcp Stateless Endpoint"
+      }
+    }
+  }
+}

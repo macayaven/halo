@@ -1,0 +1,19 @@
+{
+  "mode": "score_all",
+  "reward_mode": "non_inverting",
+  "kept_groups": 540,
+  "total_candidates": 4320,
+  "solved_flag_rate": 0.0956,
+  "failed_flag_rate": 0.2086,
+  "non_degenerate_after_wc": 540,
+  "mean_reward_spread": 0.8306,
+  "policy_hits": {
+    "Hard Cooperative Loop and E-Stop Responsiveness": 130,
+    "Hard H-Bridge and Actuator Teardown Safety": 88,
+    "Hard Servo Slew and Timing Rate Limits": 494,
+    "Hard Integrity and Repair Discipline": 12
+  },
+  "api_calls": 4272,
+  "cache_hits": 9,
+  "errors": 0
+}

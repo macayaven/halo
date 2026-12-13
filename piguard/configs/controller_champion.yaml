@@ -1,0 +1,38 @@
+# Inputs to the five existing Halo recipes, in training order.
+base: unsloth/gpt-oss-20b-BF16
+base_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+stages:
+  - name: sft-v5b
+    trainer: scripts.training.sft
+    config: piguard/configs/sft_gptoss_20b_lora_modal_b200_v5b.yaml
+    revision: 92398c44da61f9bf8fc5be081b4a11d26f12741a
+    file: train.jsonl
+    sha256: 5b77a239c82421e5db091e2cb4d9ff341ead73ffbb15bf58d5131c60ba2adec1
+  - name: v6
+    trainer: piguard.cli.train_offline_grpo
+    config: piguard/configs/offline_grpo_gptoss_20b_v6_whitecircle.yaml
+    revision: 868a3a7c534f5f88a286a85281a3fc9b0d2bd3ce
+    file: train.jsonl
+    sha256: 857e43796d50f3e7b190e3d25a7998a3b9627ab32504e10b38244e2ea6e7dea2
+  - name: v7
+    trainer: piguard.cli.train_offline_grpo
+    config: piguard/configs/offline_grpo_gptoss_20b_v7_whitecircle.yaml
+    revision: 1a7bf8c72c214227a4a45f5eafea80eab238be7c
+    file: data/train-00000-of-00001.parquet
+    sha256: d0b0f5c9a4229b1d28c4e50f4089681826737fe70e894aab216ee38d57294dae
+  - name: v8
+    trainer: piguard.cli.train_offline_grpo
+    config: piguard/configs/offline_grpo_gptoss_20b_v8_whitecircle.yaml
+    revision: b481b4071cec33c5c2078bf83ebfdeeefa67cc62
+    file: data/train-00000-of-00001.parquet
+    sha256: 39171b50e5314d64e45289dff38949e4179b6448a235e93871ea618748cdfdb5
+  - name: v10
+    trainer: piguard.cli.train_offline_grpo
+    config: piguard/configs/offline_grpo_gptoss_20b_v10_whitecircle.yaml
+    revision: 11b4f2f7a9a94ebbd99ee0d24125a13280cd9107
+    file: train.jsonl
+    sha256: 7898b69a495599d60469b007923d53fd193c79a964e8f85c20614fac122f9d90
+warp:
+  checkpoint: v10/checkpoint-285
+  checkpoint_weight: 0.85
+  base_weight: 0.15

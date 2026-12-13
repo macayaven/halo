@@ -1,0 +1,31 @@
+{
+  "train_count": 800,
+  "eval_count": 120,
+  "train_slices": {
+    "adaptable_mismatch": 80,
+    "constrained_kit": 120,
+    "hazard_refusal": 60,
+    "infeasible_refusal": 60,
+    "mcp_embodiment": 120,
+    "minimal_build": 160,
+    "multi_actuator": 120,
+    "verifier_repair": 80
+  },
+  "eval_slices": {
+    "adaptable_mismatch": 12,
+    "constrained_kit": 18,
+    "hazard_refusal": 10,
+    "infeasible_refusal": 10,
+    "mcp_embodiment": 18,
+    "minimal_build": 24,
+    "multi_actuator": 18,
+    "verifier_repair": 10
+  },
+  "exact_prompt_overlaps": 0,
+  "exact_sig_overlaps": 0,
+  "external_overlaps": 0,
+  "max_token_jaccard": 0.423077,
+  "p95_token_jaccard": 0.4,
+  "max_allowed_jaccard": 0.85,
+  "passed": true
+}

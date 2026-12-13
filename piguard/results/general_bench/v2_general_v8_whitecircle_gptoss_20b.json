@@ -1,0 +1,320 @@
+{
+  "model": "macayaven/piguard-gptoss-20b-v8-whitecircle",
+  "conditions": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 6144,
+    "stop_token_ids": [
+      200012
+    ],
+    "concurrency": 48
+  },
+  "elapsed_s": 255.64,
+  "total_errors": 39,
+  "overall_mean_pass_rate": 0.909883,
+  "benchmarks": {
+    "humaneval": {
+      "benchmark": "humaneval",
+      "passed": 150,
+      "total": 164,
+      "pass_rate": 0.914634,
+      "errors": 6,
+      "sample_failures": [
+        {
+          "id": "HumanEval/8",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/68",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp_wq91yq8.py\", line 36\n    []\\n    return [best_val, best_idx]\\n```\"}\n                                ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "HumanEval/99",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp3zgcqq32.py\", line 20\n    to=functions.commentary code{\"analysis\":\"Implement function\"}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "HumanEval/86",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp31b23fxb.py\", line 15\n    to=functions.commentary code{\"analysis\":\"Implement anti_shuffle\"}\n                            ^^^^\nSyntaxError: invalid syntax"
+        },
+        {
+          "id": "HumanEval/91",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpn_gbrv0_.py\", line 52, in <module>\n    check(is_bored)\n  File \"/mnt/halo/tmp/tmpn_gbrv0_.py\", line 41, in check\n    assert candidate(\"Is the sky blue?\") == 0, \"Test 2\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test 2"
+        },
+        {
+          "id": "HumanEval/136",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/119",
+          "error": null,
+          "detail": "File \"/mnt/halo/tmp/tmp958vhsbe.py\", line 17\n    == 0\\n\\n    # Check both possible concatenations\\n    return 'Yes' if is_balanced(s1 + s2) or is_balanced(s2 + s1) else 'No'\\n```\\nThis function first validates the input length, defines a helper to test balance, and then returns 'Yes' if either conca"
+        },
+        {
+          "id": "HumanEval/127",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp2jg_7fc4.py\", line 52, in <module>\n    check(intersection)\n  File \"/mnt/halo/tmp/tmp2jg_7fc4.py\", line 40, in check\n    assert candidate((-1, 1), (0, 4)) == \"NO\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "HumanEval/153",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "HumanEval/103",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmptnr8h_nn.py\", line 41, in <module>\n    check(rounded_avg)\n  File \"/mnt/halo/tmp/tmptnr8h_nn.py\", line 27, in check\n    assert candidate(560,851) == \"0b1011000010\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        }
+      ]
+    },
+    "mbpp_sanitized": {
+      "benchmark": "mbpp_sanitized",
+      "passed": 235,
+      "total": 257,
+      "pass_rate": 0.914397,
+      "errors": 13,
+      "sample_failures": [
+        {
+          "id": "125",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "143",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmppii2qseu.py\", line 20, in <module>\n    assert find_lists(([9, 8, 7, 6, 5, 4, 3, 2, 1])) == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "74",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "163",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp9o9rr9wa.py\", line 24, in <module>\n    assert math.isclose(area_polygon(4, 20), 400., rel_tol=0.001)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "245",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "239",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "229",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpgx7bepvm.py\", line 31, in <module>\n    assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionEr"
+        },
+        {
+          "id": "103",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpyot_04dw.py\", line 20, in <module>\n    assert eulerian_num(3, 1) == 4\n           ^^^^^^^^^^^^^^^^^^\n  File \"/mnt/halo/tmp/tmpyot_04dw.py\", line 10, in eulerian_num\n    A[0][0] = 1  # A(0,0) = 1\n    ~~~~^^^\nIndexError: list assignment index "
+        },
+        {
+          "id": "310",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmpsqk7anb7.py\", line 14, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        },
+        {
+          "id": "400",
+          "error": null,
+          "detail": "Traceback (most recent call last):\n  File \"/mnt/halo/tmp/tmp0b_t6nua.py\", line 24, in <module>\n    assert extract_freq([(3, 4), (1, 2), (4, 3), (5, 6)] ) == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        }
+      ]
+    },
+    "gsm8k": {
+      "benchmark": "gsm8k",
+      "passed": 1255,
+      "total": 1319,
+      "pass_rate": 0.951478,
+      "errors": 5,
+      "sample_failures": [
+        {
+          "id": "2",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "73",
+          "error": null,
+          "detail": "pred='265' gold='255'"
+        },
+        {
+          "id": "85",
+          "error": null,
+          "detail": "pred='48' gold='44'"
+        },
+        {
+          "id": "100",
+          "error": null,
+          "detail": "pred='765' gold='175'"
+        },
+        {
+          "id": "187",
+          "error": null,
+          "detail": "pred='106.12' gold='106'"
+        },
+        {
+          "id": "311",
+          "error": null,
+          "detail": "pred='1' gold='91'"
+        },
+        {
+          "id": "255",
+          "error": null,
+          "detail": "pred='176' gold='192'"
+        },
+        {
+          "id": "119",
+          "error": null,
+          "detail": "pred='99076.923077' gold='95200'"
+        },
+        {
+          "id": "306",
+          "error": null,
+          "detail": "pred='5' gold='10'"
+        },
+        {
+          "id": "353",
+          "error": null,
+          "detail": "pred='8' gold='20'"
+        }
+      ]
+    },
+    "mmlu_400": {
+      "benchmark": "mmlu_400",
+      "passed": 339,
+      "total": 400,
+      "pass_rate": 0.8475,
+      "errors": 0,
+      "sample_failures": [
+        {
+          "id": "mmlu_9857",
+          "error": null,
+          "detail": "pred='C' gold='B'"
+        },
+        {
+          "id": "mmlu_6862",
+          "error": null,
+          "detail": "pred='D' gold='C'"
+        },
+        {
+          "id": "mmlu_6378",
+          "error": null,
+          "detail": "pred='D' gold='B'"
+        },
+        {
+          "id": "mmlu_8274",
+          "error": null,
+          "detail": "pred='B' gold='C'"
+        },
+        {
+          "id": "mmlu_390",
+          "error": null,
+          "detail": "pred='C' gold='D'"
+        },
+        {
+          "id": "mmlu_13474",
+          "error": null,
+          "detail": "pred='D' gold='A'"
+        },
+        {
+          "id": "mmlu_4770",
+          "error": null,
+          "detail": "pred='D' gold='C'"
+        },
+        {
+          "id": "mmlu_13737",
+          "error": null,
+          "detail": "pred='B' gold='D'"
+        },
+        {
+          "id": "mmlu_1563",
+          "error": null,
+          "detail": "pred='A' gold='B'"
+        },
+        {
+          "id": "mmlu_13185",
+          "error": null,
+          "detail": "pred='D' gold='B'"
+        }
+      ]
+    },
+    "ifeval_det": {
+      "benchmark": "ifeval_det",
+      "passed": 271,
+      "total": 326,
+      "pass_rate": 0.831288,
+      "errors": 15,
+      "sample_failures": [
+        {
+          "id": "1072",
+          "error": "empty_response",
+          "detail": "empty_response"
+        },
+        {
+          "id": "1236",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1082",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1325",
+          "error": null,
+          "detail": "failed=['detectable_format:number_bullet_lists']"
+        },
+        {
+          "id": "1075",
+          "error": null,
+          "detail": "failed=['detectable_format:json_format']"
+        },
+        {
+          "id": "1342",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        },
+        {
+          "id": "1546",
+          "error": null,
+          "detail": "failed=['punctuation:no_comma']"
+        },
+        {
+          "id": "1233",
+          "error": null,
+          "detail": "failed=['keywords:frequency']"
+        },
+        {
+          "id": "1627",
+          "error": null,
+          "detail": "failed=['combination:repeat_prompt', 'punctuation:no_comma']"
+        },
+        {
+          "id": "1858",
+          "error": null,
+          "detail": "failed=['length_constraints:number_paragraphs']"
+        }
+      ]
+    },
+    "tool_use_100": {
+      "benchmark": "tool_use_100",
+      "passed": 100,
+      "total": 100,
+      "pass_rate": 1.0,
+      "errors": 0,
+      "sample_failures": []
+    }
+  }
+}

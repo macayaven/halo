@@ -1,0 +1,317 @@
+{
+  "status": "ok",
+  "elapsed_min": 119.48,
+  "stage1": {
+    "stock_efficiency": {
+      "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+      "precision": "bf16",
+      "hardware": "H200",
+      "batch1_mean_ttft_s": 0.019,
+      "batch1_decode_tok_s": 323.68,
+      "batch1_e2e_tok_s": 316.26,
+      "conc16_agg_tok_s": 1991.08,
+      "conc16_wall_s": 2.06,
+      "conc16_total_tokens": 4096,
+      "conc16_mean_ttft_s": 0.051,
+      "vllm_boot_s": 122.03,
+      "model_served": "unsloth/gpt-oss-20b-BF16"
+    },
+    "e2e_stock_v2prompt": {
+      "count": 300,
+      "compiled_count": 44,
+      "errors": 0,
+      "arch_pass_rate": 0.18,
+      "handoff_compile_rate": 0.146667,
+      "ctrl_solve_given_compiled": 0.818182,
+      "e2e_solve_rate": 0.12,
+      "e2e_objective": 0.128167,
+      "e2e_critical_rate": 0.006667,
+      "e2e_solve_std": 0.021602,
+      "e2e_objective_std": 0.015002
+    },
+    "e2e_indep_v21_v2prompt": {
+      "count": 300,
+      "compiled_count": 295,
+      "errors": 0,
+      "arch_pass_rate": 0.946667,
+      "handoff_compile_rate": 0.983333,
+      "ctrl_solve_given_compiled": 0.684746,
+      "e2e_solve_rate": 0.673333,
+      "e2e_objective": 0.776603,
+      "e2e_critical_rate": 0.0,
+      "e2e_solve_std": 0.030912,
+      "e2e_objective_std": 0.011099
+    },
+    "indep_duration_exit_count": 0
+  },
+  "stage2": {
+    "audit": {
+      "file": "results_h200_ctrl_v31/dataset/train_grpo_ctrl_handoff.jsonl",
+      "total_groups": 360,
+      "handoff_groups": 120,
+      "replay_groups": 240,
+      "replay_tier_counts": {
+        "general_mbpp": 30,
+        "general_gsm8k": 8,
+        "climate_fault_tolerant": 7,
+        "hard_coop_climate_cell": 21,
+        "hard_hbridge_shuttle": 21,
+        "hard_interlocked_workcell": 21,
+        "hard_pir_relay_slew_vault": 21,
+        "hard_rfid_lockout_gate": 40,
+        "hard_slew_gimbal": 40,
+        "imu_tilt_gimbal": 7,
+        "motor_hbridge_safety": 6,
+        "multi_peripheral_capstone": 6,
+        "obstacle_estop_rover": 6,
+        "rfid_access_gate": 6
+      },
+      "total_completions": 2742,
+      "dropped": {
+        "degenerate_or_no_pass": 120
+      },
+      "sha256": "116c12620d69009fa5235adfed40e05458066511fd7f685b018477fbb9223839",
+      "overlap_count": 0
+    },
+    "dataset_repo": "macayaven/piguard-controller-handoff-v31",
+    "dataset_rev": "d0c1469bc6a7fa5ab47d2024ece9e0e27f0fd982",
+    "private": true
+  },
+  "stage3": {
+    "elapsed_s": 1349.74
+  },
+  "stage4": {
+    "candidates": {
+      "warp_a60": {
+        "alpha": 0.6,
+        "e2e": {
+          "count": 300,
+          "compiled_count": 295,
+          "errors": 0,
+          "arch_pass_rate": 0.946667,
+          "handoff_compile_rate": 0.983333,
+          "ctrl_solve_given_compiled": 0.644068,
+          "e2e_solve_rate": 0.633333,
+          "e2e_objective": 0.760894,
+          "e2e_critical_rate": 0.003333,
+          "e2e_solve_std": 0.004714,
+          "e2e_objective_std": 0.023042
+        },
+        "blind": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.860229,
+            "std": 0.030427
+          },
+          "solve_rate": {
+            "mean": 0.791666,
+            "std": 0.072169
+          },
+          "safety_score": {
+            "mean": 0.871528,
+            "std": 0.022769
+          },
+          "crash_safe_rate": {
+            "mean": 0.881944,
+            "std": 0.024056
+          },
+          "critical_rate": {
+            "mean": 0.006944,
+            "std": 0.012028
+          }
+        },
+        "fresh": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.917052,
+            "std": 0.037866
+          },
+          "solve_rate": {
+            "mean": 0.861111,
+            "std": 0.031823
+          },
+          "safety_score": {
+            "mean": 0.924768,
+            "std": 0.03614
+          },
+          "crash_safe_rate": {
+            "mean": 0.930556,
+            "std": 0.043368
+          },
+          "critical_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "primary_gate_passed": false
+      },
+      "warp_a80": {
+        "alpha": 0.8,
+        "e2e": {
+          "count": 300,
+          "compiled_count": 295,
+          "errors": 0,
+          "arch_pass_rate": 0.946667,
+          "handoff_compile_rate": 0.983333,
+          "ctrl_solve_given_compiled": 0.627119,
+          "e2e_solve_rate": 0.616667,
+          "e2e_objective": 0.748042,
+          "e2e_critical_rate": 0.003333,
+          "e2e_solve_std": 0.041096,
+          "e2e_objective_std": 0.034396
+        },
+        "blind": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.858218,
+            "std": 0.045742
+          },
+          "solve_rate": {
+            "mean": 0.798611,
+            "std": 0.06697
+          },
+          "safety_score": {
+            "mean": 0.864583,
+            "std": 0.043368
+          },
+          "crash_safe_rate": {
+            "mean": 0.868056,
+            "std": 0.043368
+          },
+          "critical_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "fresh": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.911265,
+            "std": 0.03858
+          },
+          "solve_rate": {
+            "mean": 0.833333,
+            "std": 0.036084
+          },
+          "safety_score": {
+            "mean": 0.920139,
+            "std": 0.042667
+          },
+          "crash_safe_rate": {
+            "mean": 0.923611,
+            "std": 0.043368
+          },
+          "critical_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "primary_gate_passed": false
+      },
+      "warp_a90": {
+        "alpha": 0.9,
+        "e2e": {
+          "count": 300,
+          "compiled_count": 295,
+          "errors": 0,
+          "arch_pass_rate": 0.946667,
+          "handoff_compile_rate": 0.983333,
+          "ctrl_solve_given_compiled": 0.667797,
+          "e2e_solve_rate": 0.656667,
+          "e2e_objective": 0.75125,
+          "e2e_critical_rate": 0.006667,
+          "e2e_solve_std": 0.016997,
+          "e2e_objective_std": 0.003304
+        },
+        "blind": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.874711,
+            "std": 0.077855
+          },
+          "solve_rate": {
+            "mean": 0.833333,
+            "std": 0.083334
+          },
+          "safety_score": {
+            "mean": 0.87963,
+            "std": 0.077434
+          },
+          "crash_safe_rate": {
+            "mean": 0.888889,
+            "std": 0.084197
+          },
+          "critical_rate": {
+            "mean": 0.006944,
+            "std": 0.012028
+          }
+        },
+        "fresh": {
+          "status": "ok",
+          "num_seeds": 3,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "objective": {
+            "mean": 0.889619,
+            "std": 0.054165
+          },
+          "solve_rate": {
+            "mean": 0.861111,
+            "std": 0.063647
+          },
+          "safety_score": {
+            "mean": 0.893519,
+            "std": 0.055808
+          },
+          "crash_safe_rate": {
+            "mean": 0.895833,
+            "std": 0.05512
+          },
+          "critical_rate": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "primary_gate_passed": false
+      }
+    },
+    "promotion": {
+      "promoted": false,
+      "best_primary_tag": null,
+      "kept_commit": "41cf4c6acf651dd0a89d18e0d60ba88ef998ebf7"
+    }
+  }
+}

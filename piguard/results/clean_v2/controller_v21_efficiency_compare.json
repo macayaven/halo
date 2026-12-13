@@ -1,0 +1,46 @@
+{
+  "schema": "piguard-efficiency-paired-receipt-v1",
+  "conditions_comparable": true,
+  "baseline": {
+    "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+    "precision": "bf16",
+    "hardware": "H200",
+    "batch1_mean_ttft_s": 0.019,
+    "batch1_decode_tok_s": 323.68,
+    "batch1_e2e_tok_s": 316.26,
+    "conc16_agg_tok_s": 1991.08,
+    "conc16_wall_s": 2.06,
+    "conc16_total_tokens": 4096,
+    "conc16_mean_ttft_s": 0.051,
+    "vllm_boot_s": 122.03,
+    "model_served": "unsloth/gpt-oss-20b-BF16"
+  },
+  "candidate": {
+    "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+    "precision": "bf16",
+    "hardware": "H200",
+    "batch1_mean_ttft_s": 0.018,
+    "batch1_decode_tok_s": 323.34,
+    "batch1_e2e_tok_s": 316.01,
+    "conc16_agg_tok_s": 2004.95,
+    "conc16_wall_s": 2.04,
+    "conc16_total_tokens": 4096,
+    "conc16_mean_ttft_s": 0.047,
+    "vllm_boot_s": 242.05,
+    "model_served": "macayaven/piguard-controller-clean-v2"
+  },
+  "architect_candidate": {
+    "serving_engine": "vllm-0.32.0-triton-moe-prefix-cache-mns24",
+    "precision": "bf16",
+    "hardware": "H200",
+    "batch1_mean_ttft_s": 0.019,
+    "batch1_decode_tok_s": 323.18,
+    "batch1_e2e_tok_s": 315.64,
+    "conc16_agg_tok_s": 2124.4,
+    "conc16_wall_s": 1.93,
+    "conc16_total_tokens": 4096,
+    "conc16_mean_ttft_s": 0.05,
+    "vllm_boot_s": 94.03,
+    "model_served": "macayaven/piguard-architect-clean-v2"
+  }
+}

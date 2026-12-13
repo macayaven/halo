@@ -1,0 +1,4 @@
+__pycache__/
+data/visitor_authority.sqlite*
+data/verifier_memory.sqlite*
+results/**/checkpoints/

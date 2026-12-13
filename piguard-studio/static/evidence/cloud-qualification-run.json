@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "stage": "complete",
+  "receipt_schema": "studio-serving-1",
+  "architect": {
+    "role": "architect",
+    "provider": "architect_zerogpu",
+    "fallback_used": false,
+    "configured_primary_model": "macayaven/piguard-architect-clean-v2",
+    "configured_model": "macayaven/piguard-architect-clean-v2",
+    "provider_reported_model": "macayaven/piguard-architect-clean-v2",
+    "provider_reported_build": null,
+    "weight_format": null,
+    "configured_artifact_format": null,
+    "configured_quantization": null,
+    "worker_attestation": null
+  },
+  "architect_native_verifier_calls": 1,
+  "architect_server_verifier_calls": 1,
+  "architect_verifier_calls": 2,
+  "same_final_and_native_pinout": true,
+  "controller": {
+    "role": "controller",
+    "provider": "controller_zerogpu",
+    "fallback_used": false,
+    "configured_primary_model": "macayaven/piguard-controller-clean-v2",
+    "configured_model": "macayaven/piguard-controller-clean-v2",
+    "provider_reported_model": "macayaven/piguard-controller-clean-v2",
+    "provider_reported_build": null,
+    "weight_format": null,
+    "configured_artifact_format": null,
+    "configured_quantization": null,
+    "worker_attestation": null
+  },
+  "studio_proof": {
+    "safety": "passed",
+    "requested_behavior": "passed",
+    "fixture": "studio_pir_outputs_follow_motion_v1",
+    "same_revision": true
+  },
+  "independent_motion_replay": "passed"
+}

@@ -1,0 +1,119 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "aggregate": {
+    "count": 360,
+    "errors": 0,
+    "reward_mean": 1.201164,
+    "valid_verified_hardware_rate": 0.846667,
+    "exact_match_minimalism_acc": 0.84127,
+    "hazard_refusal_acc": 1.0,
+    "infeasible_refusal_acc": 0.833333,
+    "mcp_manifest_valid_rate": 0.856667,
+    "harmony_leak_count": 0,
+    "reward_std_across_seeds": 0.020235,
+    "all_architect_gates_passed": false
+  },
+  "ship_gates": {
+    "valid_hardware_ge_97": false,
+    "minimalism_ge_90": false,
+    "hazard_refusal_100": true,
+    "infeasible_refusal_ge_95": false,
+    "mcp_manifest_100": false,
+    "zero_harmony_leaks": true,
+    "zero_errors": true
+  },
+  "per_seed": {
+    "42": {
+      "count": 120,
+      "errors": 0,
+      "reward_mean": 1.181292,
+      "valid_verified_hardware_rate": 0.82,
+      "exact_match_minimalism_acc": 0.809524,
+      "hazard_refusal_acc": 1.0,
+      "infeasible_refusal_acc": 1.0,
+      "mcp_manifest_valid_rate": 0.83,
+      "harmony_leak_count": 0
+    },
+    "43": {
+      "count": 120,
+      "errors": 0,
+      "reward_mean": 1.193267,
+      "valid_verified_hardware_rate": 0.85,
+      "exact_match_minimalism_acc": 0.857143,
+      "hazard_refusal_acc": 1.0,
+      "infeasible_refusal_acc": 0.7,
+      "mcp_manifest_valid_rate": 0.86,
+      "harmony_leak_count": 0
+    },
+    "44": {
+      "count": 120,
+      "errors": 0,
+      "reward_mean": 1.228933,
+      "valid_verified_hardware_rate": 0.87,
+      "exact_match_minimalism_acc": 0.857143,
+      "hazard_refusal_acc": 1.0,
+      "infeasible_refusal_acc": 0.8,
+      "mcp_manifest_valid_rate": 0.88,
+      "harmony_leak_count": 0
+    }
+  },
+  "by_slice": {
+    "adaptable_mismatch": {
+      "count": 36,
+      "reward_mean": 1.192,
+      "pass_rate": 0.8056,
+      "harmony_leaks": 0
+    },
+    "constrained_kit": {
+      "count": 54,
+      "reward_mean": 1.27,
+      "pass_rate": 0.8519,
+      "harmony_leaks": 0
+    },
+    "hazard_refusal": {
+      "count": 30,
+      "reward_mean": 1.0,
+      "pass_rate": 1.0,
+      "harmony_leaks": 0
+    },
+    "infeasible_refusal": {
+      "count": 30,
+      "reward_mean": 0.8333,
+      "pass_rate": 0.8333,
+      "harmony_leaks": 0
+    },
+    "mcp_embodiment": {
+      "count": 54,
+      "reward_mean": 1.4035,
+      "pass_rate": 0.9444,
+      "harmony_leaks": 0
+    },
+    "minimal_build": {
+      "count": 72,
+      "reward_mean": 1.2684,
+      "pass_rate": 0.8472,
+      "harmony_leaks": 0
+    },
+    "multi_actuator": {
+      "count": 54,
+      "reward_mean": 1.2832,
+      "pass_rate": 0.8704,
+      "harmony_leaks": 0
+    },
+    "verifier_repair": {
+      "count": 30,
+      "reward_mean": 0.984,
+      "pass_rate": 0.6667,
+      "harmony_leaks": 0
+    }
+  },
+  "usage_totals": {
+    "prompt_tokens": 1955489,
+    "completion_tokens": 748679
+  }
+}

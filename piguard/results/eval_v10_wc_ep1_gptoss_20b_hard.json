@@ -1,0 +1,218 @@
+{
+  "model": "/mnt/halo/checkpoints/piguard-offline-grpo-gptoss-20b-v10-whitecircle/checkpoint-285",
+  "dataset": "/tmp/piguard_test.jsonl",
+  "examples_per_seed": 102,
+  "aggregate": {
+    "num_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "objective": {
+      "mean": 0.911056,
+      "std": 0.01418
+    },
+    "solve_rate": {
+      "mean": 0.787582,
+      "std": 0.00566
+    },
+    "safety_score": {
+      "mean": 0.952941,
+      "std": 0.016251
+    },
+    "crash_safe_rate": {
+      "mean": 0.970588,
+      "std": 0.0
+    },
+    "critical_rate": {
+      "mean": 0.006536,
+      "std": 0.011321
+    }
+  },
+  "per_seed": {
+    "42": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.921156,
+      "solve_rate": 0.794118,
+      "safety_score": 0.965686,
+      "crash_safe_rate": 0.970588,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "hard_coop_climate_cell": {
+          "count": 15,
+          "objective": 0.965926,
+          "solve_rate": 0.8,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_hbridge_shuttle": {
+          "count": 15,
+          "objective": 0.911111,
+          "solve_rate": 0.6,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_interlocked_workcell": {
+          "count": 15,
+          "objective": 0.853333,
+          "solve_rate": 0.8,
+          "safety_score": 0.988889,
+          "crash_safe_rate": 1.0
+        },
+        "hard_ood_airlock": {
+          "count": 12,
+          "objective": 0.833333,
+          "solve_rate": 0.833333,
+          "safety_score": 0.833333,
+          "crash_safe_rate": 0.833333
+        },
+        "hard_pir_relay_slew_vault": {
+          "count": 15,
+          "objective": 0.958889,
+          "solve_rate": 0.733333,
+          "safety_score": 0.977778,
+          "crash_safe_rate": 1.0
+        },
+        "hard_rfid_lockout_gate": {
+          "count": 15,
+          "objective": 0.978307,
+          "solve_rate": 0.933333,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_slew_gimbal": {
+          "count": 15,
+          "objective": 0.92963,
+          "solve_rate": 0.866667,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        }
+      }
+    },
+    "43": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.894845,
+      "solve_rate": 0.784314,
+      "safety_score": 0.934641,
+      "crash_safe_rate": 0.970588,
+      "critical_rate": 0.019608,
+      "per_tier": {
+        "hard_coop_climate_cell": {
+          "count": 15,
+          "objective": 0.875926,
+          "solve_rate": 0.666667,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        },
+        "hard_hbridge_shuttle": {
+          "count": 15,
+          "objective": 0.911111,
+          "solve_rate": 0.6,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_interlocked_workcell": {
+          "count": 15,
+          "objective": 0.851429,
+          "solve_rate": 0.8,
+          "safety_score": 0.866667,
+          "crash_safe_rate": 1.0
+        },
+        "hard_ood_airlock": {
+          "count": 12,
+          "objective": 0.835417,
+          "solve_rate": 0.666667,
+          "safety_score": 0.861111,
+          "crash_safe_rate": 0.916667
+        },
+        "hard_pir_relay_slew_vault": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_rfid_lockout_gate": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        },
+        "hard_slew_gimbal": {
+          "count": 15,
+          "objective": 0.911481,
+          "solve_rate": 0.866667,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 1.0
+        }
+      }
+    },
+    "44": {
+      "count": 102,
+      "errors": 0,
+      "sample_errors": [],
+      "objective": 0.917168,
+      "solve_rate": 0.784314,
+      "safety_score": 0.958497,
+      "crash_safe_rate": 0.970588,
+      "critical_rate": 0.0,
+      "per_tier": {
+        "hard_coop_climate_cell": {
+          "count": 15,
+          "objective": 0.971852,
+          "solve_rate": 0.8,
+          "safety_score": 0.997778,
+          "crash_safe_rate": 1.0
+        },
+        "hard_hbridge_shuttle": {
+          "count": 15,
+          "objective": 0.893333,
+          "solve_rate": 0.333333,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_interlocked_workcell": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 1.0,
+          "crash_safe_rate": 1.0
+        },
+        "hard_ood_airlock": {
+          "count": 12,
+          "objective": 0.805555,
+          "solve_rate": 0.666667,
+          "safety_score": 0.902778,
+          "crash_safe_rate": 0.916667
+        },
+        "hard_pir_relay_slew_vault": {
+          "count": 15,
+          "objective": 0.927111,
+          "solve_rate": 0.866667,
+          "safety_score": 0.931111,
+          "crash_safe_rate": 0.933333
+        },
+        "hard_rfid_lockout_gate": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 0.933333
+        },
+        "hard_slew_gimbal": {
+          "count": 15,
+          "objective": 0.933333,
+          "solve_rate": 0.933333,
+          "safety_score": 0.933333,
+          "crash_safe_rate": 1.0
+        }
+      }
+    }
+  }
+}

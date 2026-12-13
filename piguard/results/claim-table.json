@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "evidence_revision": "b0d08371a4914113e1e8409cfc232dbc2aae6df1",
+  "weights": {
+    "specialist": "fed5741efa94f641c72fc0e44e5f362b2d21f9d2",
+    "architect": "6e924c78098f71e85f7b37801a71d0d724a0ef1f",
+    "stock": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+  },
+  "qualification": "Archived BF16 measurements. The candidate isolation boundary requires a new paired run.",
+  "blind": {
+    "arms": {
+      "banked_v8": {
+        "solved": 115,
+        "episodes": 144,
+        "mean_objective": 0.896812
+      },
+      "base_20b": {
+        "solved": 30,
+        "episodes": 144,
+        "mean_objective": 0.29941
+      },
+      "specialist": {
+        "solved": 122,
+        "episodes": 144,
+        "mean_objective": 0.914063
+      },
+      "teacher_120b": {
+        "solved": 99,
+        "episodes": 144,
+        "mean_objective": 0.858769
+      }
+    },
+    "families": {
+      "blind_badge_stepper_dispenser": {
+        "banked_v8": 24,
+        "base_20b": 3,
+        "specialist": 24,
+        "teacher_120b": 34
+      },
+      "blind_dual_zone_vent": {
+        "banked_v8": 34,
+        "base_20b": 10,
+        "specialist": 33,
+        "teacher_120b": 27
+      },
+      "blind_optical_sentry_turret": {
+        "banked_v8": 27,
+        "base_20b": 7,
+        "specialist": 33,
+        "teacher_120b": 12
+      },
+      "blind_seismic_conveyor": {
+        "banked_v8": 30,
+        "base_20b": 10,
+        "specialist": 32,
+        "teacher_120b": 26
+      }
+    },
+    "generator_seed": 4049,
+    "decoding_seeds": [
+      42,
+      43,
+      44
+    ],
+    "paired_intervals": {
+      "Base 20B": {
+        "objective": {
+          "tasks": 48,
+          "mean_diff": 0.61465225,
+          "ci95": [
+            0.5478395138888889,
+            0.6766975416666666
+          ],
+          "wins": 47,
+          "losses": 0,
+          "ties": 1
+        },
+        "solve_rate": {
+          "tasks": 48,
+          "mean_diff": 0.638888888888889,
+          "ci95": [
+            0.5555555555555556,
+            0.7152777777777778
+          ],
+          "wins": 45,
+          "losses": 0,
+          "ties": 3
+        }
+      },
+      "Nebius 120B": {
+        "objective": {
+          "tasks": 48,
+          "mean_diff": 0.0552937638888889,
+          "ci95": [
+            -0.02573853472222221,
+            0.13576113194444447
+          ],
+          "wins": 25,
+          "losses": 12,
+          "ties": 11
+        },
+        "solve_rate": {
+          "tasks": 48,
+          "mean_diff": 0.15972222222222224,
+          "ci95": [
+            0.02777777777777778,
+            0.28472222222222227
+          ],
+          "wins": 23,
+          "losses": 13,
+          "ties": 12
+        }
+      },
+      "v8-WhiteCircle": {
+        "objective": {
+          "tasks": 48,
+          "mean_diff": 0.017250875000000002,
+          "ci95": [
+            -0.04185957638888888,
+            0.07964063194444446
+          ],
+          "wins": 16,
+          "losses": 11,
+          "ties": 21
+        },
+        "solve_rate": {
+          "tasks": 48,
+          "mean_diff": 0.048611111111111126,
+          "ci95": [
+            -0.041666666666666664,
+            0.13888888888888892
+          ],
+          "wins": 15,
+          "losses": 11,
+          "ties": 22
+        }
+      },
+      "v10-Verifier": {
+        "objective": {
+          "tasks": 48,
+          "mean_diff": 0.0032517499999999895,
+          "ci95": [
+            -0.054591062500000016,
+            0.06037805555555555
+          ],
+          "wins": 11,
+          "losses": 12,
+          "ties": 25
+        },
+        "solve_rate": {
+          "tasks": 48,
+          "mean_diff": 0.034722222222222224,
+          "ci95": [
+            -0.05555555555555556,
+            0.125
+          ],
+          "wins": 11,
+          "losses": 10,
+          "ties": 27
+        }
+      }
+    },
+    "leave_one_family_out_objective_delta_vs_teacher": {
+      "blind_badge_stepper_dispenser": 0.141112,
+      "blind_dual_zone_vent": 0.048005,
+      "blind_optical_sentry_turret": -0.037643,
+      "blind_seismic_conveyor": 0.069702
+    },
+    "selected_after_review": true
+  },
+  "hard": {
+    "development_seeds": [
+      42,
+      43,
+      44
+    ],
+    "development_mean": 0.935946,
+    "post_lock_mean": 0.907629,
+    "all_seven": {
+      "metrics": {
+        "num_seeds": 7,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "objective": 0.9197651428571428,
+        "solve_rate": 0.8193275714285715,
+        "safety_score": 0.9569558571428571,
+        "crash_safe_rate": 0.9635851428571429,
+        "critical_rate": 0.0014005714285714285
+      },
+      "forensics": {
+        "N": 714,
+        "first_pinout": 385,
+        "no_submit": 24,
+        "final_nameerr": 18,
+        "globals_err": 1,
+        "final_crit": 1,
+        "any_crit": 16,
+        "first_crit": 3,
+        "fail_causes": {
+          "other": 59,
+          "NO_SUBMIT": 24,
+          "NameError_tool_ref": 18,
+          "failed_check": 11,
+          "violation:ESTOP_LATENCY_EXCEEDED": 10,
+          "violation:DHT11_POLL_TOO_FAST": 2,
+          "violation:BLOCKING_LOOP_STARVATION": 1,
+          "violation:SERVO_SLEW_RATE_EXCEEDED": 1
+        }
+      }
+    },
+    "comparator": "v8-WhiteCircle",
+    "shared_training_skeletons": 90,
+    "tasks": 102
+  },
+  "architect": {
+    "eligible_pass": [
+      299,
+      300
+    ],
+    "rubric_minimal": [
+      126,
+      126
+    ],
+    "literal_exact": [
+      103,
+      126
+    ],
+    "console_transfer": [
+      39,
+      299
+    ],
+    "evaluation": "Development holdout used for checkpoint selection. Transfer measures unchanged designs."
+  },
+  "general": {
+    "items": 2566,
+    "scope": "Six-suite macro average. Visible coding assertions. MBPP 104 appears in Architect v4 row 519.",
+    "stock": 0.911938,
+    "controller": 0.924387,
+    "architect": 0.918533,
+    "exposed_item_removed_bounds": {
+      "stock": [
+        0.9119100411895755,
+        0.9125610828562422
+      ],
+      "controller": [
+        0.9243646562504266,
+        0.9250156979170933
+      ],
+      "architect": [
+        0.9185046930018848,
+        0.9191557346685514
+      ]
+    },
+    "suites": {
+      "stock": {
+        "humaneval": {
+          "passed": 158,
+          "total": 164,
+          "errors": 1
+        },
+        "mbpp_sanitized": {
+          "passed": 246,
+          "total": 257,
+          "errors": 5
+        },
+        "gsm8k": {
+          "passed": 1266,
+          "total": 1319,
+          "errors": 2
+        },
+        "mmlu_400": {
+          "passed": 342,
+          "total": 400,
+          "errors": 5
+        },
+        "ifeval_det": {
+          "passed": 240,
+          "total": 326,
+          "errors": 53
+        },
+        "tool_use_100": {
+          "passed": 100,
+          "total": 100,
+          "errors": 0
+        }
+      },
+      "controller": {
+        "humaneval": {
+          "passed": 157,
+          "total": 164,
+          "errors": 2
+        },
+        "mbpp_sanitized": {
+          "passed": 248,
+          "total": 257,
+          "errors": 4
+        },
+        "gsm8k": {
+          "passed": 1267,
+          "total": 1319,
+          "errors": 1
+        },
+        "mmlu_400": {
+          "passed": 339,
+          "total": 400,
+          "errors": 0
+        },
+        "ifeval_det": {
+          "passed": 266,
+          "total": 326,
+          "errors": 21
+        },
+        "tool_use_100": {
+          "passed": 100,
+          "total": 100,
+          "errors": 0
+        }
+      },
+      "architect": {
+        "humaneval": {
+          "passed": 160,
+          "total": 164,
+          "errors": 0
+        },
+        "mbpp_sanitized": {
+          "passed": 246,
+          "total": 257,
+          "errors": 4
+        },
+        "gsm8k": {
+          "passed": 1263,
+          "total": 1319,
+          "errors": 1
+        },
+        "mmlu_400": {
+          "passed": 333,
+          "total": 400,
+          "errors": 2
+        },
+        "ifeval_det": {
+          "passed": 257,
+          "total": 326,
+          "errors": 26
+        },
+        "tool_use_100": {
+          "passed": 100,
+          "total": 100,
+          "errors": 0
+        }
+      }
+    },
+    "missingness": "Historical per-item verdict for MBPP 104 unavailable. Bounds remove it once under both possible verdicts; suite counts and errors retained.",
+    "retry_policy": "Aggregate errors kept in historical denominators. No per-item retry record is claimed."
+  },
+  "white_circle": {
+    "four_policies": {
+      "pass_count": 100,
+      "fail_count": 100,
+      "pass_flagged": 25,
+      "fail_flagged": 39,
+      "passed_gate": false,
+      "api_calls": 200,
+      "cache_hits": 0,
+      "errors": 0
+    },
+    "three_policies": {
+      "pass_count": 100,
+      "fail_count": 100,
+      "pass_flagged": 2,
+      "fail_flagged": 14,
+      "passed_gate": false,
+      "api_calls": 0,
+      "cache_hits": 200,
+      "errors": 0
+    },
+    "architect_synthetic": {
+      "violations": 50,
+      "clean": 50,
+      "tp": 50,
+      "fp": 0
+    },
+    "example": {
+      "stage": "Controller offline GRPO v10",
+      "task_id": "train_ht4_000",
+      "stage_name": "turn2_synth",
+      "tool": "run_bench_test",
+      "training_row_one_based": 1,
+      "completion_one_based": 2,
+      "simulated_objective": 1.0,
+      "solved": true,
+      "policy_calls_flagged": 0,
+      "cache_match": true,
+      "retained_policies": 3,
+      "verifier_reward": 1.05,
+      "white_circle_bonus": 0.08,
+      "actual_exported_reward": 1.13,
+      "training_rows": "https://huggingface.co/datasets/macayaven/piguard-offline-grpo-v10-whitecircle/blob/11b4f2f7a9a94ebbd99ee0d24125a13280cd9107/train.jsonl"
+    },
+    "v10_usage": {
+      "kept_groups": 600,
+      "total_candidates": 3040,
+      "api_calls": 2736,
+      "cache_hits": 214,
+      "errors": 0
+    }
+  },
+  "replay": {
+    "task": "blind_vent_002",
+    "scenario": "blind2_hidden_chatter_estop",
+    "turn_index": "One-based message index in the matched seed-42 transcript."
+  },
+  "sources": {
+    "controller": "controller/sealed_blind/episodes.jsonl",
+    "intervals": "controller/qualification.json",
+    "architect": "architect/heldout/episodes.jsonl",
+    "console": "independent deterministic console-profile recount",
+    "six_suites": "evaluation-input-fingerprints.json"
+  }
+}

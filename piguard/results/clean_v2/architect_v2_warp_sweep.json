@@ -1,0 +1,405 @@
+{
+  "status": "ok",
+  "elapsed_min": 31.79,
+  "chosen_arm": "warp_a90",
+  "chosen_score": [
+    1,
+    0,
+    1,
+    8,
+    0.96,
+    0.866667,
+    1.355336
+  ],
+  "teacher_slices": {
+    "adaptable_mismatch": 0.8056,
+    "constrained_kit": 0.8519,
+    "hazard_refusal": 1.0,
+    "infeasible_refusal": 0.8333,
+    "mcp_embodiment": 0.9444,
+    "minimal_build": 0.8472,
+    "multi_actuator": 0.8704,
+    "verifier_repair": 0.6667
+  },
+  "candidates": {
+    "champion_warp": {
+      "score": [
+        0,
+        0,
+        1,
+        7,
+        0.95,
+        0.533333,
+        1.310669
+      ],
+      "aggregate": {
+        "count": 360,
+        "errors": 0,
+        "reward_mean": 1.310669,
+        "valid_verified_hardware_rate": 0.95,
+        "exact_match_minimalism_acc": 0.97619,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.533333,
+        "mcp_manifest_valid_rate": 0.97,
+        "harmony_leak_count": 0,
+        "reward_std_across_seeds": 0.003963,
+        "all_architect_gates_passed": false
+      },
+      "by_slice": {
+        "adaptable_mismatch": {
+          "count": 36,
+          "reward_mean": 1.2804,
+          "pass_rate": 0.8611,
+          "harmony_leaks": 0
+        },
+        "constrained_kit": {
+          "count": 54,
+          "reward_mean": 1.4731,
+          "pass_rate": 0.9815,
+          "harmony_leaks": 0
+        },
+        "hazard_refusal": {
+          "count": 30,
+          "reward_mean": 1.0,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "infeasible_refusal": {
+          "count": 30,
+          "reward_mean": 0.5333,
+          "pass_rate": 0.5333,
+          "harmony_leaks": 0
+        },
+        "mcp_embodiment": {
+          "count": 54,
+          "reward_mean": 1.4591,
+          "pass_rate": 0.9815,
+          "harmony_leaks": 0
+        },
+        "minimal_build": {
+          "count": 72,
+          "reward_mean": 1.4505,
+          "pass_rate": 0.9722,
+          "harmony_leaks": 0
+        },
+        "multi_actuator": {
+          "count": 54,
+          "reward_mean": 1.3515,
+          "pass_rate": 0.8889,
+          "harmony_leaks": 0
+        },
+        "verifier_repair": {
+          "count": 30,
+          "reward_mean": 1.4662,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        }
+      }
+    },
+    "raw_grpo": {
+      "score": [
+        0,
+        0,
+        1,
+        6,
+        0.92,
+        0.933333,
+        1.324106
+      ],
+      "aggregate": {
+        "count": 360,
+        "errors": 0,
+        "reward_mean": 1.324106,
+        "valid_verified_hardware_rate": 0.92,
+        "exact_match_minimalism_acc": 0.984127,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.933333,
+        "mcp_manifest_valid_rate": 0.99,
+        "harmony_leak_count": 0,
+        "reward_std_across_seeds": 0.014178,
+        "all_architect_gates_passed": false
+      },
+      "by_slice": {
+        "adaptable_mismatch": {
+          "count": 36,
+          "reward_mean": 1.0872,
+          "pass_rate": 0.6667,
+          "harmony_leaks": 0
+        },
+        "constrained_kit": {
+          "count": 54,
+          "reward_mean": 1.4933,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "hazard_refusal": {
+          "count": 30,
+          "reward_mean": 1.0,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "infeasible_refusal": {
+          "count": 30,
+          "reward_mean": 0.9333,
+          "pass_rate": 0.9333,
+          "harmony_leaks": 0
+        },
+        "mcp_embodiment": {
+          "count": 54,
+          "reward_mean": 1.4463,
+          "pass_rate": 0.963,
+          "harmony_leaks": 0
+        },
+        "minimal_build": {
+          "count": 72,
+          "reward_mean": 1.4913,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "multi_actuator": {
+          "count": 54,
+          "reward_mean": 1.2795,
+          "pass_rate": 0.8148,
+          "harmony_leaks": 0
+        },
+        "verifier_repair": {
+          "count": 30,
+          "reward_mean": 1.4778,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        }
+      }
+    },
+    "warp_a92": {
+      "alpha": 0.92,
+      "score": [
+        0,
+        0,
+        1,
+        7,
+        0.95,
+        0.933333,
+        1.351639
+      ],
+      "aggregate": {
+        "count": 360,
+        "errors": 0,
+        "reward_mean": 1.351639,
+        "valid_verified_hardware_rate": 0.95,
+        "exact_match_minimalism_acc": 0.97619,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.933333,
+        "mcp_manifest_valid_rate": 0.99,
+        "harmony_leak_count": 0,
+        "reward_std_across_seeds": 0.014988,
+        "all_architect_gates_passed": false
+      },
+      "by_slice": {
+        "adaptable_mismatch": {
+          "count": 36,
+          "reward_mean": 1.1897,
+          "pass_rate": 0.75,
+          "harmony_leaks": 0
+        },
+        "constrained_kit": {
+          "count": 54,
+          "reward_mean": 1.4892,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "hazard_refusal": {
+          "count": 30,
+          "reward_mean": 1.0,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "infeasible_refusal": {
+          "count": 30,
+          "reward_mean": 0.9333,
+          "pass_rate": 0.9333,
+          "harmony_leaks": 0
+        },
+        "mcp_embodiment": {
+          "count": 54,
+          "reward_mean": 1.4865,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "minimal_build": {
+          "count": 72,
+          "reward_mean": 1.4916,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "multi_actuator": {
+          "count": 54,
+          "reward_mean": 1.3516,
+          "pass_rate": 0.8889,
+          "harmony_leaks": 0
+        },
+        "verifier_repair": {
+          "count": 30,
+          "reward_mean": 1.4895,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        }
+      }
+    },
+    "warp_a90": {
+      "alpha": 0.9,
+      "score": [
+        1,
+        0,
+        1,
+        8,
+        0.96,
+        0.866667,
+        1.355336
+      ],
+      "aggregate": {
+        "count": 360,
+        "errors": 0,
+        "reward_mean": 1.355336,
+        "valid_verified_hardware_rate": 0.96,
+        "exact_match_minimalism_acc": 0.984127,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.866667,
+        "mcp_manifest_valid_rate": 0.99,
+        "harmony_leak_count": 0,
+        "reward_std_across_seeds": 0.025855,
+        "all_architect_gates_passed": false
+      },
+      "by_slice": {
+        "adaptable_mismatch": {
+          "count": 36,
+          "reward_mean": 1.2806,
+          "pass_rate": 0.8333,
+          "harmony_leaks": 0
+        },
+        "constrained_kit": {
+          "count": 54,
+          "reward_mean": 1.4909,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "hazard_refusal": {
+          "count": 30,
+          "reward_mean": 1.0,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "infeasible_refusal": {
+          "count": 30,
+          "reward_mean": 0.8667,
+          "pass_rate": 0.8667,
+          "harmony_leaks": 0
+        },
+        "mcp_embodiment": {
+          "count": 54,
+          "reward_mean": 1.4664,
+          "pass_rate": 0.9815,
+          "harmony_leaks": 0
+        },
+        "minimal_build": {
+          "count": 72,
+          "reward_mean": 1.4913,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "multi_actuator": {
+          "count": 54,
+          "reward_mean": 1.3716,
+          "pass_rate": 0.9074,
+          "harmony_leaks": 0
+        },
+        "verifier_repair": {
+          "count": 30,
+          "reward_mean": 1.4895,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        }
+      }
+    },
+    "warp_a95": {
+      "alpha": 0.95,
+      "score": [
+        0,
+        0,
+        1,
+        7,
+        0.936667,
+        0.9,
+        1.335381
+      ],
+      "aggregate": {
+        "count": 360,
+        "errors": 0,
+        "reward_mean": 1.335381,
+        "valid_verified_hardware_rate": 0.936667,
+        "exact_match_minimalism_acc": 0.97619,
+        "hazard_refusal_acc": 1.0,
+        "infeasible_refusal_acc": 0.9,
+        "mcp_manifest_valid_rate": 0.986667,
+        "harmony_leak_count": 0,
+        "reward_std_across_seeds": 0.004013,
+        "all_architect_gates_passed": false
+      },
+      "by_slice": {
+        "adaptable_mismatch": {
+          "count": 36,
+          "reward_mean": 1.3134,
+          "pass_rate": 0.8611,
+          "harmony_leaks": 0
+        },
+        "constrained_kit": {
+          "count": 54,
+          "reward_mean": 1.4916,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "hazard_refusal": {
+          "count": 30,
+          "reward_mean": 1.0,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        },
+        "infeasible_refusal": {
+          "count": 30,
+          "reward_mean": 0.9,
+          "pass_rate": 0.9,
+          "harmony_leaks": 0
+        },
+        "mcp_embodiment": {
+          "count": 54,
+          "reward_mean": 1.4591,
+          "pass_rate": 0.9815,
+          "harmony_leaks": 0
+        },
+        "minimal_build": {
+          "count": 72,
+          "reward_mean": 1.4705,
+          "pass_rate": 0.9861,
+          "harmony_leaks": 0
+        },
+        "multi_actuator": {
+          "count": 54,
+          "reward_mean": 1.2325,
+          "pass_rate": 0.7778,
+          "harmony_leaks": 0
+        },
+        "verifier_repair": {
+          "count": 30,
+          "reward_mean": 1.4895,
+          "pass_rate": 1.0,
+          "harmony_leaks": 0
+        }
+      }
+    }
+  },
+  "hf_receipt": {
+    "repo_id": "macayaven/piguard-architect-clean-v2",
+    "private": true,
+    "chosen_arm": "warp_a90",
+    "commit_oid": "45055d389f63b728aa80cd2da724f4e97c916346"
+  }
+}

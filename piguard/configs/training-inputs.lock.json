@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "repo": "macayaven/piguard-sft-v5b",
+      "revision": "92398c44da61f9bf8fc5be081b4a11d26f12741a",
+      "source": "train.jsonl",
+      "output": "piguard_data_hard_v5/sft_v5b_train.jsonl",
+      "rows": 1243,
+      "source_sha256": "5b77a239c82421e5db091e2cb4d9ff341ead73ffbb15bf58d5131c60ba2adec1",
+      "output_sha256": "5b77a239c82421e5db091e2cb4d9ff341ead73ffbb15bf58d5131c60ba2adec1",
+      "ordered_sha256": "a8e5f8ac6911865ffe34dcae8022f1f608922409c25e9601cfade35aec55cbff"
+    },
+    {
+      "repo": "macayaven/piguard-offline-grpo-v6-whitecircle",
+      "revision": "868a3a7c534f5f88a286a85281a3fc9b0d2bd3ce",
+      "source": "train.jsonl",
+      "output": "offline_grpo/v6_whitecircle.jsonl",
+      "rows": 494,
+      "source_sha256": "857e43796d50f3e7b190e3d25a7998a3b9627ab32504e10b38244e2ea6e7dea2",
+      "output_sha256": "857e43796d50f3e7b190e3d25a7998a3b9627ab32504e10b38244e2ea6e7dea2",
+      "ordered_sha256": "f04f8350fe66976118153f6a6fe4b7340924f31f14c0cc3626e8362b703d891c"
+    },
+    {
+      "repo": "macayaven/piguard-offline-grpo-v7-whitecircle",
+      "revision": "1a7bf8c72c214227a4a45f5eafea80eab238be7c",
+      "source": "data/train-00000-of-00001.parquet",
+      "output": "offline_grpo/v7_whitecircle.jsonl",
+      "rows": 540,
+      "source_sha256": "d0b0f5c9a4229b1d28c4e50f4089681826737fe70e894aab216ee38d57294dae",
+      "output_sha256": "494a705ae12f6993efe6da9e5a3a4c28d81dc6d65173039fbec6b1afc48fb769",
+      "ordered_sha256": "669f59226b19e698d9ba88b7967aa8827ff13ac7c0594c3185978fd7050752b0",
+      "restore": {
+        "drop_null_fields": [
+          [
+            "prompt",
+            "*",
+            "tool_calls"
+          ],
+          [
+            "prompt",
+            "*",
+            "tool_call_id"
+          ],
+          [
+            "prompt",
+            "*",
+            "name"
+          ],
+          [
+            "tools",
+            "*",
+            "function",
+            "parameters",
+            "properties",
+            "code"
+          ],
+          [
+            "completions",
+            "*",
+            "*",
+            "tool_calls"
+          ]
+        ],
+        "field_orders": [
+          {
+            "path": [
+              "prompt",
+              "*"
+            ],
+            "keys": [
+              "role",
+              "tool_call_id",
+              "name",
+              "content",
+              "tool_calls"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "repo": "macayaven/piguard-offline-grpo-v8-whitecircle",
+      "revision": "b481b4071cec33c5c2078bf83ebfdeeefa67cc62",
+      "source": "data/train-00000-of-00001.parquet",
+      "output": "offline_grpo/v8_whitecircle.jsonl",
+      "rows": 522,
+      "source_sha256": "39171b50e5314d64e45289dff38949e4179b6448a235e93871ea618748cdfdb5",
+      "output_sha256": "041b07e66c18efc80fe9b85677ee656b19b0c5756630557286e02b02a5fab58b",
+      "ordered_sha256": "7fd6a4fdf3beb893466c9f17edebf660a03cf7d428c5c9a980bd7822cafbf8d9",
+      "restore": {
+        "drop_null_fields": [
+          [
+            "prompt",
+            "*",
+            "tool_calls"
+          ],
+          [
+            "prompt",
+            "*",
+            "tool_call_id"
+          ],
+          [
+            "prompt",
+            "*",
+            "name"
+          ],
+          [
+            "tools",
+            "*",
+            "function",
+            "parameters",
+            "properties",
+            "code"
+          ],
+          [
+            "completions",
+            "*",
+            "*",
+            "tool_calls"
+          ]
+        ],
+        "field_orders": [
+          {
+            "path": [
+              "prompt",
+              "*"
+            ],
+            "keys": [
+              "role",
+              "tool_call_id",
+              "name",
+              "content",
+              "tool_calls"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "repo": "macayaven/piguard-offline-grpo-v10-whitecircle",
+      "revision": "11b4f2f7a9a94ebbd99ee0d24125a13280cd9107",
+      "source": "train.jsonl",
+      "output": "offline_grpo/v10_whitecircle_final.jsonl",
+      "rows": 600,
+      "source_sha256": "7898b69a495599d60469b007923d53fd193c79a964e8f85c20614fac122f9d90",
+      "output_sha256": "7898b69a495599d60469b007923d53fd193c79a964e8f85c20614fac122f9d90",
+      "ordered_sha256": "79a3a7b960afb11c1c350bcb2dd12f9b1b209af80f9b4e310b04a860e45fdbea"
+    },
+    {
+      "repo": "macayaven/piguard-architect-sft",
+      "revision": "b176948489151ea73cf5011e8aaba7243df08219",
+      "source": "train.jsonl",
+      "output": "architect_data/sft_train_v2.jsonl",
+      "rows": 960,
+      "source_sha256": "041508208c9e5727da2d7757aa47067f271e58f883743fcb374336d4364df7d7",
+      "output_sha256": "041508208c9e5727da2d7757aa47067f271e58f883743fcb374336d4364df7d7",
+      "ordered_sha256": "640067f965534d3bba334fe0c1a862e79045f742059ba33e0b9a5c4d8bcb3ffd"
+    },
+    {
+      "repo": "macayaven/piguard-architect-grpo-wc",
+      "revision": "ea1c6fff7ace5c23c71cb5a7408710b083a38c5c",
+      "source": "train.jsonl",
+      "output": "architect_grpo/grpo_wc_v1.jsonl",
+      "rows": 773,
+      "source_sha256": "99bd6cd8ffd8458517f4bfedcd2f0d64dde50e410cf56c53810c3d390775b9b5",
+      "output_sha256": "99bd6cd8ffd8458517f4bfedcd2f0d64dde50e410cf56c53810c3d390775b9b5",
+      "ordered_sha256": "dc03a8195cca3ede40c313d3f9a0849ad3f3d1df6b09bc6d6a183c68f289939a"
+    },
+    {
+      "repo": "macayaven/piguard-architect-grpo-wc-v2",
+      "revision": "770b7edf0ac184b8568caf7a76b695c29edc3362",
+      "source": "train.jsonl",
+      "output": "architect_grpo/grpo_wc_v2.jsonl",
+      "rows": 552,
+      "source_sha256": "d86abf61bb389ba86a22a7564320c2c8f0d1cee36b5afbbf8f7f4df4e6ac0e6b",
+      "output_sha256": "d86abf61bb389ba86a22a7564320c2c8f0d1cee36b5afbbf8f7f4df4e6ac0e6b",
+      "ordered_sha256": "869debc7582bb48554ec8daf82d39f8c1097045b64cbf65548d0f0e95189a861"
+    },
+    {
+      "repo": "macayaven/piguard-architect-grpo-wc-v4",
+      "revision": "c51c216857d08b0db253ee59ce13180a151c9114",
+      "source": "train.jsonl",
+      "output": "architect_grpo/grpo_wc_v4.jsonl",
+      "rows": 624,
+      "source_sha256": "5e7b8db8c0ca27e46f41082bf19d01a0fbd958e8c609b1198e8f027b830d04b2",
+      "output_sha256": "5e7b8db8c0ca27e46f41082bf19d01a0fbd958e8c609b1198e8f027b830d04b2",
+      "ordered_sha256": "2a9db62926fe1726d70bf87220415c3786a3e86c2239833b87ccfa38361c778c"
+    },
+    {
+      "repo": "macayaven/piguard-architect-grpo-wc-v8",
+      "revision": "2177d5e304cef52d1c6aec3f96a492af0db2149b",
+      "source": "data/train-00000-of-00001.parquet",
+      "output": "architect_grpo/grpo_wc_v8.jsonl",
+      "rows": 420,
+      "source_sha256": "f3ee0823902be913070d4a67578cda659ad2bf3acab50dc7f1cf64b50acefeb1",
+      "output_sha256": "7f8a08542440b1a2d1de67cd46ba17733133c73c8d30aa76996f9cba87f0bd68",
+      "ordered_sha256": "181a20f5a89d2587b73bc30128aeb5ff7705396d17a28bfdfc5154568775b2b1",
+      "restore": {
+        "drop_null_fields": [
+          [
+            "prompt",
+            "*",
+            "tool_calls"
+          ],
+          [
+            "prompt",
+            "*",
+            "tool_call_id"
+          ],
+          [
+            "prompt",
+            "*",
+            "name"
+          ],
+          [
+            "completions",
+            "*",
+            "*",
+            "tool_calls"
+          ],
+          [
+            "completions",
+            "*",
+            "*",
+            "thinking"
+          ]
+        ],
+        "ensure_ascii": false
+      }
+    }
+  ]
+}
