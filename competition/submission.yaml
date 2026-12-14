@@ -95,12 +95,12 @@ finetune:
     ${PIGUARD_REVISION:+--revision "$PIGUARD_REVISION"} --benchmark blind --generator-seed 4049
     --seeds 42,43,44 --out-dir "${PIGUARD_EVAL_ROOT:-/tmp/piguard_eval}/${MODEL:-champion}"
   eval_data: "https://huggingface.co/datasets/macayaven/piguard-clean-v2-eval"
-  post: "https://x.com/macayaven/status/2132062179390005299"
+  post: "https://x.com/macayaven/status/2132369557754913263"
 
 partner:
   used: "Modal ($166.66 incremental spend in historical experiment ledger for early v8/v10 rollout sampling feeding 559/711 re-filtered Controller GRPO groups, sandbox isolation tests, and early WARP sweeps). Nebius Token Factory (approx. $4.50 across openai/gpt-oss-120b teacher data generation and reference evaluations). White Circle (Halo 1.3.0 SFT + Offline GRPO training pipeline; 3,040 v10 candidates / 2,736 API calls, 706 offline Architect GRPO groups with 0 verifier-passing designs zeroed, 146 targeted Controller candidates, and under $2 calibration checks). NVIDIA Brev ($123.37 billed Dec 1-13, 2026: $122.19 compute + $1.18 storage across 1x H200 SXM shipped Controller 89.33 min, Architect 64.38 min, WARP sweeps, general/E2E evals, and $10.40 matched 4049/4051 parity evals)."
   url: "https://huggingface.co/spaces/macayaven/piguard-studio"
-  video: "https://youtu.be/eed58CRlNv4"
+  video: "https://youtu.be/5pkOUzzBg1I"
 
 final_review: true
 trajectories:
